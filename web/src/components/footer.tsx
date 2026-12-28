@@ -9,8 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
         <div className="grid gap-8 border-b border-ink-border pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.095em] text-ink-fg-muted uppercase">
-              <span className="h-1.5 w-1.5 bg-ink-accent-emerald" aria-hidden="true" />
+            <div className="mb-3 font-mono text-[11px] tracking-[0.09em] text-ink-fg-muted uppercase">
               Colophon · Beacon Research Companion
             </div>
             <h2 className="font-display font-display-tight text-[clamp(2rem,1.5rem+1.65vw,3rem)] leading-[1.08] font-normal tracking-[-0.022em] text-balance text-ink-fg">

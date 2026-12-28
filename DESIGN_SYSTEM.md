@@ -131,3 +131,26 @@ Single source of truth: CSS variables in `web/src/app/globals.css` (hex fallback
 - **Modern CSS:** `@supports (color: oklch(...))` neutral ramps, `@supports (background: linear-gradient(in oklch ...))` `.beacon-spectrum-gradient`, `@container` (`Simulator` ratios, `Students` dossier), CSS `subgrid` (`Playbook` & `Arena` cards, `0px` baseline spread), `.figure-frame:has(:focus-visible)`, full CSS logical utilities (`ps/pe/ms/me/border-s/border-e/rounded-e/end/text-start/text-end`).
 - **Real-World Pointer, Glare & Low-GPU:** `.reveal-on-fine-hover` (`@media (hover: hover) and (pointer: fine)`), touch-safe `onPointerEnter`, `@media (prefers-reduced-transparency: reduce)` solid `Nav`, GPU `transform: scaleX(...)` bars across all bar charts including `Table 02` (`0` layout-thrashing width transitions), `FlowCanvas` `IntersectionObserver` + `visibilitychange` + local `redrawRef`, `scroll-padding-top: 4.5rem`, `overscroll-contain` on overlays.
 - **Screen Reader & Print:** `<caption className="sr-only">` + `scope="col"/"row"` on all 5 data tables; `rel="noopener noreferrer"` + `(opens in new tab)` on all external links; `aria-live="polite"` on `Drivers`, `Stack`, `Radar`, and `Toast`; WAI-ARIA 1.2 Combobox on `CommandPalette`; `@media (forced-colors: active)`; `@media print` hides ONLY `body > header` + `.print-hide`, welds `main header` (`break-inside: avoid; break-after: avoid`), re-scopes `--ink-*`, inverts dark CTA links, and compacts wide heatmaps via `.print-compact-matrix`.
+
+---
+
+## 7. Anti-Slop Tag, Micro-Text & Visual Encoding Policy (Pass 7+)
+
+- **Approved Passive `<Badge>` Uses (Scarcity Law):** Reserved strictly for (1) live dynamic states (`Observed: Outcome`, `0/3 missed`, `+4.73 pts` ablation delta, `Pinned`/`Inspect`, `Loaded: H-XXXX`), (2) sparse exception flags (`Ratio` marking only the 5 engineered predictors out of 41), and (3) a single authoritative provenance seal (`Published · Version of Record`).
+- **Passive vs. Interactive Visual Split (Zero False Affordances):**
+  - *Interactive controls (`Button`, `FilterChip`, `Segmented`):* Visible border (`border-line-strong` / `border-ink`), `rounded-sm`, surface fill or solid ink fill, `cursor-pointer`, and `.tactile-press`.
+  - *Passive semantic tags (`Badge`):* Borderless soft tint (`rounded-xs border border-transparent bg-*/[0.08–0.09]`), preserving Windows High Contrast `forced-colors` frames without ever mimicking clickable buttons (`0` false-affordance badges).
+- **Explicitly Banned AI-Slop Patterns:**
+  - Never stamp identical status pills onto 100% of sibling cards (hoist shared conclusions like `All three pairs retain H₀` once above the grid).
+  - Never wrap key-value spec lists (e.g., runtime versions) in button-like chips; use structured hairline `<dl>` spec rows instead.
+  - Never add decorative non-data status dots before section kickers, strip headers, or colophons, nor append redundant `· interactive` suffixes to section eyebrows.
+  - Never repeat interaction hints (`Hover to isolate`, `Click to inspect`, `Click any dot`) across header + caption + button in the same plate, or echo section `folio` facts verbatim in the adjacent `lead`.
+
+| Replaced Slop Pattern | Preferred Alternative Encoding |
+|---|---|
+| Runtime version chip clouds (`8` bordered badges) | Aligned 2-column hairline `<dl>` spec table (`stack.tsx`) |
+| `Retain H₀` stamped on 100% of sibling McNemar cards | Hoisted once in lead + quiet tabular `p = 0.XXXX` per pair header (`arena.tsx`) |
+| `Peak` bordered badge nested inside clickable bar button | Quiet unboxed inline model-ink micro-label `· Peak` (`arena.tsx`) |
+| `{pct}% similarity` boxed pill beside outcome status | Plain tabular inline sequence `· {pct}% match` (`simulator.tsx`) |
+| `Click to inspect` / `Linked filter` meta strings | Concrete scope facts: `5 row-wise ratios` / `100-student unit grid` (`lab.tsx`, `cohort.tsx`) |
+

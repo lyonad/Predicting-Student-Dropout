@@ -3,7 +3,6 @@
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
 import { Card, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -155,9 +154,12 @@ function MetricExplorer({
                     />
                     {m}
                     {isBest && (
-                      <Badge tone="neutral" className="uppercase">
-                        Peak
-                      </Badge>
+                      <span
+                        className="font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
+                        style={{ color: MODEL_META[m].color }}
+                      >
+                        · Peak
+                      </span>
                     )}
                   </span>
                   <span className="font-mono text-sm font-medium text-ink tnum">{fmt(v)}</span>
@@ -170,9 +172,9 @@ function MetricExplorer({
                 >
                   <motion.div
                     initial={false}
-                    animate={{ width: `${Math.max(2, w)}%` }}
+                    animate={{ scaleX: Math.max(0.02, w / 100) }}
                     transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                    className="h-full"
+                    className="h-full w-full origin-left"
                     style={{ background: MODEL_META[m].color }}
                   />
                 </div>
@@ -1164,8 +1166,9 @@ function Verdict() {
             exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
           >
             <p className="mb-5 max-w-2xl text-sm text-ink-2">
-              Edwards continuity-corrected McNemar paired tests on N = 885 holdout predictions (α =
-              0.05). Discordant counts (b vs. c) remain balanced across every pair.
+              Edwards continuity-corrected McNemar paired tests on N&nbsp;=&nbsp;885 holdout
+              predictions (α = 0.05). All three pairs retain H₀ (p ≥ 0.2806) with balanced
+              discordant counts (b vs. c).
             </p>
             <div className="grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {MCNEMAR_PAIRS.map((pair, pi) => (
@@ -1176,13 +1179,13 @@ function Verdict() {
                     pi === 0 ? "lg:pr-6" : pi === 2 ? "lg:pl-6" : "lg:px-6",
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2 pb-3">
+                  <div className="flex items-baseline justify-between gap-2 pb-3">
                     <span className="font-display text-base font-medium text-ink">
                       {pair.modelA} vs {pair.modelB}
                     </span>
-                    <Badge tone="neutral" className="uppercase">
-                      Retain H₀
-                    </Badge>
+                    <span className="font-mono text-[11px] font-semibold text-graduate tnum">
+                      p = {pair.pValue.toFixed(4)}
+                    </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-1.5 text-center font-mono text-xs tnum">
@@ -1219,10 +1222,6 @@ function Verdict() {
                     <div className="flex justify-between">
                       <span className="text-ink-3">Continuity χ²</span>
                       <span className="text-ink">{pair.chi2.toFixed(4)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-ink-3">Two-tailed p</span>
-                      <span className="font-semibold text-graduate">{pair.pValue.toFixed(4)}</span>
                     </div>
                   </div>
                 </div>
@@ -1329,7 +1328,7 @@ export function Arena() {
         kicker="Model benchmark"
         folio={"50 Optuna TPE Trials · 5-Fold CV · N_test\u00A0=\u00A0885"}
         title="Three boosted-tree architectures under identical rules."
-        lead="50 Bayesian optimization trials per architecture over 5-fold stratified CV, evaluated once on the sealed 885-student holdout split."
+        lead="Tuned via Optuna TPE on identical 41-feature inputs and stratified folds, comparing holdout accuracy, ranking, calibration, and runtime."
       />
 
       {/* Single-column through 768px tablet, 3-column CSS Subgrid from 1024px+ with locked baselines */}

@@ -59,7 +59,7 @@ export function Playbook() {
         id="playbook-title"
         index="08"
         kicker="Intervention playbook"
-        folio="Illustrative 3-Tier Policy · Holdout Validation"
+        folio="Tiers 1–3 + Routine Watch · N = 885"
         title="Three-tier outreach rules measured on the holdout set."
         lead="Observable academic and tuition triggers map directly to advising triage, audited empirically across all 885 held-out students."
       />

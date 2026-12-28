@@ -712,7 +712,7 @@ export function Radar() {
       <SectionHeading
         id="radar-title"
         index="04"
-        kicker="Risk radar · interactive"
+        kicker="Risk radar"
         folio="885 Holdout Students · 284 Observed Dropouts"
         title="Setting the intervention threshold."
         lead="All 885 held-out students ordered by predicted dropout risk. Scrub the probability cutoff or isolate missed dropouts and false alarms directly on the field."
@@ -820,7 +820,7 @@ export function Radar() {
             />
             <span className="font-mono text-[11px] text-ink-3">
               {lens === "all"
-                ? "Black ring = cutoff · Hover or click any dot"
+                ? "Black ring = cutoff"
                 : lens === "missed"
                   ? "Isolating observed dropouts falling below the cutoff"
                   : lens === "false_alarms"
@@ -900,7 +900,7 @@ export function Radar() {
                   </>
                 ) : (
                   <span className="font-mono text-[11px] text-ink-3">
-                    Click any dot (or use arrow keys) to pin cross-model dropout scores.
+                    Select any dot (←/→) to pin cross-model dropout scores.
                   </span>
                 )}
               </div>
@@ -966,7 +966,7 @@ export function Radar() {
                   </div>
                   <div className="text-xs font-medium text-ink-2">dropouts missed</div>
                   <div className="mt-0.5 font-mono text-[11px] text-dropout">
-                    {lens === "missed" ? "Isolated · reset" : "Click to isolate"}
+                    {lens === "missed" ? "Filter active · Clear" : "Isolate on field"}
                   </div>
                 </button>
                 <button

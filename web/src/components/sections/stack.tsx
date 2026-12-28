@@ -643,7 +643,7 @@ function LiteraturePanel() {
 
 export function Stack() {
   const env = SYSTEM_ENVIRONMENT;
-  const chips = [
+  const runtimeSpecs = [
     ["Python", env.Python],
     ["XGBoost", env.XGBoost],
     ["LightGBM", env.LightGBM],
@@ -691,16 +691,22 @@ export function Stack() {
                 <p className="mt-1 text-xs leading-relaxed text-ink-2 sm:text-[13px]">{s.d}</p>
               </div>
             ))}
-            <div className="flex flex-wrap content-center gap-1.5 bg-bg-2/45 p-5">
-              <div className="mb-1 w-full font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
+            <div className="flex flex-col justify-center bg-bg-2/45 p-5">
+              <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink-3 uppercase">
                 Verified runtime
               </div>
-              {chips.map(([k, v]) => (
-                <Badge key={k} tone="neutral">
-                  {k} <span className="text-ink-2">{v}</span>
-                </Badge>
-              ))}
-              <div className="mt-2 w-full border-t border-line pt-2 font-mono text-[11px] leading-relaxed text-ink-3">
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] tnum">
+                {runtimeSpecs.map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="flex items-baseline justify-between gap-1 border-b border-line/70 pb-1"
+                  >
+                    <dt className="text-ink-3">{k}</dt>
+                    <dd className="font-medium text-ink">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-2.5 font-mono text-[11px] leading-relaxed text-ink-3">
                 <div>{env.CPU_Model}</div>
                 <div>
                   {env.RAM} · {env.OS}

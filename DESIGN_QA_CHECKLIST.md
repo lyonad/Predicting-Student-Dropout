@@ -11,6 +11,7 @@ Repeatable pre-release quality contract for **Beacon** (`web/`). Run after any U
 - [ ] Zero raw hex colors (`#...`) added inside TSX components (all colors live in `globals.css` + `lib/tokens.ts`).
 - [ ] Zero monospace/typewriter font families (`IBM Plex Mono`, `Courier`, `ui-monospace`) and zero scroll progress bars in `Nav`.
 - [ ] Zero em-dashes (`—`, `U+2014`) in UI copy, figure/table headers, aria-labels, Markdown exports, or browser tab `<title>` (use `|` for title/header/label separators and `;`/`:`/`,` in prose; preserve en-dash `–` strictly for numeric ranges).
+- [ ] Anti-slop editorial hygiene: **`0`** false-affordance bordered passive `<Badge>` elements (`border-transparent` soft tint only, visually distinct from bordered interactive `Button`/`FilterChip`), **`0`** decorative non-data status dots on section headings/colophon/marquee, **`0`** runtime/spec chip clouds (use `<dl>` spec rows), and **`0`** section-level facts stamped across 100% of sibling cards.
 
 ## 2. Computed Contrast, Typography & Token Hygiene
 - [ ] True canvas-resolved OKLCH-to-sRGB WCAG 2.2 AA+ contrast (`>= 4.5:1` body, `>= 3.0:1` large display/UI): **`0`** HTML failures (including `/alpha` modifiers like `Nav` numbers, `Radar` alerts, and `Stack` JSON line numbers), **`0`** SVG `<text>` failures, **`0`** placeholder failures.

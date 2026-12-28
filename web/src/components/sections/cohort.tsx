@@ -292,7 +292,7 @@ export function Cohort() {
         id="cohort-title"
         index="01"
         kicker="The cohort"
-        folio="N = 4,424 · 17 Programmes · 3 Outcomes"
+        folio="UCI #697 · Seed 42 · 80/20 Split"
         title="One in three students never finished."
         lead="Polytechnic Institute of Portalegre (Portugal): 4,424 undergraduates across 17 degree programmes, split 80/20 stratified before any feature generation."
       />
@@ -304,7 +304,7 @@ export function Cohort() {
               anchorId="fig-02"
               label="Fig. 02"
               title="Outcome mix per 100 students"
-              meta={activeCls ? CLASS_META[activeCls].label : "Linked filter"}
+              meta={activeCls ? CLASS_META[activeCls].label : "100-student unit grid"}
             />
             <div className="p-5 sm:p-7">
               <Waffle

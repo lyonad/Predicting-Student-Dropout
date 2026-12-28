@@ -799,7 +799,7 @@ export function Students() {
         id="students-title"
         index="02"
         kicker="Holdout cases"
-        folio="16 Dossiers · 15 Unique Students · Sealed Split"
+        folio="15 Unique Students · 4 Diagnostic Archetypes"
         title="Sixteen holdout cases, scored by all three models."
         lead="Real student trajectories from the 885-record holdout split, from high-grade blind spots to borderline enrollees where architectures split."
       />

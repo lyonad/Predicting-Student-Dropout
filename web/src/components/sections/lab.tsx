@@ -194,7 +194,7 @@ export function Lab() {
                 anchorId="table-03"
                 label="Table 03"
                 title="Derived progression ratios"
-                meta="Click to inspect"
+                meta="5 row-wise ratios"
               />
               <ul className="divide-y divide-line">
                 {FEATURES.map((f) => (

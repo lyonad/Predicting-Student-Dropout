@@ -297,7 +297,7 @@ export function Simulator() {
       <SectionHeading
         id="sandbox-title"
         index="05"
-        kicker="Counterfactual sandbox · interactive"
+        kicker="Counterfactual sandbox"
         folio="5 Live Ratios · Empirical Tiers · Nearest Holdout Twin"
         title="Explore how first-year signals shift risk tiers."
         lead="Adjust units, grades, and tuition status to recompute the five engineered ratios, assign an empirical tier, and match the closest holdout student."
@@ -669,9 +669,9 @@ export function Simulator() {
                   <Badge tone={CLASS_BADGE_TONE[twinOutcome]}>
                     {CLASS_META[twinOutcome].label}
                   </Badge>
-                  <Badge tone="subtle" className="tnum">
-                    {twinMatchPct}% similarity
-                  </Badge>
+                  <span className="font-mono text-xs text-ink-3 tnum">
+                    · {twinMatchPct}% match
+                  </span>
                 </div>
               </div>
               <Button

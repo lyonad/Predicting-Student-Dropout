@@ -191,11 +191,7 @@ export function Hero() {
                       Showing {activeCls} · Reset
                     </button>
                   ) : (
-                    <>
-                      N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")} ·{" "}
-                      <span className="hidden sm:inline">Hover to isolate</span>
-                      <span className="sm:hidden">Tap to isolate</span>
-                    </>
+                    <>N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")}</>
                   )}
                 </span>
                 <FigurePermalink anchorId="fig-01" label="Fig. 01" />
@@ -282,7 +278,7 @@ export function Hero() {
                 </div>
               ) : (
                 <div className="flex w-full flex-wrap items-center justify-between gap-2 text-ink-3">
-                  <span>Hover or click a stream to isolate its profile.</span>
+                  <span>Select any stream to isolate its cohort profile.</span>
                   <span className="hidden sm:inline">41 predictors · 0 missing</span>
                 </div>
               )}

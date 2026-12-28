@@ -39,13 +39,12 @@ export function Marquee() {
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-2.5">
-          <span className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
-            <span className="h-1.5 w-1.5 bg-engineered" aria-hidden="true" />
+          <span className="font-mono text-[11px] font-semibold tracking-[0.09em] text-ink-3 uppercase">
             Leading retention signals · 3-model consensus gain
           </span>
           <a
             href="#drivers"
-            className="inline-flex min-h-6 items-center py-1 font-mono text-[11px] tracking-[0.1em] text-ink-2 uppercase underline-offset-4 hover:text-ink hover:underline"
+            className="inline-flex min-h-6 items-center py-1 font-mono text-[11px] tracking-[0.09em] text-ink-2 uppercase underline-offset-4 hover:text-ink hover:underline"
           >
             Inspect all 41 signals →
           </a>
