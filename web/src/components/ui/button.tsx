@@ -27,15 +27,15 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "min-h-8 px-3 py-1.5 text-xs gap-1.5",
-  md: "min-h-10 px-4 py-2 text-[13px] gap-2",
-  touch: "h-10 min-w-10 px-3 text-xs gap-1.5",
+  sm: "min-h-10 px-3 py-2 text-xs gap-1.5 sm:min-h-8 sm:py-1.5",
+  md: "min-h-11 px-4 py-2 text-[13px] gap-2 sm:min-h-10",
+  touch: "h-11 min-w-11 px-3 text-xs gap-1.5",
 };
 
 const ICON_SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "h-8 w-8 p-0",
-  md: "h-10 w-10 p-0",
-  touch: "h-10 w-10 p-0",
+  sm: "h-10 w-10 p-0 sm:h-8 sm:w-8",
+  md: "h-11 w-11 p-0 sm:h-10 sm:w-10",
+  touch: "h-11 w-11 p-0",
 };
 
 export function buttonClasses({

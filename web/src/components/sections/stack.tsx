@@ -19,7 +19,7 @@ import {
   showBeaconToast,
   type ModelName,
 } from "@/lib/beacon";
-import { CLASS_INK, EASE_EDITORIAL, MODEL_INK } from "@/lib/tokens";
+import { CLASS_INK, DARK_MODEL_INK, EASE_EDITORIAL, MODEL_INK } from "@/lib/tokens";
 import { COMPLETE_CONFIGS, CONFUSION_MATRICES, SYSTEM_ENVIRONMENT } from "@/data/extractedData";
 import { FULL_REFERENCES, type ReferenceCategory } from "@/data/referencesData";
 import { cn } from "@/lib/utils";
@@ -154,16 +154,16 @@ function ConfigPanel() {
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-xs"
-              style={{ background: MODEL_META[m].color }}
+              style={{ background: DARK_MODEL_INK[m] }}
             />
-            <span className="text-ink-fg">{m.toLowerCase()}.config.json</span>
+            <span className="font-medium text-ink-fg">{m.toLowerCase()}.config.json</span>
             <span className="text-ink-fg-muted">· {entries.length} params</span>
           </div>
           <Button
             variant="ink-outline"
             size="sm"
             onClick={copyJson}
-            className="min-h-7 px-2.5 py-1 font-mono text-[11px]"
+            className="min-h-10 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-ink-accent-emerald" aria-hidden="true" />
@@ -180,27 +180,49 @@ function ConfigPanel() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14, ease: EASE_EDITORIAL }}
-            className="overflow-x-auto p-5 font-mono text-[12.5px] leading-6"
+            className="overflow-x-auto py-4 pr-5 pl-3 font-mono text-[12.5px] leading-6"
           >
-            <span className="text-ink-fg-muted">{"{"}</span>
-            {"\n"}
-            {entries.map(([k, v], i) => (
-              <span key={k}>
-                {"  "}
-                <span className="text-ink-accent-blue">&quot;{k}&quot;</span>
-                <span className="text-ink-fg-muted">: </span>
-                <span
-                  className={
-                    typeof v === "string" ? "text-ink-accent-emerald" : "text-ink-accent-amber"
-                  }
-                >
-                  {typeof v === "string" ? `"${v}"` : String(v)}
-                </span>
-                {i < entries.length - 1 && <span className="text-ink-fg-muted">,</span>}
-                {"\n"}
+            <div className="flex">
+              <span
+                aria-hidden="true"
+                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+              >
+                01
               </span>
+              <span className="text-ink-fg-muted">{"{"}</span>
+            </div>
+            {entries.map(([k, v], i) => (
+              <div key={k} className="flex">
+                <span
+                  aria-hidden="true"
+                  className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+                >
+                  {String(i + 2).padStart(2, "0")}
+                </span>
+                <span>
+                  {"  "}
+                  <span className="text-ink-accent-blue">&quot;{k}&quot;</span>
+                  <span className="text-ink-fg-muted">: </span>
+                  <span
+                    className={
+                      typeof v === "string" ? "text-ink-accent-emerald" : "text-ink-accent-amber"
+                    }
+                  >
+                    {typeof v === "string" ? `"${v}"` : String(v)}
+                  </span>
+                  {i < entries.length - 1 && <span className="text-ink-fg-muted">,</span>}
+                </span>
+              </div>
             ))}
-            <span className="text-ink-fg-muted">{"}"}</span>
+            <div className="flex">
+              <span
+                aria-hidden="true"
+                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+              >
+                {String(entries.length + 2).padStart(2, "0")}
+              </span>
+              <span className="text-ink-fg-muted">{"}"}</span>
+            </div>
           </motion.pre>
         </AnimatePresence>
       </div>
@@ -329,27 +351,29 @@ function PublicationPanel() {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-4 border-b border-line pb-5 md:grid-cols-2">
-          <div className="space-y-2.5">
-            <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+        <div className="mt-5 grid gap-6 border-b border-line pb-5 md:grid-cols-2 md:gap-8">
+          <div>
+            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
               Authors &amp; affiliations
             </div>
-            {PUBLICATION.authors.map((a) => (
-              <div key={a.name} className="rounded-sm border border-line bg-bg/65 px-3.5 py-2.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-sm font-medium text-ink">{a.name}</span>
-                  <span className="font-mono text-[11px] text-ink-3">{a.role}</span>
+            <div className="divide-y divide-line border-y border-line">
+              {PUBLICATION.authors.map((a) => (
+                <div key={a.name} className="py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-sm font-medium text-ink">{a.name}</span>
+                    <span className="font-mono text-[11px] text-ink-3">{a.role}</span>
+                  </div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-ink-2">{a.affiliation}</p>
                 </div>
-                <p className="mt-0.5 text-xs leading-relaxed text-ink-2">{a.affiliation}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+          <div>
+            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
               Journal record
             </div>
-            <dl className="divide-y divide-line rounded-sm border border-line bg-bg/65 px-3.5 text-xs">
+            <dl className="divide-y divide-line border-y border-line text-xs">
               {[
                 ["DOI", PUBLICATION.doi],
                 [
@@ -363,7 +387,7 @@ function PublicationPanel() {
                 ["ISSN", `p-ISSN ${PUBLICATION.issnPrint} · e-ISSN ${PUBLICATION.issnOnline}`],
                 ["Publisher", PUBLICATION.publisher],
               ].map(([k, v]) => (
-                <div key={k} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
+                <div key={k} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
                   <dt className="font-mono text-[11px] text-ink-3 uppercase">{k}</dt>
                   <dd className="font-mono text-[11px] text-ink tnum">{v}</dd>
                 </div>
@@ -398,7 +422,7 @@ function PublicationPanel() {
                 variant="ink-outline"
                 size="sm"
                 onClick={copyCitation}
-                className="min-h-7 px-2.5 py-1 font-mono text-[11px]"
+                className="min-h-10 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-ink-accent-emerald" aria-hidden="true" />
@@ -651,30 +675,34 @@ export function Stack() {
         <ConfigPanel />
       </div>
 
-      <div className="mt-14 mb-4">
-        <h3 className="font-display text-2xl font-normal tracking-[-0.015em] text-ink sm:text-3xl">
-          Scope &amp; known limitations
-        </h3>
-      </div>
-      <FigurePlate className="grid sm:grid-cols-2">
-        {LIMITS.map((l, i) => (
-          <div
-            key={l.t}
-            className={cn(
-              "p-6",
-              i < 2 && "border-b border-line",
-              i === 2 && "border-b border-line sm:border-b-0",
-              i % 2 === 0 && "sm:border-r sm:border-line",
-            )}
-          >
-            <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-dropout uppercase">
-              Limitation {l.n}
-            </div>
-            <div className="font-display mt-1.5 text-xl font-normal text-ink">{l.t}</div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-2">{l.d}</p>
+      <div className="mt-10">
+        <FigurePlate>
+          <FigureHeader
+            label="Boundaries"
+            title="Scope & known limitations"
+            meta="4 empirical caveats"
+          />
+          <div className="grid sm:grid-cols-2">
+            {LIMITS.map((l, i) => (
+              <div
+                key={l.t}
+                className={cn(
+                  "p-6",
+                  i < 2 && "border-b border-line",
+                  i === 2 && "border-b border-line sm:border-b-0",
+                  i % 2 === 0 && "sm:border-r sm:border-line",
+                )}
+              >
+                <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-dropout uppercase">
+                  Limitation {l.n}
+                </div>
+                <h3 className="font-display mt-1.5 text-xl font-normal text-ink">{l.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">{l.d}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </FigurePlate>
+        </FigurePlate>
+      </div>
 
       <PublicationPanel />
 

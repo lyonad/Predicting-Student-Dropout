@@ -224,7 +224,7 @@ function Contrast({
                       onBlur={() => onHover(null)}
                       onClick={() => onToggleLock(cls)}
                       className={cn(
-                        "block w-full cursor-pointer rounded-sm px-1.5 py-1 text-left transition-[opacity,background-color] duration-150",
+                        "block min-h-11 w-full cursor-pointer rounded-sm px-1.5 py-2 text-left transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
                         isFocused && "bg-bg-2/75",
                         isDimmed && "opacity-30",
                       )}

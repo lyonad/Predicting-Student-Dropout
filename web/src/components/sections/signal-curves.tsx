@@ -66,8 +66,8 @@ function RocView({ model }: { model: ModelName }) {
   const [hoverFpr, setHoverFpr] = useState<number | null>(null);
 
   const W = 620;
-  const H = 310;
-  const pad = { top: 20, right: 24, bottom: 42, left: 50 };
+  const H = 316;
+  const pad = { top: 26, right: 24, bottom: 42, left: 50 };
   const iw = W - pad.left - pad.right;
   const ih = H - pad.top - pad.bottom;
 
@@ -351,8 +351,8 @@ function CalibrationView({ model }: { model: ModelName }) {
   const active = hovered ?? pinned;
 
   const W = 620;
-  const H = 310;
-  const pad = { top: 20, right: 24, bottom: 42, left: 50 };
+  const H = 316;
+  const pad = { top: 26, right: 24, bottom: 42, left: 50 };
   const iw = W - pad.left - pad.right;
   const ih = H - pad.top - pad.bottom;
 
@@ -654,7 +654,7 @@ function StabilityView({
               onPointerLeave={() => setHoverFold(null)}
               onClick={() => setHoverFold((cur) => (cur === fi ? null : fi))}
               className={cn(
-                "min-h-8 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum transition-colors",
+                "min-h-10 min-w-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum transition-colors sm:min-h-8 sm:min-w-0",
                 hoverFold === fi
                   ? "border-ink bg-ink text-bg"
                   : "border-line bg-surface text-ink-3 hover:border-line-strong hover:text-ink",

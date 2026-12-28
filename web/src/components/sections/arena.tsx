@@ -40,7 +40,7 @@ function ModelPillSwitcher({
             aria-pressed={active}
             onClick={() => onSelect(m)}
             className={cn(
-              "inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-sm px-2 py-1 font-mono text-[11px] font-medium transition-colors",
+              "inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-medium transition-colors sm:min-h-7 sm:px-2",
               active ? "bg-ink text-bg" : "text-ink-3 hover:text-ink",
             )}
           >
@@ -114,7 +114,7 @@ function MetricExplorer({
             role="switch"
             aria-checked={zoom}
             onClick={() => setZoom((z) => !z)}
-            className="flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-ink-2 select-none hover:text-ink"
+            className="flex min-h-10 cursor-pointer items-center gap-2 text-xs font-medium text-ink-2 select-none hover:text-ink sm:min-h-8"
           >
             <span>Zoom axis</span>
             <span
@@ -611,18 +611,19 @@ function Confusion({
                       setPinnedCell((cur) => (cur?.[0] === r && cur?.[1] === c ? null : [r, c]))
                     }
                     className={cn(
-                      "relative flex aspect-square cursor-pointer flex-col items-center justify-center rounded-sm border transition-colors duration-150",
-                      isMiss && "pt-4",
+                      "relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm border px-1 py-1.5 transition-colors duration-150",
                       isActive && "z-10 ring-2 ring-ink",
                     )}
                     style={{
                       background: hexWithAlpha(color, bgAlpha),
                       borderColor: hexWithAlpha(color, borderAlpha),
+                      borderTopWidth: isMiss ? "2.5px" : undefined,
                     }}
                   >
                     {isMiss && (
-                      <span className="absolute top-1 rounded-xs bg-dropout px-1.5 py-0.5 font-mono text-[11px] leading-none font-medium tracking-tight text-white uppercase">
-                        Blind spot
+                      <span className="rounded-xs bg-dropout px-1.5 py-0.5 font-mono text-[11px] leading-none font-medium tracking-tight whitespace-nowrap text-white uppercase">
+                        <span className="hidden sm:inline">Blind spot</span>
+                        <span className="sm:hidden">Miss</span>
                       </span>
                     )}
                     <motion.span
@@ -630,11 +631,11 @@ function Confusion({
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.16 }}
-                      className="font-display text-2xl font-normal text-ink tnum sm:text-[1.7rem]"
+                      className="font-display text-xl leading-none font-normal text-ink tnum sm:text-[1.7rem]"
                     >
                       {count}
                     </motion.span>
-                    <span className="font-mono text-[11px] text-ink-2 tnum">
+                    <span className="font-mono text-[11px] leading-none text-ink-2 tnum">
                       {(n * 100).toFixed(0)}%
                     </span>
                   </button>
@@ -1129,10 +1130,16 @@ function Verdict() {
               Edwards continuity-corrected McNemar paired tests on N = 885 holdout predictions (α =
               0.05). Discordant counts (b vs. c) remain balanced across every pair.
             </p>
-            <div className="grid gap-4 lg:grid-cols-3">
-              {MCNEMAR_PAIRS.map((pair) => (
-                <div key={pair.id} className="rounded-sm border border-line bg-bg/65 p-4">
-                  <div className="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+            <div className="grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {MCNEMAR_PAIRS.map((pair, pi) => (
+                <div
+                  key={pair.id}
+                  className={cn(
+                    "py-5 lg:py-4",
+                    pi === 0 ? "lg:pr-6" : pi === 2 ? "lg:pl-6" : "lg:px-6",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2 pb-3">
                     <span className="font-display text-base font-medium text-ink">
                       {pair.modelA} vs {pair.modelB}
                     </span>
@@ -1141,22 +1148,22 @@ function Verdict() {
                     </Badge>
                   </div>
 
-                  <div className="mt-3 grid grid-cols-2 gap-1.5 text-center font-mono text-xs tnum">
-                    <div className="border border-graduate/30 bg-graduate/[0.08] p-2.5">
+                  <div className="grid grid-cols-2 gap-1.5 text-center font-mono text-xs tnum">
+                    <div className="rounded-xs border border-graduate/30 bg-graduate/[0.08] p-2.5">
                       <div className="text-[11px] text-ink-3">Both right (a)</div>
                       <div className="mt-0.5 text-base font-semibold text-graduate">
                         {pair.bothCorrect}
                       </div>
                     </div>
-                    <div className="border border-line bg-surface p-2.5">
+                    <div className="rounded-xs border border-line bg-bg/70 p-2.5">
                       <div className="text-[11px] text-ink-3">{pair.modelA} only (b)</div>
                       <div className="mt-0.5 text-base font-semibold text-ink">{pair.aOnly}</div>
                     </div>
-                    <div className="border border-line bg-surface p-2.5">
+                    <div className="rounded-xs border border-line bg-bg/70 p-2.5">
                       <div className="text-[11px] text-ink-3">{pair.modelB} only (c)</div>
                       <div className="mt-0.5 text-base font-semibold text-ink">{pair.bOnly}</div>
                     </div>
-                    <div className="border border-dropout/30 bg-dropout/[0.07] p-2.5">
+                    <div className="rounded-xs border border-dropout/30 bg-dropout/[0.07] p-2.5">
                       <div className="text-[11px] text-ink-3">Both wrong (d)</div>
                       <div className="mt-0.5 text-base font-semibold text-dropout">
                         {pair.bothIncorrect}
@@ -1164,10 +1171,10 @@ function Verdict() {
                     </div>
                   </div>
 
-                  <div className="mt-3 space-y-1 border-t border-line pt-2.5 font-mono text-[11px] tnum">
+                  <div className="mt-3.5 space-y-1.5 border-t border-line pt-3 font-mono text-[11px] tnum">
                     <div className="flex justify-between">
                       <span className="text-ink-3">Net diff (b − c)</span>
-                      <span className="text-ink">
+                      <span className="font-medium text-ink">
                         {pair.netDiff > 0 ? "+" : ""}
                         {pair.netDiff} students
                       </span>
@@ -1273,7 +1280,7 @@ export function Arena() {
         id="arena-title"
         index="03"
         kicker="Model benchmark"
-        folio="50 Optuna TPE Trials · 5-Fold CV · N_test = 885"
+        folio={"50 Optuna TPE Trials · 5-Fold CV · N_test\u00A0=\u00A0885"}
         title="Three boosted-tree architectures under identical rules."
         lead="50 Bayesian optimization trials per architecture over 5-fold stratified CV, evaluated once on the sealed 885-student holdout split."
       />

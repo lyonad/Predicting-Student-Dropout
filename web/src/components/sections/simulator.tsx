@@ -400,7 +400,7 @@ export function Simulator() {
                     aria-pressed={state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: true })}
                     className={cn(
-                      "min-h-8 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors",
+                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       state.tuitionUpToDate
                         ? "bg-graduate text-white"
                         : "text-ink-2 hover:text-ink",
@@ -413,7 +413,7 @@ export function Simulator() {
                     aria-pressed={!state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: false })}
                     className={cn(
-                      "min-h-8 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors",
+                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.tuitionUpToDate
                         ? "bg-dropout text-white"
                         : "text-ink-2 hover:text-ink",
@@ -431,7 +431,7 @@ export function Simulator() {
                     aria-pressed={state.scholarship}
                     onClick={() => update({ scholarship: true })}
                     className={cn(
-                      "min-h-8 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors",
+                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       state.scholarship ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
                     )}
                   >
@@ -442,7 +442,7 @@ export function Simulator() {
                     aria-pressed={!state.scholarship}
                     onClick={() => update({ scholarship: false })}
                     className={cn(
-                      "min-h-8 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors",
+                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.scholarship
                         ? "border border-line bg-surface text-ink"
                         : "text-ink-2 hover:text-ink",
@@ -539,10 +539,15 @@ export function Simulator() {
             </div>
           </Card>
 
-          {/* Assigned empirical tier */}
+          {/* Assigned empirical tier — primary focal readout */}
           <Card
             padding="lg"
-            style={{ borderTopWidth: "3px", borderTopColor: tierMeta.accent }}
+            className="border-line-strong/80 shadow-sm"
+            style={{
+              borderTopWidth: "4px",
+              borderTopColor: tierMeta.accent,
+              backgroundImage: `linear-gradient(180deg, ${hexWithAlpha(tierMeta.accent, 0.045)} 0%, transparent 110px)`,
+            }}
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>

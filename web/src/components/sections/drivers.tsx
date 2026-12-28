@@ -556,7 +556,7 @@ export function Drivers() {
                       aria-pressed={domainFilter === null}
                       onClick={() => setDomainFilter(null)}
                       className={cn(
-                        "tactile-press min-h-8 cursor-pointer rounded-sm border px-2.5 py-1 transition-colors",
+                        "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 transition-colors sm:min-h-8",
                         domainFilter === null
                           ? "border-ink bg-ink text-bg"
                           : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
@@ -573,7 +573,7 @@ export function Drivers() {
                           aria-pressed={active}
                           onClick={() => setDomainFilter((cur) => (cur === d ? null : d))}
                           className={cn(
-                            "tactile-press flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors",
+                            "tactile-press flex min-h-10 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors sm:min-h-8",
                             active
                               ? "border-ink bg-ink text-bg"
                               : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",

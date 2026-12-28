@@ -720,7 +720,7 @@ export function Radar() {
                     type="button"
                     onClick={() => setT(p.t)}
                     className={cn(
-                      "tactile-press min-h-8 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px]",
+                      "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] sm:min-h-8",
                       t === p.t
                         ? "border-ink bg-ink text-bg"
                         : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
@@ -733,7 +733,7 @@ export function Radar() {
                   type="button"
                   onClick={() => setT(prep.optimalT)}
                   className={cn(
-                    "tactile-press min-h-8 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum",
+                    "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum sm:min-h-8",
                     t === prep.optimalT
                       ? "border-catboost bg-catboost text-white"
                       : "border-catboost/40 bg-catboost/[0.06] text-catboost hover:border-catboost",

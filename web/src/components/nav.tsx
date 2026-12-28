@@ -21,6 +21,7 @@ const LINKS = [
 
 export function Nav() {
   const [active, setActive] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -30,6 +31,7 @@ export function Nav() {
   useEffect(() => {
     let rafPending = false;
     let currentActive = "";
+    let currentScrolled = false;
     const update = () => {
       rafPending = false;
       const doc = document.documentElement;
@@ -38,6 +40,12 @@ export function Nav() {
       if (bar) {
         const ratio = Math.min(1, Math.max(0, window.scrollY / max));
         bar.style.transform = `scaleX(${ratio})`;
+      }
+
+      const nextScrolled = window.scrollY > 12;
+      if (nextScrolled !== currentScrolled) {
+        currentScrolled = nextScrolled;
+        setScrolled(nextScrolled);
       }
 
       let next = "";
@@ -115,19 +123,22 @@ export function Nav() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-[var(--z-nav)] border-b border-line bg-bg/95 backdrop-blur-xs"
+      className={cn(
+        "sticky top-0 z-[var(--z-nav)] border-b bg-bg/95 backdrop-blur-xs transition-[border-color,box-shadow] duration-200",
+        scrolled ? "border-line-strong/80 shadow-xs" : "border-line",
+      )}
     >
       <nav
         aria-label="Primary"
         className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
       >
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <a
             href="#top"
-            className="group flex shrink-0 items-baseline gap-2.5"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2.5"
             aria-label="Beacon — home"
           >
-            <span className="font-display text-[1.32rem] font-medium tracking-[-0.025em] text-ink">
+            <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
               Beacon
             </span>
             <span
@@ -192,7 +203,7 @@ export function Nav() {
             className={buttonClasses({
               variant: "secondary",
               size: "touch",
-              className: "h-10 min-w-10 px-2.5 sm:h-9 sm:px-3",
+              className: "h-11 min-w-11 px-2.5 sm:h-9 sm:min-w-0 sm:px-3",
             })}
           >
             <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
@@ -211,7 +222,7 @@ export function Nav() {
             className={buttonClasses({
               variant: "icon",
               size: "touch",
-              className: "h-10 w-10 text-ink xl:hidden",
+              className: "h-11 w-11 text-ink xl:hidden",
             })}
           >
             {open ? (

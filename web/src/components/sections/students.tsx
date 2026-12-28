@@ -633,7 +633,7 @@ export function Students() {
             flash && "ring-2 ring-catboost/60",
           )}
         >
-          <div className="flex gap-1.5 overflow-x-auto border-b border-line bg-bg-2/55 p-3 lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0">
+          <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-line bg-bg-2/55 p-3 lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0">
             {list.map((s) => {
               const active = s.id === current.id;
               const color = CLASS_META[s.trueClass as OutcomeClass].color;
@@ -645,7 +645,7 @@ export function Students() {
                   aria-pressed={active}
                   onClick={() => setSel(s.id)}
                   className={cn(
-                    "flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-left transition-colors duration-150",
+                    "flex shrink-0 snap-start cursor-pointer items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-left transition-colors duration-150",
                     active
                       ? "border-ink bg-surface text-ink shadow-xs"
                       : "border-transparent text-ink-2 hover:bg-surface/65",

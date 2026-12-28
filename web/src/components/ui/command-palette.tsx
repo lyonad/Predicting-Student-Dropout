@@ -128,6 +128,13 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inField =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.tagName === "SELECT" ||
+        target?.isContentEditable;
+
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((v) => {
@@ -140,6 +147,9 @@ export function CommandPalette() {
           }
           return !v;
         });
+      } else if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        openPalette();
       } else if (e.key === "Escape") {
         setOpen(false);
       }
@@ -406,7 +416,7 @@ export function CommandPalette() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/60 px-4 py-2 font-mono text-[11px] text-ink-3">
               <span>↑↓ navigate · Enter open · Esc close</span>
-              <span>⌘K / Ctrl+K</span>
+              <span>⌘K / Ctrl+K · /</span>
             </div>
           </motion.div>
         </motion.div>
