@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, BookOpen, Compass, Search, Sparkles, User, X } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Compass, Search, User, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -299,7 +299,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
             exit={{ opacity: 0, y: -5, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-sm border border-line-strong border-t-2 border-t-ink bg-surface shadow-modal"
+            className="w-full max-w-xl overflow-hidden rounded-md border border-line-strong border-t-2 border-t-ink bg-surface shadow-modal"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 py-3 transition-colors focus-within:border-ink">
               <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
@@ -375,7 +375,7 @@ export function CommandPalette() {
                                 ? Compass
                                 : item.group === "Holdout cases"
                                   ? User
-                                  : Sparkles;
+                                  : Activity;
                           return (
                             <li key={item.id}>
                               <button
@@ -396,10 +396,10 @@ export function CommandPalette() {
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-line bg-bg"
+                                  className="grid h-5 w-5 shrink-0 place-items-center text-ink-3"
                                   style={item.color ? { color: item.color } : undefined}
                                 >
-                                  <Icon className="h-3.5 w-3.5" />
+                                  <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                   <span className="block truncate text-sm font-medium text-ink">

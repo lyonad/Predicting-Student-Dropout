@@ -236,7 +236,8 @@ data/data.csv (4.424 × 36)
 - [`scripts/README.md`](./scripts/README.md) | Dokumentasi `export_web_data.py` dan `generate_flowchart.py`.
 - [`data/README.md`](./data/README.md) | Metadata dan kamus lengkap 36 fitur dataset UCI #697.
 - [`PRODUCT.md`](./PRODUCT.md) | Spesifikasi produk dan prinsip desain dual-audience.
-- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Sistem desain Beacon (token OKLCH, tipografi 2-font, Exception Registry `E1–E7`, kontrak aksesibilitas & cetak A4).
+- [`DESIGN_GUARDRAILS.md`](./DESIGN_GUARDRAILS.md) | Ringkasan 1 halaman seluruh aturan anti-regresi & standar kontributor Beacon.
+- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Sistem desain Beacon (token OKLCH, tipografi 2-font, Exception Registry `EX-01`–`EX-07`, kontrak aksesibilitas & cetak A4).
 - [`DESIGN_ROADMAP.md`](./DESIGN_ROADMAP.md) | Evolution Ledger (Pass 1–6+), scorecard 12 dimensi, dan anti-regression locks.
 - [`DESIGN_QA_CHECKLIST.md`](./DESIGN_QA_CHECKLIST.md) | Daftar cek QA permanen sebelum rilis.
 

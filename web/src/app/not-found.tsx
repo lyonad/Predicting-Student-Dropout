@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
+import { MissingFolioMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { FigurePlate } from "@/components/ui/card";
 import { CommandPalette } from "@/components/ui/command-palette";
@@ -52,6 +53,7 @@ export default function NotFound() {
         {/* exception: EX-07 | Expressive editorial italic erratum 404 plate preserving monograph shell */}
         <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
+            <MissingFolioMark className="mb-5" />
             <h1 className="font-display text-[clamp(2.3rem,4.5vw,3.6rem)] leading-[1.06] font-normal tracking-[-0.025em] text-balance text-ink">
               This folio is not in the <span className="italic">monograph.</span>
             </h1>
@@ -87,7 +89,7 @@ export default function NotFound() {
           </div>
 
           <div className="lg:col-span-5">
-            <FigurePlate>
+            <FigurePlate className="plate-ticks">
               <div className="border-b border-line bg-bg-2/45 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink uppercase">
                 Suggested destinations
               </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useEffect } from "react";
+import { BeaconMark } from "@/components/ui/beacon-mark";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FigurePlate } from "@/components/ui/card";
@@ -29,7 +30,10 @@ export default function ErrorPage({
             <span className="inline-block h-1.5 w-1.5 bg-dropout" aria-hidden="true" />
             Runtime recovery
           </span>
-          <span>Beacon</span>
+          <span className="inline-flex items-center gap-1.5 text-ink">
+            <BeaconMark className="h-3.5 w-3.5" />
+            Beacon
+          </span>
         </div>
 
         <FigurePlate className="mt-3 p-6 sm:p-8">

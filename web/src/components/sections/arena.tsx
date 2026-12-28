@@ -1110,7 +1110,7 @@ function Verdict() {
   return (
     <FigurePlate
       id="verdict"
-      className="double-rule border-t-0 bg-surface-chart p-6 sm:p-8"
+      className="double-rule plate-ticks border-t-0 bg-surface-chart p-6 sm:p-8"
       style={{ "--band-bg": "var(--surface-chart)" } as React.CSSProperties}
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">

@@ -122,6 +122,7 @@ export function Hero() {
               </span>
               <a
                 href="#publication"
+                data-beacon-cta="hero-publication"
                 className="inline-flex min-h-6 items-center py-0.5 whitespace-nowrap text-catboost underline-offset-4 hover:underline"
               >
                 Extended companion
@@ -142,6 +143,7 @@ export function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href="#radar"
+              data-beacon-cta="hero-radar"
               className={buttonClasses({ variant: "primary", size: "md", className: "group" })}
             >
               Explore Risk Radar
@@ -152,6 +154,7 @@ export function Hero() {
             </a>
             <a
               href="#arena"
+              data-beacon-cta="hero-benchmark"
               className={buttonClasses({ variant: "secondary", size: "md" })}
             >
               Model benchmark
@@ -160,6 +163,7 @@ export function Hero() {
               href={PUBLICATION.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-beacon-cta="hero-pdf"
               className="group inline-flex min-h-11 items-center gap-1 px-1 text-[13px] font-medium whitespace-nowrap text-catboost underline-offset-4 hover:text-ink hover:underline sm:min-h-10 sm:border-s sm:border-line sm:ps-3.5"
             >
               Read PDF
@@ -174,7 +178,7 @@ export function Hero() {
 
         {/* Framed Figure 01: Direct-Labeled & Linked-Brushing Cohort Outcome Flow */}
         <figure className="lg:col-span-6">
-          <FigurePlate id="fig-01">
+          <FigurePlate id="fig-01" className="plate-ticks">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
               <span className="font-semibold text-ink">Fig. 01 | First-year cohort flow</span>
               <div className="flex items-center gap-1.5">
@@ -304,7 +308,7 @@ export function Hero() {
           >
             <a
               href={item.href}
-              className="group block px-2 py-3.5 transition-colors duration-150 hover:bg-surface/80 sm:py-4 lg:px-3"
+              className="editorial-rule-hover group block px-2 py-3.5 transition-colors duration-150 hover:bg-surface/80 sm:py-4 lg:px-3"
             >
               <dt className="flex items-start justify-between gap-1.5 text-[11px] leading-snug font-medium text-ink-2 sm:items-center sm:text-xs">
                 <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">

@@ -152,6 +152,7 @@ export function SectionBand({
   return (
     <section
       id={id}
+      data-tone={tone}
       style={bandStyle}
       className={cn(
         "section-frame scroll-mt-16",

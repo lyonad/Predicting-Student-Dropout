@@ -7,11 +7,12 @@ Repeatable pre-release quality contract for **Beacon** (`web/`). Run after any U
 ## 1. Build & Static Route Gate
 - [ ] `cd web && npx tsc --noEmit` exits `0`.
 - [ ] `cd web && npm run lint` exits `0` with `0` warnings.
-- [ ] `cd web && npm run build` exits `0` and statically prerenders `/`, `/_not-found`, `/icon.svg`, and `/opengraph-image`.
+- [ ] `cd web && npm run build` exits `0` and statically prerenders `/`, `/_not-found`, `/apple-icon`, `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, `/robots.txt`, and `/sitemap.xml` (single adaptive `icon.svg`; valid `ScholarlyArticle` JSON-LD on `/`; zero stale `favicon.ico` or unreferenced boilerplate assets in `web/public/`).
 - [ ] Zero raw hex colors (`#...`) added inside TSX components (all colors live in `globals.css` + `lib/tokens.ts`).
 - [ ] Zero monospace/typewriter font families (`IBM Plex Mono`, `Courier`, `ui-monospace`) and zero scroll progress bars in `Nav`.
 - [ ] Zero em-dashes (`—`, `U+2014`) in UI copy, figure/table headers, aria-labels, Markdown exports, or browser tab `<title>` (use `|` for title/header/label separators and `;`/`:`/`,` in prose; preserve en-dash `–` strictly for numeric ranges).
 - [ ] Anti-slop editorial hygiene: **`0`** false-affordance bordered passive `<Badge>` elements (`border-transparent` soft tint only, visually distinct from bordered interactive `Button`/`FilterChip`), **`0`** decorative non-data status dots on section headings/colophon/marquee, **`0`** runtime/spec chip clouds (use `<dl>` spec rows), and **`0`** section-level facts stamped across 100% of sibling cards.
+- [ ] Architectural DNA & brand unity: `<BeaconMark />` present across `icon.svg`, `Nav`, `Footer`, `error.tsx`, and `/opengraph-image`; contextual radii preserved (`0px` `.figure-frame`, `2px` controls, `4px` modals); `.plate-ticks` capped strictly to 3 centerpiece plates; **`0`** `Sparkles` or icon-box list clutter; token-bound `EmptyPlateMark` & `MissingFolioMark` SVGs intact.
 
 ## 2. Computed Contrast, Typography & Token Hygiene
 - [ ] True canvas-resolved OKLCH-to-sRGB WCAG 2.2 AA+ contrast (`>= 4.5:1` body, `>= 3.0:1` large display/UI): **`0`** HTML failures (including `/alpha` modifiers like `Nav` numbers, `Radar` alerts, and `Stack` JSON line numbers), **`0`** SVG `<text>` failures, **`0`** placeholder failures.
@@ -30,7 +31,8 @@ Repeatable pre-release quality contract for **Beacon** (`web/`). Run after any U
 - [ ] Flow-relative CSS logical utilities (`ps-/pe-/ms-/me-/border-s-/border-e-/rounded-e-/text-start/text-end`) used on all new/edited components.
 
 ## 4. Screen-Reader Linearized Transcript & Keyboard Mastery
-- [ ] Single `<h1>` per route, **`0`** skipped heading levels, **`0`** duplicate `id`s, **`0`** orphan inputs, **`0`** nested interactive controls, **`0`** positive `tabindex`, **`0`** non-semantic clickable `<div>`/`<tr>`.
+- [ ] Single `<h1>` per route, **`0`** skipped heading levels, **`0`** duplicate `id`s, **`0`** broken `aria-controls`/`aria-labelledby`/`aria-describedby` references (`aria-controls` bound conditionally on closed drawers), **`0`** orphan inputs, **`0`** nested interactive controls, **`0`** positive `tabindex`, **`0`** non-semantic clickable `<div>`/`<tr>`.
+- [ ] Mobile `Nav` drawer auto-closes cleanly on resize to desktop (`matchMedia("(min-width: 1280px)")`) and returns focus to trigger on `Escape`.
 - [ ] Every data `<table>` has `<caption className="sr-only">` plus explicit `scope="col"` and `scope="row"` headers.
 - [ ] Every `target="_blank"` link uses `rel="noopener noreferrer"` and announces new-tab opening (`<span className="sr-only"> (opens in new tab)</span>`).
 - [ ] Dynamic filter/threshold outputs (`Drivers`, `Stack` references, `Radar` verdict, `ToastProvider`) expose `aria-live="polite"`.

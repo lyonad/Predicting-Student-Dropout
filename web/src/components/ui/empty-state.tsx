@@ -1,6 +1,7 @@
 "use client";
 
-import { RotateCcw, SearchX } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import { EmptyPlateMark } from "@/components/ui/beacon-mark";
 import { Button, FilterChip } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +33,7 @@ export function EmptyState({
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="mb-3 grid h-9 w-9 place-items-center rounded-sm border border-line-strong bg-surface text-ink-3"
-      >
-        <SearchX className="h-4 w-4" />
-      </span>
+      <EmptyPlateMark className="mb-3" />
       <p className="text-sm font-medium text-ink">{title}</p>
       {description && (
         <p className="mt-1 max-w-md text-xs leading-relaxed text-ink-3">{description}</p>

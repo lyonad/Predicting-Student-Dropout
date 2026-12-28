@@ -294,12 +294,14 @@ footer p {
   box-shadow: var(--shadow-xs);
 }
 
+/* Contextual material geometry: engraved statistical plates use razor-sharp 0px corners,
+   distinct from 2px interactive controls (Button/FilterChip/Input) and 4px modal overlays. */
 @utility figure-frame {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-top: 2px solid var(--line-ink);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   overflow: hidden;
   box-shadow: var(--shadow-xs);
   transition: border-color 150ms var(--ease-editorial);
@@ -307,6 +309,57 @@ footer p {
 
 .figure-frame:has(:focus-visible) {
   border-color: var(--line-strong);
+}
+
+/* Ownable Archival Broadsheet Specimen motif: whisper-quiet 7px bottom registration ticks
+   reserved strictly for the 3 focal centerpiece plates (Fig. 01, #verdict, 404 destinations). */
+.plate-ticks::before,
+.plate-ticks::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  z-index: 2;
+  border-bottom: 1px solid var(--line-strong);
+}
+.plate-ticks::before {
+  inset-inline-start: 4px;
+  border-inline-start: 1px solid var(--line-strong);
+}
+.plate-ticks::after {
+  inset-inline-end: 4px;
+  border-inline-end: 1px solid var(--line-strong);
+}
+
+/* Earned signature tactile micro-detail: crisp GPU scaleX hairline rule glides on fine-pointer hover */
+.editorial-rule-hover {
+  position: relative;
+}
+.editorial-rule-hover::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .editorial-rule-hover::after {
+    transition:
+      transform 220ms var(--ease-editorial),
+      opacity 160ms var(--ease-editorial);
+  }
+  .editorial-rule-hover:hover::after,
+  .editorial-rule-hover:focus-visible::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 /* Touch-safe directional cue: always subtly visible on touch/coarse devices, hover-revealed on fine pointers */
@@ -330,12 +383,20 @@ footer p {
 @media (prefers-reduced-transparency: reduce) {
   body > header {
     background-color: var(--bg) !important;
+    -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 }
 
 @utility section-frame {
   contain: layout style;
+}
+
+/* Scale-proofing guard: if future editors reorder or drop a chapter causing two same-tone
+   bands to touch consecutively, inject an automatic 1px hairline chapter boundary. */
+section[data-tone="paper"] + section[data-tone="paper"],
+section[data-tone="vellum"] + section[data-tone="vellum"] {
+  border-top: 1px solid var(--line);
 }
 
 .ink-climax {

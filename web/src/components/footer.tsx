@@ -1,16 +1,18 @@
 import { ArrowUpRight } from "lucide-react";
+import { BeaconMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { PUBLICATION } from "@/lib/beacon";
 
 export function Footer() {
   return (
     /* exception: EX-07 | Inverted dark archival colophon closing bookending the light monograph */
-    <footer className="bg-ink-bg text-ink-fg">
+    <footer className="ink-climax border-t border-ink-border bg-ink-bg text-ink-fg">
       <div className="mx-auto max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
         <div className="grid gap-8 border-b border-ink-border pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <div className="mb-3 font-mono text-[11px] tracking-[0.09em] text-ink-fg-muted uppercase">
-              Colophon · Beacon Research Companion
+            <div className="mb-3 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.09em] text-ink-fg-muted uppercase">
+              <BeaconMark variant="dark" className="h-4 w-4" />
+              <span>Colophon · Beacon Research Companion</span>
             </div>
             <h2 className="font-display font-display-tight text-[clamp(2rem,1.5rem+1.65vw,3rem)] leading-[1.08] font-normal tracking-[-0.022em] text-balance text-ink-fg">
               Scores flag risk; <span className="italic text-ink-fg-2">advisors</span> change

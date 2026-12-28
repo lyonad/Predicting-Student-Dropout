@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { BeaconMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { EASE_EDITORIAL } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
@@ -68,9 +69,11 @@ export function Nav() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
     };
   }, []);
 
@@ -136,11 +139,17 @@ export function Nav() {
         setOpen(false);
       }
     };
+    const mqDesktop = window.matchMedia("(min-width: 1280px)");
+    const onDesktopEnter = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
+    mqDesktop.addEventListener("change", onDesktopEnter);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onClick);
+      mqDesktop.removeEventListener("change", onDesktopEnter);
     };
   }, [open]);
 
@@ -165,9 +174,10 @@ export function Nav() {
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <a
             href="#top"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-2.5"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2"
             aria-label="Beacon | home"
           >
+            <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
             <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
               Beacon
             </span>
@@ -248,7 +258,7 @@ export function Nav() {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls={open ? "mobile-nav" : undefined}
             className={buttonClasses({
               variant: "icon",
               size: "touch",

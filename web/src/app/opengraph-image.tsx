@@ -44,6 +44,23 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                gap: 3,
+                width: 26,
+                height: 26,
+                padding: 4,
+                border: `2px solid ${INK.primary}`,
+                background: SURFACE.paper,
+              }}
+            >
+              <div style={{ width: 15, height: 3, background: CLASS_INK.Graduate }} />
+              <div style={{ width: 6, height: 3, background: CLASS_INK.Enrolled }} />
+              <div style={{ width: 10, height: 3, background: CLASS_INK.Dropout }} />
+            </div>
             <span style={{ fontWeight: 700, color: INK.primary }}>BEACON</span>
             <span>·</span>
             <span>{`${PUBLICATION.journalShort} VOL. ${PUBLICATION.volume}, NO. ${PUBLICATION.issue} (${PUBLICATION.year})`}</span>
@@ -61,9 +78,10 @@ export default function OpenGraphImage() {
               lineHeight: 1.08,
               letterSpacing: "-0.03em",
               color: INK.primary,
+              maxWidth: 880,
             }}
           >
-            Predicting student dropout before year two.
+            {"Predicting student dropout before\u00A0year\u00A0two."}
           </div>
           <div
             style={{

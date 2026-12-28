@@ -63,7 +63,7 @@ export function Marquee() {
                 });
               }}
               className={cn(
-                "group cursor-pointer py-3.5 text-left transition-colors duration-150 hover:bg-surface/80",
+                "editorial-rule-hover group cursor-pointer py-3.5 text-left transition-colors duration-150 hover:bg-surface/80",
                 i === 0 ? "lg:pr-4" : i === 4 ? "lg:pl-4" : "lg:px-4",
                 "sm:px-3",
                 i >= 2 && "sm:border-t sm:border-line lg:border-t-0",

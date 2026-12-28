@@ -18,6 +18,9 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Beacon | Student Dropout & Academic Success Benchmark",
   description:
     "Extended interactive research companion to Djuanda & Arifudin (JISI, Vol. 8, No. 6, 2026) comparing XGBoost, LightGBM, and CatBoost on 4,424 undergraduate records from the Polytechnic Institute of Portalegre.",
@@ -33,6 +36,9 @@ export const metadata: Metadata = {
     "Journal of Information Systems and Informatics",
   ],
   openGraph: {
+    siteName: "Beacon",
+    locale: "en_US",
+    url: "/",
     title: "Beacon | Student Dropout & Academic Success Benchmark",
     description:
       "Extended interactive companion to Djuanda & Arifudin (JISI 2026, doi:10.63158/journalisi.v8i6.1963): cohort profiles, holdout cases, ROC/calibration diagnostics, threshold tradeoffs, and intervention tiers.",

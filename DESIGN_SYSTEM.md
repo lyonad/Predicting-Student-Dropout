@@ -154,3 +154,36 @@ Single source of truth: CSS variables in `web/src/app/globals.css` (hex fallback
 | `{pct}% similarity` boxed pill beside outcome status | Plain tabular inline sequence `· {pct}% match` (`simulator.tsx`) |
 | `Click to inspect` / `Linked filter` meta strings | Concrete scope facts: `5 row-wise ratios` / `100-student unit grid` (`lab.tsx`, `cohort.tsx`) |
 
+---
+
+## 8. Architectural DNA, Ownable Brand Signature & Visual Craft (Pass 8+)
+
+### Ownable Domain Motif: Archival Broadsheet Specimen Grammar
+- **Winner:** Data-honest 3-bar `<BeaconMark />` (`web/src/components/ui/beacon-mark.tsx`, encoding the exact `49.9% Graduate / 17.9% Enrolled / 32.1% Dropout` cohort mix across `icon.svg`, `Nav`, `Footer` colophon, `error.tsx`, and `opengraph-image.tsx`) + archival `.double-rule` chapter mastheads + whisper-quiet `7px` `.plate-ticks` registration crops reserved strictly for the **3 centerpiece plates** (`Fig. 01`, `#verdict`, `/404` Suggested Destinations; `~10%` visual presence).
+- **Rejected Motifs:** (B) Dotted blueprint coordinate grids behind prose (generic SaaS dev-tool clone, lowers reading calm); (C) Ornamental serif drop-caps & fleurons (novelistic rather than empirical research, harms mobile scanability).
+
+### Contextual Material Radius Matrix
+| Component Role | Radius | Material Rationale |
+|---|---|---|
+| Engraved statistical plates (`.figure-frame`, `<canvas>` mats) | **`0px`** | Sharp square-cut archival paper folios distinct from clickable chrome |
+| Interactive cards, controls & inputs (`.card`, `Button`, `FilterChip`, `SearchInput`) | **`2px` (`rounded-sm`)** | Subtle tactile easing signaling interactive affordance |
+| Passive semantic highlight tags (`Badge`) & color swatches | **`1px` (`rounded-xs`)** | Quiet borderless editorial ink marks (`0` false affordances) |
+| Elevated floating overlays (`CommandPalette` modal) | **`4px` (`rounded-md`)** | Distinct floating modal plane above canvas |
+
+### Iconography, Inline SVG & Earned Tactile Craft
+- **Icon Discipline:** Zero `Sparkles` or AI cliché icons; zero repetitive mini bordered icon boxes in lists (`CommandPalette` uses bare `1.75`-stroke `lucide-react` icons aligned on baseline).
+- **Bespoke Token-Bound SVGs (`beacon-mark.tsx`):** `<BeaconMark />` (light & dark variants), `<EmptyPlateMark />` (unfilled 3-bar plate replacing `SearchX`-in-a-box in `EmptyState`), and `<MissingFolioMark />` (indexed monograph leaves with dashed uncatalogued center leaf on `/404`), all `aria-hidden="true"` and strictly bound to semantic CSS tokens.
+- **Earned Tactile Signature (Reduced-Motion Safe):** `.editorial-rule-hover` (`globals.css`) glides a `2px` GPU `scaleX(0 → 1)` top ink rule on fine-pointer hover/focus-visible across the Hero 4-KPI ledger and Top-5 consensus signals strip, strictly guarded by `@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`.
+
+---
+
+## 9. Off-Site Touchpoints, Post-Action Closure & Scale-Proofing (Pass 10+)
+
+- **SERP & Scholarly Indexing:** Concise 53-character `<title>` (`Beacon | Student Dropout & Academic Success Benchmark`), `alternates.canonical: "/"`, Highwire `citation_*` tags (`layout.tsx`), Schema.org `ScholarlyArticle` + UCI #697 `Dataset` JSON-LD (`page.tsx`), plus native `robots.ts` and `sitemap.ts`.
+- **Social & Browser Chrome Touchpoints:** `1200×630` `opengraph-image.tsx` (brand-marked, balanced 2-line headline, safe padding), `180×180` solid-paper `apple-icon.tsx`, adaptive light/dark `icon.svg` (`@media (prefers-color-scheme: dark)`), `manifest.ts` (`theme_color: "#f5f2eb"`), and `openGraph.siteName` / `locale: "en_US"`.
+- **Deep-Link & Post-Action Closure:** `Nav` listens to `hashchange` alongside scroll/resize so shared anchors (`/#verdict`, `/#publication`, `/#fig-05`) orient immediately; copy/download actions surface structured `Toast` feedback with next-step detail; `Simulator` preserves dismissible `Loaded: H-XXXX` context + `Reset` + `Open Student` return handoff.
+- **Sloppy-Editor & Growth Resilience:** `SectionBand` sets `data-tone={tone}` paired with a CSS sibling rule (`section[data-tone="X"] + section[data-tone="X"] { border-top: 1px solid var(--line) }`) so reordering/deleting chapters never merges adjacent bands; optional fields (`folio`, `lead`, `title`, `meta`, `doi`, `digest`, `note`) collapse cleanly with zero stray `· ·` separators.
+- **1-Page Contributor Summary:** See [`DESIGN_GUARDRAILS.md`](./DESIGN_GUARDRAILS.md).
+
+
+
