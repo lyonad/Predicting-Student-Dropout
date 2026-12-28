@@ -4,7 +4,7 @@ import { CLASS_INK, INK, MODEL_INK, SURFACE } from "@/lib/tokens";
 import { CLASS_DISTRIBUTION, MASTER_METRICS } from "@/data/extractedData";
 
 export const alt =
-  "Beacon — Student Dropout & Academic Success Benchmark (Djuanda & Arifudin, JISI 2026)";
+  "Beacon | Student Dropout & Academic Success Benchmark (Djuanda & Arifudin, JISI 2026)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

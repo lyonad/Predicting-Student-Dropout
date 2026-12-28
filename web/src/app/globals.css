@@ -2,7 +2,7 @@
 @source "../";
 
 /* ================================================================== */
-/*  BEACON DESIGN SYSTEM — Archival Paper & Lithographic Print Tokens  */
+/*  BEACON DESIGN SYSTEM | Archival Paper & Lithographic Print Tokens  */
 /* ================================================================== */
 :root {
   /* ── Light Paper Surface Scale ──────────────────────────────────── */
@@ -59,6 +59,21 @@
   --model-lightgbm: var(--lightgbm);
   --signal-alarm: var(--dropout);
   --class-enrolled: var(--enrolled);
+
+  /* ── 3-Tier Spatial Architecture (Micro / Meso / Macro) ─────────── */
+  --space-micro-1: 0.25rem; /* 4px  | icon-to-label / tight inner bond */
+  --space-micro-2: 0.5rem;  /* 8px  | chip gaps / inline clusters */
+  --space-meso-1: 1rem;     /* 16px | sibling card grid gutter */
+  --space-meso-2: 1.5rem;   /* 24px | group-to-group / form row gap */
+  --space-macro-tight: clamp(3rem, 2.2rem + 2.5vw, 4.5rem);      /* 48–72px */
+  --space-macro-balanced: clamp(3.5rem, 2.5rem + 3vw, 5rem);     /* 56–80px */
+  --space-macro-airy: clamp(4rem, 2.8rem + 3.5vw, 6rem);         /* 64–96px */
+
+  /* ── Fluid Modular Type Scale (Newsreader display tiers) ────────── */
+  /* Intentional Exception #1: Hero display uses bespoke fluid lockup scale */
+  --text-hero: clamp(2.4rem, 1.75rem + 2.55vw, 4.05rem);
+  --text-h2: clamp(1.9rem, 1.35rem + 1.8vw, 2.85rem);
+  --text-h3: clamp(1.35rem, 1.15rem + 0.55vw, 1.625rem);
 
   /* ── Border Radius Scale ────────────────────────────────────────── */
   --radius-xs: 1px;
@@ -145,7 +160,7 @@
   --shadow-md: var(--shadow-md);
   --shadow-modal: var(--shadow-modal);
 
-  /* Typography — Editorial Serif (Newsreader) + Swiss Neo-Grotesque Sans (Geist) */
+  /* Typography | Editorial Serif (Newsreader) + Swiss Neo-Grotesque Sans (Geist) */
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -157,6 +172,7 @@
 html {
   background: var(--bg);
   color-scheme: light;
+  font-kerning: normal;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   scrollbar-gutter: stable;
@@ -188,7 +204,13 @@ body::before {
 
 .font-display {
   font-optical-sizing: auto;
+  font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 1, "onum" 0;
+}
+
+/* Subtle positive word-spacing compensates for tight negative tracking on large Newsreader headlines */
+.font-display-tight {
+  word-spacing: 0.015em;
 }
 
 /* Data / label typography uses clean tabular neo-grotesque figures without monospace clutter */
@@ -312,12 +334,12 @@ body::before {
   transform: translateY(0.5px) scale(0.988);
 }
 
-/* Tactile architectural range slider */
+/* Tactile architectural range slider | compact on desktop for tight 1:3 Gestalt label bonding, 44px on mobile touch */
 input[type="range"].beacon-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 36px;
+  height: 24px;
   background: transparent;
   outline: none;
   cursor: pointer;

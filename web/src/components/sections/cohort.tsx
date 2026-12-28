@@ -287,14 +287,14 @@ export function Cohort() {
   }));
 
   return (
-    <SectionBand id="cohort" tone="paper" aria-labelledby="cohort-title">
+    <SectionBand id="cohort" tone="paper" rhythm="airy" aria-labelledby="cohort-title">
       <SectionHeading
         id="cohort-title"
         index="01"
         kicker="The cohort"
         folio="N = 4,424 · 17 Programmes · 3 Outcomes"
         title="One in three students never finished."
-        lead="Polytechnic Institute of Portalegre (Portugal): 4,424 undergraduates across 17 degree programmes — split 80/20 stratified before any feature generation."
+        lead="Polytechnic Institute of Portalegre (Portugal): 4,424 undergraduates across 17 degree programmes, split 80/20 stratified before any feature generation."
       />
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
@@ -321,7 +321,7 @@ export function Cohort() {
           <Card padding="lg" className="flex h-full flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
+                <span className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
                   Observed attrition
                 </span>
                 <span className="font-mono text-[11px] text-ink-3 uppercase">Seed 42 · 80/20</span>

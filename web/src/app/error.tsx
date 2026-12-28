@@ -37,7 +37,7 @@ export default function ErrorPage({
             A visualization failed to render cleanly.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-pretty text-ink-2 sm:text-[15px]">
-            No data was lost — Beacon is a fully static research companion. Retry rendering this
+            No data was lost; Beacon is a fully static research companion. Retry rendering this
             view or return to the top of the monograph.
           </p>
 

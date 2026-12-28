@@ -18,7 +18,7 @@ export type CardProps = HTMLAttributes<HTMLDivElement> & {
   padding?: CardPadding;
 };
 
-/** Archival paper card — crisp 1px border, subtle print elevation. */
+/** Archival paper card | crisp 1px border, subtle print elevation. */
 export function Card({ padding = "none", className, children, ...rest }: CardProps) {
   return (
     <div className={cn("card", PADDING_MAP[padding], className)} {...rest}>
@@ -87,7 +87,7 @@ export type FigureHeaderProps = {
   className?: string;
 };
 
-/** Standardized header bar for figures and tables — wraps cleanly on 320px viewports. */
+/** Standardized header bar for figures and tables | wraps cleanly on 320px viewports. */
 export function FigureHeader({ label, title, meta, anchorId, className }: FigureHeaderProps) {
   return (
     <div
@@ -98,7 +98,7 @@ export function FigureHeader({ label, title, meta, anchorId, className }: Figure
       )}
     >
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5 py-0.5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink uppercase">
+        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
           {label}
         </span>
         {title && <span className="text-xs font-medium text-ink-2">{title}</span>}
@@ -112,22 +112,31 @@ export function FigureHeader({ label, title, meta, anchorId, className }: Figure
 }
 
 export type SectionBandTone = "paper" | "vellum";
+export type SectionBandRhythm = "airy" | "balanced" | "tight";
 
 export type SectionBandProps = HTMLAttributes<HTMLElement> & {
   id?: string;
   tone?: SectionBandTone;
+  rhythm?: SectionBandRhythm;
   innerClassName?: string;
   compact?: boolean;
 };
 
+const RHYTHM_STYLE: Record<SectionBandRhythm, string> = {
+  airy: "py-[var(--space-macro-airy)]",
+  balanced: "py-[var(--space-macro-balanced)]",
+  tight: "py-[var(--space-macro-tight)]",
+};
+
 /**
  * Full-bleed horizontal tonal band creating clear chapter separation across
- * desktop and 2560px ultrawide screens while keeping `--band-bg` synchronized
- * for nested `.double-rule` section headers.
+ * desktop and 2560px ultrawide screens while scaling macro vertical rhythm
+ * (`airy` / `balanced` / `tight`) to each chapter's boundary and pacing job.
  */
 export function SectionBand({
   id,
   tone = "paper",
+  rhythm = "balanced",
   compact = false,
   className,
   innerClassName,
@@ -147,7 +156,7 @@ export function SectionBand({
       className={cn(
         "section-frame scroll-mt-16",
         tone === "vellum" ? "border-y border-line/85 bg-bg-band" : "bg-bg",
-        compact ? "py-10 sm:py-14" : "py-16 sm:py-22 lg:py-24",
+        compact ? "py-10 sm:py-14" : RHYTHM_STYLE[rhythm],
         className,
       )}
       {...rest}

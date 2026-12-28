@@ -676,7 +676,7 @@ export function Radar() {
       ? {
           icon: AlertTriangle,
           tone: "text-dropout",
-          text: `Cutoff too strict: 0 flagged — all ${DROPOUTS} observed dropouts go undetected.`,
+          text: `Cutoff too strict: 0 flagged; all ${DROPOUTS} observed dropouts go undetected.`,
         }
       : recall >= 0.9
         ? {
@@ -722,8 +722,8 @@ export function Radar() {
         <FigurePlate id="fig-05" className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-                Fig. 05 — Holdout risk ranking (N = {TOTAL})
+              <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
+                Fig. 05 | Holdout risk ranking (N = {TOTAL})
               </span>
               <FigurePermalink anchorId="fig-05" label="Fig. 05" />
             </div>
@@ -921,7 +921,7 @@ export function Radar() {
 
             <div className="space-y-4">
               <div className="rounded-sm border border-line bg-bg/65 p-4">
-                <div className="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+                <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
                   Students flagged
                 </div>
                 <div className="mt-1 flex items-baseline gap-2">
@@ -1002,7 +1002,7 @@ export function Radar() {
       </div>
 
       <p className="mt-3 text-center font-mono text-[11px] text-ink-3">
-        Raw uncalibrated posteriors — use for relative triage ranking rather than literal
+        Raw uncalibrated posteriors | use for relative triage ranking rather than literal
         probabilities.
       </p>
     </SectionBand>

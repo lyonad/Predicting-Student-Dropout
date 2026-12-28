@@ -61,14 +61,14 @@ export function Playbook() {
         kicker="Intervention playbook"
         folio="Illustrative 3-Tier Policy · Holdout Validation"
         title="Three-tier outreach rules measured on the holdout set."
-        lead="Observable academic and tuition triggers map directly to advising triage — audited empirically across all 885 held-out students."
+        lead="Observable academic and tuition triggers map directly to advising triage, audited empirically across all 885 held-out students."
       />
 
-      {/* High-contrast Dark Archival Ink Climax Plate */}
+      {/* Intentional Exception #3 (DESIGN_SYSTEM.md): Inverted Dark Archival Ink Climax Plate */}
       <div className="ink-climax mt-10 rounded-sm border border-ink-border bg-ink-bg p-6 text-ink-fg shadow-xs sm:p-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-center">
           <div className="md:col-span-4">
-            <div className="font-mono text-[11px] tracking-[0.14em] text-ink-fg-muted uppercase">
+            <div className="font-mono text-[11px] tracking-[0.095em] text-ink-fg-muted uppercase">
               Tier 1–3 dropout capture
             </div>
             <div className="font-display mt-1.5 text-5xl leading-none font-normal tracking-[-0.025em] text-ink-accent-emerald tnum sm:text-6xl">
@@ -86,11 +86,11 @@ export function Playbook() {
                 {((flaggedStudents / totalStudents) * 100).toFixed(0)}%
               </strong>{" "}
               of the holdout cohort ({flaggedStudents} of {totalStudents} students) while capturing
-              nearly nine in ten withdrawals — concentrating advising capacity on transparent,
+              nearly nine in ten withdrawals, concentrating advising capacity on transparent,
               auditable rules.
             </p>
 
-            {/* Share-of-all-284-dropouts proportional breakdown bar — wraps cleanly at 390px */}
+            {/* Share-of-all-284-dropouts proportional breakdown bar | wraps cleanly at 390px */}
             <div>
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[11px] text-ink-fg-muted uppercase">
                 <span>Share of all {totalDropouts} dropouts by tier</span>
@@ -167,7 +167,7 @@ export function Playbook() {
             >
               <div>
                 <span
-                  className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase"
+                  className="font-mono text-[11px] font-semibold tracking-[0.09em] uppercase"
                   style={{ color: m.accent }}
                 >
                   {m.tag}
@@ -222,7 +222,7 @@ export function Playbook() {
       </div>
 
       <p className="mt-4 text-center font-mono text-[11px] text-ink-3">
-        Illustrative policy thresholds — validate and recalibrate locally before operational
+        Illustrative policy thresholds | validate and recalibrate locally before operational
         enforcement.
       </p>
     </SectionBand>

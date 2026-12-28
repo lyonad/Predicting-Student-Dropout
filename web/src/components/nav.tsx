@@ -166,7 +166,7 @@ export function Nav() {
           <a
             href="#top"
             className="group inline-flex min-h-11 shrink-0 items-center gap-2.5"
-            aria-label="Beacon — home"
+            aria-label="Beacon | home"
           >
             <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
               Beacon
@@ -175,7 +175,7 @@ export function Nav() {
               className="hidden h-3 w-px bg-line-strong sm:inline-block"
               aria-hidden="true"
             />
-            <span className="hidden font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase sm:inline">
+            <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
               JISI 2026 · Portalegre
             </span>
           </a>

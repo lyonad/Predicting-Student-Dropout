@@ -1,20 +1,19 @@
-# Student Dropout & Academic Success – Boosting Comparison
+# Student Dropout & Academic Success | Boosting Comparison
 
-> Proyek perbandingan profesional antara **XGBoost**, **LightGBM**, dan **CatBoost**
-> pada dataset [UCI Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success), dilengkapi aplikasi web interaktif **Beacon** (`web/`).
+> Proyek perbandingan ilmiah antara **XGBoost**, **LightGBM**, dan **CatBoost** pada dataset [UCI Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) (`N = 4.424`, 41 fitur), dilengkapi aplikasi web penelitian interaktif **Beacon** (`web/`).
 
 ---
 
-## 📄 Publikasi Resmi
+## Publikasi Resmi
 
 Artikel ilmiah dari proyek ini telah resmi terbit (*Open Access*, CC BY 4.0) pada **Journal of Information Systems and Informatics (JISI)** (SINTA 2):
 
 > **Comparison of XGBoost, LightGBM, and CatBoost Algorithms for Student Dropout and Academic Success Prediction**  
-> **Lyon Ambrosio Djuanda** & **Riza Arifudin** — *Universitas Negeri Semarang*  
+> **Lyon Ambrosio Djuanda** & **Riza Arifudin** | *Universitas Negeri Semarang*  
 > *Journal of Information Systems and Informatics*, Vol. 8, No. 6, pp. 7323–7354, December 2026  
 > **DOI:** [https://doi.org/10.63158/journalisi.v8i6.1963](https://doi.org/10.63158/journalisi.v8i6.1963) · **Artikel:** [JournalISI](https://journal-isi.org/index.php/isi/article/view/1963) · **PDF:** [Download VoR](https://journal-isi.org/index.php/isi/article/download/1963/1116)
 
-> **Catatan *Extended Companion*:** Seluruh metrik inti holdout (akurasi 78,53% / 77,85% / 77,51%, Macro F1 71,79%, ROC-AUC 0,8950, confusion matrix, 5-fold CV, dan uji McNemar 2×2) identik 100% dengan PDF terbitan resmi. Repositori lokal (`outputs/reports/`, `manuscript/Full_Manuscript.md`, dan aplikasi web `web/`) juga menyertakan diagnostik lanjutan berupa studi ablasi 36 vs. 41 fitur, 95% bootstrap equivalence CI (±2,5%), kalibrasi Brier 10-bin, benchmark timing 10-run, serta pembanding kohort identik Vo et al. (2026).
+> **Catatan *Extended Companion*:** Seluruh metrik inti holdout (akurasi `78,53%` / `77,85%` / `77,51%`, Macro F1 `0,7179`, ROC-AUC `0,8950`, confusion matrix, 5-fold CV, dan uji McNemar 2×2) identik 100% dengan PDF terbitan resmi. Repositori lokal (`outputs/reports/`, `manuscript/Full_Manuscript.md`, dan aplikasi web `web/`) juga menyertakan diagnostik lanjutan berupa studi ablasi 36 vs. 41 fitur, 95% bootstrap equivalence CI (±2,5%), kalibrasi Brier 10-bin, benchmark timing 10-run, serta pembanding kohort identik Vo et al. (2026).
 
 ```bibtex
 @article{djuanda2026comparison,
@@ -34,207 +33,217 @@ Artikel ilmiah dari proyek ini telah resmi terbit (*Open Access*, CC BY 4.0) pad
 
 ---
 
-## 📂 Struktur Proyek
+## Ringkasan Hasil Utama (Holdout `N = 885`, 41 Fitur)
 
-```
+| Model | Accuracy | Macro F1 | Weighted F1 | Macro ROC-AUC | Mean Brier | Final Fit (10-run) | Batch Inference (10-run) |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| **CatBoost** | **78,53%** | **0,7179** | **0,7760** | 0,8945 | **0,1044** | 0,5081 ± 0,0556 s | **0,0026 ± 0,0002 ms/mhs** |
+| **XGBoost** | 77,85% | 0,7172 | 0,7725 | **0,8950** | 0,1048 | 1,2679 ± 0,1628 s | 0,0072 ± 0,0009 ms/mhs |
+| **LightGBM** | 77,51% | 0,7139 | 0,7678 | 0,8946 | 0,1054 | **0,1405 ± 0,0252 s** | 0,0049 ± 0,0001 ms/mhs |
+
+- **Kesetaraan Statistik:** Seluruh uji McNemar berpasangan menunjukkan `p ≥ 0,2806` dan seluruh 95% bootstrap CI selisih akurasi melintasi nol, sehingga tidak ada perbedaan performa prediktif yang signifikan secara statistik antar ketiga arsitektur.
+- **Keunggulan Operasional:** Pemilihan model ditentukan oleh kendala produksi: **CatBoost** unggul pada latensi inferensi batch (`0,0026 ms/mahasiswa`, ~2,8× lebih cepat dari XGBoost), sedangkan **LightGBM** paling cepat untuk retraining berkala (`0,1405 s` rata-rata 10-run).
+- **Dampak Feature Engineering:** Penambahan 5 fitur turunan progresi akademik (36 → 41 fitur) menaikkan akurasi holdout pada semua model (`+1,58 pp` CatBoost, `+0,56 pp` LightGBM, `+0,45 pp` XGBoost).
+- **Cakupan Intervensi:** Skema triase empat tingkat (Tier 1–3) menangkap **87,0%** kasus dropout aktual pada kohort holdout.
+
+---
+
+## Struktur Proyek
+
+```text
 .
 ├── data/
-│   ├── data.csv               # Dataset (4.424 mahasiswa, 36 fitur)
-│   └── README.md              # Deskripsi dataset lengkap
+│   ├── data.csv                 # Dataset UCI #697 (4.424 mahasiswa, 36 fitur mentah)
+│   └── README.md                # Kamus 36 variabel, metadata, dan atribusi dataset
 ├── src/
-│   ├── config.py              # Konfigurasi global & hyperparameter search spaces
-│   ├── data_loader.py         # Load, clean, dan split dataset
-│   ├── feature_engineering.py # Feature engineering pipeline (5 fitur turunan)
-│   ├── models.py              # Wrapper XGBoost, LightGBM, CatBoost
-│   ├── trainer.py             # Optuna tuning + Stratified K-Fold CV
-│   ├── evaluator.py           # Evaluasi 10+ metrik
-│   └── visualizer.py          # 10 plot profesional
+│   ├── config.py                # Konfigurasi global & ruang pencarian Optuna
+│   ├── data_loader.py           # Load, clean, encode target, dan split 80/20 stratified (seed 42)
+│   ├── feature_engineering.py   # Pipeline 5 fitur turunan progresi akademik (tanpa leakage)
+│   ├── models.py                # Wrapper XGBoost, LightGBM, CatBoost
+│   ├── trainer.py               # Optuna TPE tuning (50 trials/model) + Stratified 5-Fold CV
+│   ├── evaluator.py             # Evaluasi 10+ metrik & penyimpanan laporan
+│   └── visualizer.py            # Generator plot resolusi tinggi untuk analisis & naskah
 ├── scripts/
-│   ├── export_web_data.py     # Ekstraktor data terverifikasi untuk aplikasi web Beacon
-│   ├── generate_flowchart.py  # Generator diagram alur penelitian metodologi
-│   └── README.md              # Dokumentasi skrip utilitas pendukung
-├── web/                       # Aplikasi web interaktif Beacon (Next.js 16 + D3 + Tailwind v4)
+│   ├── export_web_data.py       # Ekstraktor data terverifikasi ke web/src/data/*.ts
+│   ├── generate_flowchart.py    # Generator diagram alur penelitian (00_research_steps.png)
+│   └── README.md                # Dokumentasi lengkap skrip utilitas
+├── web/                         # Aplikasi web interaktif Beacon (Next.js 16 + React 19 + Tailwind v4 + D3)
+│   ├── src/                     # App Router, 9 bab interaktif, UI kit, data terverifikasi, tokens
+│   └── README.md                # Panduan arsitektur, bab interaktif, build & deployment Beacon
 ├── outputs/
-│   ├── models/                # Saved models (XGB, LGBM, CB)
-│   ├── figures/               # Semua visualisasi & plot resolusi tinggi
-│   └── reports/               # Laporan evaluasi, metrik, ablasi, bootstrap CI, & kalibrasi
-├── archives/                  # Arsip snapshot / zip distribusi (diabaikan git)
-├── manuscript/                # Naskah ilmiah, cover letter revisi, & laporan publikasi UNNES
-├── DESIGN_SYSTEM.md           # Arsitektur desain, token, aksesibilitas & aturan cetak Beacon
-├── DESIGN_ROADMAP.md          # Evolution Ledger, keputusan Design Council & Maturity Matrix
-├── DESIGN_QA_CHECKLIST.md     # Daftar cek QA permanen (WCAG, print PDF, pointer & build)
-├── main.py                    # Entry point utama pipeline ML
-├── requirements.txt           # Dependensi Python
-├── .editorconfig              # Standarisasi format editor / IDE
-└── .gitignore                 # Filter file sampah, cache, dan file lokal
+│   ├── models/                  # Model terlatih: catboost.cbm, lightgbm.pkl, xgboost.pkl
+│   ├── figures/                 # 13 figur PNG resolusi tinggi untuk analisis & naskah
+│   └── reports/                 # 9 file laporan CSV & JSON (metrik, ablasi, CI, kalibrasi, timing)
+├── manuscript/                  # Naskah ilmiah JISI, cover letter revisi, & laporan publikasi UNNES
+├── archives/                    # Arsip snapshot / zip distribusi (diabaikan git)
+├── PRODUCT.md                   # Spesifikasi produk & prinsip dual-audience Beacon
+├── DESIGN_SYSTEM.md             # Arsitektur desain, token OKLCH, Exception Registry & kontrak cetak
+├── DESIGN_ROADMAP.md            # Evolution Ledger (Pass 1–6+), scorecard 12 dimensi & anti-regression locks
+├── DESIGN_QA_CHECKLIST.md       # Daftar cek QA permanen (WCAG, print A4 PDF, pointer, build)
+├── DESIGN.md                    # Arsip historis draf desain awal (non-aktif, merujuk DESIGN_SYSTEM.md)
+├── main.py                      # Entry point utama pipeline machine learning
+├── requirements.txt             # Dependensi Python
+├── .editorconfig                # Standarisasi format editor / IDE
+└── .gitignore                   # Filter cache, environment, dan arsip lokal
 ```
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
-### Install Dependencies
+### 1. Pipeline Machine Learning (Python)
+
+Install dependensi terlebih dahulu:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Jalankan Pipeline Lengkap (dengan Optuna tuning)
+Jalankan pipeline lengkap (Optuna 50 trials/model + 5-Fold CV + evaluasi + visualisasi):
 
 ```bash
 python main.py
 ```
 
-### Opsi CLI
+#### Opsi CLI `main.py`
 
 | Flag | Deskripsi |
 |:---|:---|
-| `--trials N` | Jumlah Optuna trials per model (default: 50) |
+| `--trials N` | Jumlah Optuna trials per model (default: `50`) |
 | `--skip-tuning` | Lewati Optuna, gunakan hyperparameter default |
-| `--no-plots` | Lewati pembuatan visualisasi |
+| `--no-plots` | Lewati pembuatan visualisasi PNG |
 
-**Contoh – cepat tanpa tuning:**
+Contoh cepat tanpa tuning atau tuning intensif:
+
 ```bash
 python main.py --skip-tuning
-```
-
-**Contoh – tuning intensif (100 trials):**
-```bash
 python main.py --trials 100
 ```
 
-### Menjalankan Aplikasi Web Interaktif Beacon (`web/`)
+### 2. Regenerasi Data untuk Aplikasi Web
+
+Untuk menyinkronkan ulang `web/src/data/extractedData.ts` dan `web/src/data/referencesData.ts` langsung dari model terlatih, laporan evaluasi, dan daftar pustaka naskah:
+
+```bash
+python scripts/export_web_data.py
+```
+
+### 3. Aplikasi Web Interaktif Beacon (`web/`)
+
+Beacon adalah monograf riset statis berbahasa Inggris yang dibangun dengan **Next.js 16.5.3 (App Router, Turbopack)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, dan **D3** (tanpa backend dan tanpa data dummy; seluruh visualisasi digambar langsung di browser dari ekspor data nyata).
 
 ```bash
 cd web
 npm install
-npm run dev      # http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
 
-Lihat [`web/README.md`](./web/README.md) untuk daftar lengkap bab interaktif, regenerasi data (`python scripts/export_web_data.py`), dan konfigurasi `NEXT_PUBLIC_SITE_URL`.
+Validasi penuh sebelum rilis:
+
+```bash
+cd web
+npx tsc --noEmit     # Cek TypeScript ketat
+npm run lint         # Cek ESLint
+npm run build        # Production static build (/, /_not-found, /icon.svg, /opengraph-image)
+```
+
+Lihat [`web/README.md`](./web/README.md) untuk daftar lengkap 9 bab interaktif, fitur ekspor `.bib` / Markdown / cetak A4 PDF, dan konfigurasi `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 | Atribut | Detail |
 |:---|:---|
-| Sumber | UCI Machine Learning Repository |
+| Sumber | UCI Machine Learning Repository (Dataset #697) |
+| Institusi Kohort | Polytechnic Institute of Portalegre, Portugal (17 program studi) |
 | Jumlah Instansi | 4.424 mahasiswa |
-| Jumlah Fitur | 36 (+ 5 fitur turunan dari feature engineering) |
-| Target | `Dropout`, `Enrolled`, `Graduate` |
-| Missing Values | Tidak ada |
-| Split | 80% Train / 20% Test (stratified) |
+| Jumlah Fitur | 36 mentah + 5 fitur turunan progresi (`41` total) |
+| Target | `Dropout` (32,1%), `Enrolled` (17,9%), `Graduate` (49,9%) |
+| Missing Values | Tidak ada (`0`) |
+| Split | 80% Train (`3.539`) / 20% Holdout Test (`885`), stratified `seed = 42` |
 
 ### Kategori Fitur
 
-- **Demografi** – status pernikahan, jenis kelamin, usia, kewarganegaraan
-- **Path Akademik** – mode aplikasi, kualifikasi sebelumnya, nilai masuk
-- **Sosio-Ekonomi** – kualifikasi & pekerjaan orang tua, beasiswa, hutang
-- **Kinerja Akademik** – unit semester 1 & 2 (enrolled, approved, grade)
-- **Makroekonomi** – unemployment rate, inflation rate, GDP
-- **Fitur Turunan** – approval rate, grade improvement, overall pass rate
+- **Demografi:** status pernikahan, jenis kelamin, usia saat masuk, kewarganegaraan, status displaced & kebutuhan khusus.
+- **Jalur Akademik:** mode aplikasi, urutan pilihan, program studi, jadwal siang/malam, kualifikasi & nilai masuk.
+- **Sosio-Ekonomi:** kualifikasi & pekerjaan orang tua, status beasiswa, tunggakan, ketepatan bayar SPP.
+- **Kinerja Akademik:** jumlah mata kuliah terdaftar, dievaluasi, lulus, nilai rata-rata semester 1 & 2.
+- **Makroekonomi:** tingkat pengangguran, inflasi, dan PDB.
+- **Fitur Turunan (5 fitur):** `approval_rate_sem1`, `approval_rate_sem2`, `grade_improvement`, `total_approved`, `overall_pass_rate`.
+
+Lihat kamus 36 variabel selengkapnya di [`data/README.md`](./data/README.md).
 
 ---
 
-## 🤖 Model
+## Arsitektur Model & Alur Pipeline
 
-### XGBoost
-- Gradient boosting berbasis decision tree dengan regularisasi L1/L2
-- Mendukung parallel tree construction dengan algoritma histogram (`tree_method='hist'`)
-- Paper: [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754)
+- **XGBoost:** Gradient boosting dengan regularisasi L1/L2 dan konstruksi pohon histogram (`tree_method='hist'`). ([Chen & Guestrin, 2016](https://arxiv.org/abs/1603.02754))
+- **LightGBM:** Gradient boosting berbasis histogram dengan *leaf-wise tree growth* dan *Exclusive Feature Bundling*. ([Ke et al., 2017](https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html))
+- **CatBoost:** *Symmetric oblivious trees* dengan *ordered boosting* untuk inferensi batch bebas cabang yang sangat cepat. ([Prokhorenkova et al., 2018](https://arxiv.org/abs/1706.09516))
 
-### LightGBM
-- Gradient boosting berbasis histogram dengan Exclusive Feature Bundling (EFB)
-- Leaf-wise tree growth → lebih cepat dan efisien pada dataset tabular
-- Paper: [LightGBM: A Highly Efficient Gradient Boosting Decision Tree](https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)
-
-### CatBoost
-- Boosting dengan ordered boosting dan native categorical feature handling
-- Robust terhadap overfitting
-- Paper: [CatBoost: unbiased boosting with categorical features](https://arxiv.org/abs/1706.09516)
-
----
-
-## 📈 Pipeline
-
-```
-Raw CSV
-  ↓  data_loader.py      – Load + clean + encode target + 80/20 split
-  ↓  feature_engineering – Tambah 5 fitur turunan
-  ↓  trainer.py          – Optuna (50 trials/model) → best params
-  ↓  trainer.py          – Stratified 5-Fold CV
-  ↓  trainer.py          – Final training dengan best params
-  ↓  evaluator.py        – 10+ metrik evaluasi
-  ↓  visualizer.py       – 10 plot profesional
-  ↓  outputs/            – Model, CSV, PNG tersimpan
+```text
+data/data.csv (4.424 × 36)
+  ↓  src/data_loader.py          | Clean, encode target, stratified 80/20 split (seed 42)
+  ↓  src/feature_engineering.py  | Tambah 5 fitur turunan progresi (fit hanya di train set)
+  ↓  src/trainer.py              | Optuna TPE (50 trials/model) + Stratified 5-Fold CV + final fit
+  ↓  src/evaluator.py            | Evaluasi 10+ metrik & simpan outputs/reports/*
+  ↓  src/visualizer.py           | Simpan plot resolusi tinggi ke outputs/figures/*
+  ↓  scripts/export_web_data.py  | Verifikasi paritas laporan & ekspor ke web/src/data/*.ts
 ```
 
 ---
 
-## 📉 Output Visualisasi
-
-| # | Nama File | Deskripsi |
-|:--|:---|:---|
-| 1 | `01_class_distribution.png` | Distribusi kelas train & test |
-| 2 | `02_feature_correlation.png` | Heatmap korelasi fitur |
-| 3 | `03_confusion_matrices.png` | Confusion matrix ke-3 model |
-| 4 | `04_roc_curves.png` | ROC curves per kelas |
-| 5 | `05_radar_chart.png` | Radar chart perbandingan metrik |
-| 6 | `06_feature_importance.png` | Top-20 feature importance |
-| 7 | `07_cv_boxplot.png` | CV score boxplot |
-| 8 | `08_time_vs_accuracy.png` | Scatter training time vs accuracy |
-| 9 | `09_metrics_bar.png` | Bar chart semua metrik |
-| 10 | `10_per_class_f1.png` | F1-score per kelas |
-
----
-
-## 🗂️ Output Reports
+## Output Laporan (`outputs/reports/`)
 
 | File | Isi |
 |:---|:---|
-| `model_comparison.csv` | Tabel ringkasan semua metrik |
-| `cv_results.csv` | Skor per fold per model |
-| `best_hyperparameters.csv` | Best params hasil Optuna |
+| `model_comparison.csv` | Ringkasan metrik utama holdout untuk XGBoost, LightGBM, dan CatBoost |
+| `cv_results.csv` | Skor per fold dari Stratified 5-Fold Cross-Validation |
+| `best_hyperparameters.csv` | Hyperparameter terbaik hasil Optuna TPE per model |
+| `ablation_study_results.csv` | Perbandingan lengkap 36 fitur mentah vs. 41 fitur rekayasa |
+| `bootstrap_ci_results.csv` | 95% bootstrap confidence interval selisih akurasi antar pasangan model |
+| `calibration_results.csv` | Skor Brier per kelas (`Dropout`, `Enrolled`, `Graduate`) & rata-rata |
+| `timing_benchmark.csv` | Benchmark waktu pelatihan & inferensi batch 10 pengulangan (2 warmup, `N = 885`) |
+| `complete_configurations.json` | Konfigurasi lengkap model & ruang pencarian hyperparameter |
+| `environment_report.json` | Spesifikasi perangkat keras, OS, Python, dan versi pustaka eksperimen |
 
 ---
 
-## ⚙️ Metrik Evaluasi
+## Output Visualisasi (`outputs/figures/`)
 
-| Metrik | Keterangan |
-|:---|:---|
-| **Accuracy** | Proporsi prediksi benar |
-| **Precision (Macro & Weighted)** | Presisi rata-rata |
-| **Recall (Macro & Weighted)** | Recall rata-rata |
-| **F1-Score (Macro & Weighted)** | Harmonic mean precision & recall |
-| **Cohen's Kappa** | Persetujuan antar prediksi vs random |
-| **MCC** | Matthews Correlation Coefficient |
-| **ROC-AUC (OvR Macro)** | Area under ROC curve (multiclass) |
-| **Training Time** | Waktu pelatihan (detik) |
-| **Inference Time** | Waktu inferensi (ms/sampel) |
-
----
-
-## 📦 Dependencies
-
-```
-xgboost>=2.0.0
-lightgbm>=4.0.0
-catboost>=1.2.0
-scikit-learn>=1.3.0
-optuna>=3.4.0
-pandas>=2.0.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-joblib>=1.3.0
-```
+| # | Nama File | Deskripsi |
+|:--|:---|:---|
+| 0 | `00_research_steps.png` | Diagram alur metodologi penelitian (`scripts/generate_flowchart.py`) |
+| 1 | `01_class_distribution.png` | Distribusi kelas pada train & holdout test split |
+| 2 | `02_correlation_matrix.png` | Matriks korelasi fitur utama |
+| 3 | `02_feature_correlation.png` | Heatmap korelasi fitur |
+| 4 | `03_confusion_matrices.png` | Confusion matrix ketiga model pada holdout |
+| 5 | `04_roc_curves.png` | Kurva ROC *One-vs-Rest* per kelas |
+| 6 | `05_radar_chart.png` | Radar chart perbandingan multi-metrik |
+| 7 | `06_feature_importance.png` | Peringkat Top-20 feature importance |
+| 8 | `07_cv_boxplot.png` | Distribusi skor 5-Fold CV per model |
+| 9 | `08_time_vs_accuracy.png` | Trade-off waktu pelatihan vs. akurasi |
+| 10 | `09_metrics_bar.png` | Perbandingan batang seluruh metrik evaluasi |
+| 11 | `10_per_class_f1.png` | Perbandingan F1-score per kelas (`Dropout`, `Enrolled`, `Graduate`) |
+| 12 | `11_reliability_diagrams.png` | Diagram kalibrasi probabilitas (10-bin reliability plot) |
 
 ---
 
-## 📄 Referensi Dataset
+## Dokumentasi Terkait
 
-> Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021).
-> **Predict Students' Dropout and Academic Success.**
-> UCI Machine Learning Repository.
-> https://doi.org/10.24432/C5MC89
+- [`web/README.md`](./web/README.md) | Panduan lengkap aplikasi web interaktif Beacon (bab, arsitektur, build, deployment).
+- [`scripts/README.md`](./scripts/README.md) | Dokumentasi `export_web_data.py` dan `generate_flowchart.py`.
+- [`data/README.md`](./data/README.md) | Metadata dan kamus lengkap 36 fitur dataset UCI #697.
+- [`PRODUCT.md`](./PRODUCT.md) | Spesifikasi produk dan prinsip desain dual-audience.
+- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Sistem desain Beacon (token OKLCH, tipografi 2-font, Exception Registry `E1–E7`, kontrak aksesibilitas & cetak A4).
+- [`DESIGN_ROADMAP.md`](./DESIGN_ROADMAP.md) | Evolution Ledger (Pass 1–6+), scorecard 12 dimensi, dan anti-regression locks.
+- [`DESIGN_QA_CHECKLIST.md`](./DESIGN_QA_CHECKLIST.md) | Daftar cek QA permanen sebelum rilis.
+
+---
+
+## Referensi Dataset
+
+> Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021).  
+> **Predict Students' Dropout and Academic Success.**  
+> UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89 (CC BY 4.0)

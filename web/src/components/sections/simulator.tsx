@@ -148,8 +148,8 @@ function SliderRow({
 }) {
   return (
     <div className={cn(disabled && "opacity-45")}>
-      <div className="mb-1 flex items-baseline justify-between text-xs">
-        <label htmlFor={id} className="text-ink-2">
+      <div className="mb-0.5 flex items-baseline justify-between text-xs">
+        <label htmlFor={id} className="font-medium text-ink-2">
           {label}
         </label>
         <span className="font-mono text-xs font-semibold text-ink tnum">{display}</span>
@@ -277,7 +277,7 @@ export function Simulator() {
       `- **Beacon Counterfactual Sandbox Profile**`,
       `- Inputs: S1 ${state.sem1Approved}/${state.sem1Enrolled} u (${state.sem1Grade.toFixed(1)}/20) · S2 ${state.sem2Approved}/${state.sem2Enrolled} u (${state.sem2Grade.toFixed(1)}/20) · Tuition: ${state.tuitionUpToDate ? "Up to date" : "Overdue"} · Scholarship: ${state.scholarship ? "Yes" : "No"}`,
       `- Engineered ratios: AR₁ ${(ratios.ar1 * 100).toFixed(0)}% · AR₂ ${(ratios.ar2 * 100).toFixed(0)}% · Δ Grade ${ratios.gradeDelta >= 0 ? "+" : ""}${ratios.gradeDelta.toFixed(1)} · Total passed ${ratios.totalApproved} · Overall pass rate ${(ratios.overallPassRate * 100).toFixed(0)}%`,
-      `- Assigned tier: **${tierMeta.badge} — ${tierMeta.title}** (${tierData.dropoutRatePct.toFixed(1)}% holdout dropout rate, n = ${tierData.total})`,
+      `- Assigned tier: **${tierMeta.badge} | ${tierMeta.title}** (${tierData.dropoutRatePct.toFixed(1)}% holdout dropout rate, n = ${tierData.total})`,
       `- Nearest holdout twin: Student ${twin.id} (${twinMatchPct}% similarity, actual outcome: ${twin.trueClass})`,
     ].join("\n");
     try {
@@ -361,12 +361,12 @@ export function Simulator() {
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-12">
-        {/* Left: tactile inputs */}
+        {/* Left: tactile inputs | 1:3 Gestalt label-to-track vs row-to-row bonding */}
         <FigurePlate className="p-5 sm:p-6 lg:col-span-5">
-          <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
+          <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
             Student profile inputs
           </div>
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <SliderRow
                 id="sim-s1-enr"
@@ -502,7 +502,7 @@ export function Simulator() {
         {/* Right: live derived outputs */}
         <div className="grid gap-4 lg:col-span-7">
           <Card padding="lg" className="@container">
-            <div className="mb-3 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+            <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               Derived progression ratios (5 engineered features)
             </div>
             <div className="grid grid-cols-2 gap-2 @md:grid-cols-5">
@@ -582,7 +582,7 @@ export function Simulator() {
             </div>
           </Card>
 
-          {/* Assigned empirical tier — primary focal readout */}
+          {/* Assigned empirical tier | primary focal readout */}
           <Card
             padding="lg"
             className="border-line-strong/80 shadow-sm"
@@ -595,7 +595,7 @@ export function Simulator() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <span
-                  className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase"
+                  className="font-mono text-[11px] font-semibold tracking-[0.095em] uppercase"
                   style={{ color: tierMeta.accent }}
                 >
                   {tierMeta.badge}
@@ -664,7 +664,7 @@ export function Simulator() {
           <Card padding="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+                <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
                   Nearest real holdout match (Euclidean)
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -792,7 +792,7 @@ export function Simulator() {
       </div>
 
       <p className="mt-3 text-center font-mono text-[11px] text-ink-3">
-        Client-side tier rules + nearest-neighbor lookup across the 16 holdout dossiers — zero
+        Client-side tier rules + nearest-neighbor lookup across the 16 holdout dossiers | zero
         fabricated model inference.
       </p>
     </SectionBand>

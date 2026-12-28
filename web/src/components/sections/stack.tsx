@@ -70,7 +70,7 @@ const LIMITS = [
   {
     n: "03",
     t: "High-grade blind spots",
-    d: `CatBoost classifies ${CB_MISS_PCT}% of observed dropouts as graduates — students with strong grades who withdrew for unobserved reasons.`,
+    d: `CatBoost classifies ${CB_MISS_PCT}% of observed dropouts as graduates: students with strong grades who withdrew for unobserved reasons.`,
   },
   {
     n: "04",
@@ -129,7 +129,7 @@ function ConfigPanel() {
     <FigurePlate className="p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+          <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
             Selected hyperparameters
           </div>
           <h3 className="font-display mt-1 text-2xl font-normal text-ink">
@@ -373,7 +373,7 @@ function PublicationPanel() {
 
         <div className="mt-5 grid gap-6 border-b border-line pb-5 md:grid-cols-2 md:gap-8">
           <div>
-            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
               Authors &amp; affiliations
             </div>
             <div className="divide-y divide-line border-y border-line">
@@ -390,7 +390,7 @@ function PublicationPanel() {
           </div>
 
           <div>
-            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+            <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
               Journal record
             </div>
             <dl className="divide-y divide-line border-y border-line text-xs">
@@ -418,7 +418,7 @@ function PublicationPanel() {
 
         <div className="mt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
               Cite this article
             </div>
             <Segmented
@@ -539,7 +539,7 @@ function LiteraturePanel() {
       >
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+            <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               Bibliography · {FULL_REFERENCES.length} peer-reviewed sources
             </div>
             <h3 className="font-display mt-1 text-2xl font-normal text-ink sm:text-3xl">
@@ -654,7 +654,7 @@ export function Stack() {
   ];
 
   return (
-    <SectionBand id="stack" tone="paper" aria-labelledby="stack-title">
+    <SectionBand id="stack" tone="paper" rhythm="airy" aria-labelledby="stack-title">
       <SectionHeading
         id="stack-title"
         index="09"
@@ -691,7 +691,7 @@ export function Stack() {
               </div>
             ))}
             <div className="flex flex-wrap content-center gap-1.5 bg-bg-2/55 p-5">
-              <div className="mb-1 w-full font-mono text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+              <div className="mb-1 w-full font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
                 Verified runtime
               </div>
               {chips.map(([k, v]) => (
@@ -733,7 +733,7 @@ export function Stack() {
                   i % 2 === 0 && "sm:border-e sm:border-line",
                 )}
               >
-                <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-dropout uppercase">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.095em] text-dropout uppercase">
                   Limitation {l.n}
                 </div>
                 <h3 className="font-display mt-1.5 text-xl font-normal text-ink">{l.t}</h3>

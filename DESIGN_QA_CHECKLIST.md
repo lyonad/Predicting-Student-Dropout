@@ -10,15 +10,19 @@ Repeatable pre-release quality contract for **Beacon** (`web/`). Run after any U
 - [ ] `cd web && npm run build` exits `0` and statically prerenders `/`, `/_not-found`, `/icon.svg`, and `/opengraph-image`.
 - [ ] Zero raw hex colors (`#...`) added inside TSX components (all colors live in `globals.css` + `lib/tokens.ts`).
 - [ ] Zero monospace/typewriter font families (`IBM Plex Mono`, `Courier`, `ui-monospace`) and zero scroll progress bars in `Nav`.
+- [ ] Zero em-dashes (`—`, `U+2014`) in UI copy, figure/table headers, aria-labels, Markdown exports, or browser tab `<title>` (use `|` for title/header/label separators and `;`/`:`/`,` in prose; preserve en-dash `–` strictly for numeric ranges).
 
 ## 2. Computed Contrast, Typography & Token Hygiene
 - [ ] Blended WCAG AA contrast (`>= 4.5:1` body, `>= 3.0:1` large display/UI): **`0`** HTML failures, **`0`** SVG `<text>` failures, **`0`** placeholder failures.
 - [ ] `document.fonts` loads `Newsreader` (`400/500/600` normal/italic) + `Geist` (`100–900`); **`0`** faux-bold `Newsreader` (`font-weight >= 700`).
 - [ ] Legibility floors: **`0`** HTML text nodes `<11px`; **`0`** SVG annotation labels `<9.5px`.
-- [ ] Punctuation & wrapping: non-breaking spaces (`\u00A0`) in short publication tokens (`Vol.\u00A08`, `No.\u00A06`, `N\u00A0=\u00A04,424`, `N_test\u00A0=\u00A0885`) and `[overflow-wrap:anywhere]` on DOIs.
+- [ ] Micro-typography & scale: fluid `--text-hero` and `--text-h2` scale smoothly across breakpoints; `font-kerning: normal` enabled; **`0`** over-tracked uppercase eyebrows (`<= 0.10em`); non-breaking spaces (`\u00A0`) in short publication tokens (`Vol.\u00A08`, `No.\u00A06`, `N\u00A0=\u00A04,424`, `N_test\u00A0=\u00A0885`) and `[overflow-wrap:anywhere]` on DOIs.
+- [ ] OKLCH warm-stone neutral spine (`H = 82°–90°`) and Intentional Exception Registry `E1–E7` (Hero `1280×720` fold framing, `#verdict` Archival Thesis Plate, `§08` `.ink-climax`) remain intact without unintended flattening.
 
-## 3. Responsive, Container, Subgrid & Text-Expansion Resilience
+## 3. Responsive, Spacing, Container, Subgrid & Text-Expansion Resilience
 - [ ] **`0` horizontal overflow** across `320×568`, `390×844`, `844×390` (landscape), `768×1024`, `1024×768`, `1280×720`, `1440×900`, `1920×1080`, `2560×1440`, `200%` zoom, and `/nonexistent-folio` (404).
+- [ ] `1280×720` short-laptop Hero keeps headline, CTAs, `Fig. 01`, and all 4 KPI numbers cleanly above the fold.
+- [ ] 3-tier macro `SectionBand` rhythm (`airy` / `balanced` / `tight`) and `Simulator` `>= 1:3` Gestalt slider label-to-track proximity ratio remain intact.
 - [ ] CSS `subgrid` cards (`Playbook` 4-tier row & `Arena` 3-model row) maintain **`0px` vertical baseline spread** across sibling KPIs and action footers at desktop & tablet breakpoints.
 - [ ] `@container` blocks (`Simulator` derived ratios, `Students` dossier detail) adapt cleanly without overflow.
 - [ ] **`+35%` text-expansion stress test** produces `0` horizontal overflow and `0` clipped text inside buttons, tabs, and nav links.
@@ -44,6 +48,6 @@ Repeatable pre-release quality contract for **Beacon** (`web/`). Run after any U
 - [ ] Multi-series curves (`ROC`, `Calibration`, `TradeoffCurve`, 2-student overlay) dual-encode series with distinct `strokeDasharray` + point marker shapes mirrored 1:1 in legend swatches.
 - [ ] Multi-page A4 `Page.printToPDF` check confirms:
   - All 9 chapter `<SectionHeading>` headers render unbroken (`body > header` hidden only; `main header` carries `break-inside: avoid; break-after: avoid;`).
-  - Dark surfaces & primary CTA links invert cleanly to high-contrast ink on white (`--ink-*` print re-scoping).
+  - Dark surfaces & primary CTA links invert cleanly to high-contrast ink on white (`--ink-*` print re-scoping), including `#verdict` takeaway and `§08` `.ink-climax`.
   - Wide `CorrelationHeatmap` fits inside A4 portrait width without right-edge clipping (`.print-compact-matrix`).
   - Interactive chrome (`Copy summary`, `Copy JSON`, `Copy citation`, `.bib`, bibliography search/filters, `Compare slope…`) carries `print-hide`.

@@ -309,7 +309,7 @@ function RocView({ model }: { model: ModelName }) {
                 fill={CLASS_INK.Enrolled}
                 className="font-mono text-[9.5px] font-semibold"
               >
-                Enrolled ({activeData.classes.Enrolled.auc.toFixed(3)}) — overlap drag
+                Enrolled ({activeData.classes.Enrolled.auc.toFixed(3)}) | overlap drag
               </text>
             </g>
           )}
@@ -957,8 +957,8 @@ export function SignalCurves({
     <FigurePlate id="fig-04" className="p-5 sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
-            <span>Fig. 04 — Ranking, calibration &amp; fold stability ({model})</span>
+          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+            <span>Fig. 04 | Ranking, calibration &amp; fold stability ({model})</span>
             <FigurePermalink anchorId="fig-04" label="Fig. 04" />
           </div>
           <h3 className="font-display mt-1 text-2xl font-normal tracking-[-0.015em] text-ink">

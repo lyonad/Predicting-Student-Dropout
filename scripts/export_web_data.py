@@ -2,11 +2,12 @@
 """
 scripts/export_web_data.py
 
-Offline exact data extractor for ml-comparison-web.
+Offline exact data extractor for the Beacon web companion (web/).
 Loads the raw dataset, exact stratified 80/20 split (seed 42), saved trained models
-(XGBoost, LightGBM, CatBoost), and CSV/JSON evaluation reports, asserts exact
-reproducibility against outputs/reports/, and writes a strongly typed static
-TypeScript dataset to ml-comparison-web/src/data/extractedData.ts.
+(XGBoost, LightGBM, CatBoost), CSV/JSON evaluation reports, and manuscript references,
+asserts exact reproducibility against outputs/reports/, and writes strongly typed
+static TypeScript datasets to web/src/data/extractedData.ts and
+web/src/data/referencesData.ts.
 """
 
 from __future__ import annotations

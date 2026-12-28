@@ -68,14 +68,14 @@ export function Lab() {
   const metricLabel = METRICS.find((m) => m.value === metric)!.label;
 
   return (
-    <SectionBand id="lab" tone="paper" aria-labelledby="lab-title">
+    <SectionBand id="lab" tone="paper" rhythm="tight" aria-labelledby="lab-title">
       <SectionHeading
         id="lab-title"
         index="07"
         kicker="Feature ablation"
         folio="36 Raw vs. 41 Engineered · Seed 42 Identical Splits"
         title="What five derived ratios actually add."
-        lead="Computed strictly row-wise as alternative representations of existing records — zero external data, zero leakage — lifting Enrolled F1 up to +4.73 pts."
+        lead="Computed strictly row-wise as alternative representations of existing records (zero external data, zero leakage), lifting Enrolled F1 up to +4.73 pts."
       />
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
@@ -84,8 +84,8 @@ export function Lab() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-                    Fig. 07 — 36 raw vs. 41 engineered features
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
+                    Fig. 07 | 36 raw vs. 41 engineered features
                   </span>
                   <FigurePermalink anchorId="fig-07" label="Fig. 07" />
                 </div>

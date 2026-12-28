@@ -86,7 +86,7 @@ export function Callout({
       {kicker && (
         <div
           className={cn(
-            "mb-1 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase",
+            "mb-1 font-mono text-[11px] font-semibold tracking-[0.095em] uppercase",
             styles.kicker,
           )}
         >

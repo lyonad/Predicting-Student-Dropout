@@ -69,10 +69,10 @@ M. V. Martins, D. Tolledo, J. Machado, L. M. T. Baptista, and V. Realinho. "Earl
 
 ### Creators
 
-- Valentim Realinho — Instituto Politécnico de Portalegre
-- Mónica Vieira Martins — Instituto Politécnico de Portalegre
-- Jorge Machado — Instituto Politécnico de Portalegre
-- Luís M. T. Baptista — Instituto Politécnico de Portalegre
+- Valentim Realinho | Instituto Politécnico de Portalegre
+- Mónica Vieira Martins | Instituto Politécnico de Portalegre
+- Jorge Machado | Instituto Politécnico de Portalegre
+- Luís M. T. Baptista | Instituto Politécnico de Portalegre
 
 ### License
 

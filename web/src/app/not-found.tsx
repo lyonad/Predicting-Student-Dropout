@@ -37,7 +37,7 @@ export default function NotFound() {
         id="main-content"
         className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       >
-        <div className="double-rule flex flex-wrap items-baseline justify-between gap-2 pt-3.5 pb-4 font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
+        <div className="double-rule flex flex-wrap items-baseline justify-between gap-2 pt-3.5 pb-4 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
           <div className="flex items-baseline gap-2.5">
             <span className="inline-block h-1.5 w-1.5 bg-dropout" aria-hidden="true" />
             <span className="font-semibold text-ink">Erratum · HTTP 404</span>

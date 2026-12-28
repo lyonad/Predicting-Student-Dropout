@@ -362,7 +362,7 @@ export function CommandPalette() {
                 <div className="space-y-3">
                   {grouped.map(({ group, items }) => (
                     <div key={group} role="group" aria-label={group}>
-                      <div className="px-3 pt-1 pb-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-3 uppercase">
+                      <div className="px-3 pt-1 pb-1 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
                         {group}
                       </div>
                       <ul className="space-y-0.5">

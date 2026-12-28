@@ -336,13 +336,13 @@ export function Drivers() {
           <FigurePlate id="fig-06" className="p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
               <div>
-                <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+                <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
                   <span aria-live="polite" aria-atomic="true">
                     {panelTab === "importance"
                       ? domainFilter
-                        ? `Fig. 06 — ${domainFilter} (${rows.length}/${totalMatching})`
-                        : `Fig. 06 — Showing ${rows.length} of ${totalMatching} signals`
-                      : "Fig. 06 — Top 12 Pearson r matrix"}
+                        ? `Fig. 06 | ${domainFilter} (${rows.length}/${totalMatching})`
+                        : `Fig. 06 | Showing ${rows.length} of ${totalMatching} signals`
+                      : "Fig. 06 | Top 12 Pearson r matrix"}
                   </span>
                   <FigurePermalink anchorId="fig-06" label="Fig. 06" />
                 </div>
@@ -633,7 +633,7 @@ export function Drivers() {
 
         <div className="space-y-4 lg:col-span-4">
           <Card padding="lg" className="border-t-2 border-t-graduate">
-            <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+            <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               <span>Pass-rate contrast</span>
               <span className="font-semibold text-graduate tnum">2.7×</span>
             </div>
@@ -651,7 +651,7 @@ export function Drivers() {
           </Card>
 
           <Card padding="lg" className="border-t-2 border-t-dropout">
-            <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+            <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               <span>Tuition arrears</span>
               <span className="font-semibold text-dropout tnum">24.8×</span>
             </div>
@@ -661,7 +661,7 @@ export function Drivers() {
             <p className="text-sm leading-relaxed text-ink-2">
               of dropouts had overdue tuition vs.{" "}
               <span className="font-semibold text-graduate tnum">{grad.tuitionArrearsPct}%</span> of
-              graduates — an observational association, not proof of causation.
+              graduates: an observational association, not proof of causation.
             </p>
           </Card>
         </div>

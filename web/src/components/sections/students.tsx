@@ -66,7 +66,7 @@ function diagnosticTakeaway(s: Specimen): string {
   const p = s.profile;
   if (s.category === "blindspot") {
     return p.tuitionUpToDate
-      ? `Passed ${p.overallPassRatePct.toFixed(0)}% of units with paid tuition — withdrawal occurred outside observable registry signals.`
+      ? `Passed ${p.overallPassRatePct.toFixed(0)}% of units with paid tuition; withdrawal occurred outside observable registry signals.`
       : `Passed ${p.overallPassRatePct.toFixed(0)}% of units, yet overdue tuition coincided with withdrawal despite high academic scores.`;
   }
   if (s.category === "disagreement") {
@@ -435,7 +435,7 @@ function Detail({
 
   const copyDossier = async () => {
     const lines = [
-      `- **Beacon Holdout Dossier — Student ${s.id}** (Observed: \`${s.trueClass}\`, Category: ${s.category})`,
+      `- **Beacon Holdout Dossier | Student ${s.id}** (Observed: \`${s.trueClass}\`, Category: ${s.category})`,
       `- Academic signals: Overall pass rate \`${p.overallPassRatePct.toFixed(1)}%\` · S1 ${p.sem1Approved}/${p.sem1Enrolled} u (${p.sem1Grade.toFixed(1)}/20) → S2 ${p.sem2Approved}/${p.sem2Enrolled} u (${p.sem2Grade.toFixed(1)}/20) · Tuition: ${p.tuitionUpToDate ? "Up to date" : "Overdue"} · Age: ${p.age}`,
       `- Model verdicts (${consensusLabel}): ${MODELS.map((m) => `${m}→${s.preds[m]} (${Math.round(Math.max(...s.probs[m]) * 100)}%)`).join(" · ")}`,
     ];
@@ -468,7 +468,7 @@ function Detail({
       {/* Dossier header */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
+          <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
             Holdout dossier · {index + 1} / {total}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -648,7 +648,7 @@ function Detail({
       <div className="mt-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
           <div className="flex items-center gap-2.5">
-            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
               Model posteriors
             </span>
             <Badge
@@ -801,7 +801,7 @@ export function Students() {
         kicker="Holdout cases"
         folio="16 Dossiers · 15 Unique Students · Sealed Split"
         title="Sixteen holdout cases, scored by all three models."
-        lead="Real student trajectories from the 885-record holdout split — from high-grade blind spots to borderline enrollees where architectures split."
+        lead="Real student trajectories from the 885-record holdout split, from high-grade blind spots to borderline enrollees where architectures split."
       />
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">

@@ -98,7 +98,7 @@ function MetricExplorer({
   return (
     <Card padding="lg" className="flex h-full flex-col justify-between">
       <div>
-        <div className="mb-3 font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
+        <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
           Holdout discrimination · N = 885
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -247,7 +247,7 @@ function OperationalFrontier({
     <Card padding="lg" className="flex h-full flex-col justify-between">
       <div>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
+          <span className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
             2D Operational Pareto Frontier
           </span>
           <span className="font-mono text-[11px] text-ink-3 tnum">
@@ -307,7 +307,7 @@ function OperationalFrontier({
               fill={INK.secondary}
               className="font-sans text-[10px]"
             >
-              Final fit time (s) — lower is faster
+              Final fit time (s) | lower is faster
             </text>
             <text
               x={13}
@@ -546,7 +546,7 @@ function Confusion({
         text: (
           <>
             <span className="font-semibold text-dropout">{count} dropouts</span> predicted as
-            graduate — {rowPct}% of dropouts ({cohortMissPct}% of holdout).
+            graduate: {rowPct}% of dropouts ({cohortMissPct}% of holdout).
           </>
         ),
       };
@@ -571,8 +571,8 @@ function Confusion({
   return (
     <FigurePlate id="fig-03" className="h-full">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-          Fig. 03 — Confusion matrix ({model})
+        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
+          Fig. 03 | Confusion matrix ({model})
         </span>
         <div className="flex items-center gap-1.5">
           <ModelPillSwitcher model={model} onSelect={onSelect} />
@@ -712,8 +712,8 @@ function PerClass({
   return (
     <FigurePlate id="table-02" className="h-full">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-          Table 02 — Per-class holdout performance ({model})
+        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
+          Table 02 | Per-class holdout performance ({model})
         </span>
         <div className="flex items-center gap-1.5">
           <ModelPillSwitcher model={model} onSelect={onSelect} />
@@ -774,7 +774,7 @@ function PerClass({
         </div>
 
         <Callout tone="enrolled" className="mt-5">
-          Still-enrolled students plateau near F1 ≈ 50 across every booster — their moderate
+          Still-enrolled students plateau near F1 ≈ 50 across every booster; their moderate
           credits (4.1–4.3 units, GPA 11.1/20) span both terminal trajectories.
         </Callout>
       </div>
@@ -863,7 +863,7 @@ function EquivalenceForestSvg({
   const ticks = [-0.04, -0.025, 0, 0.025, 0.04];
 
   return (
-    <div className="overflow-hidden rounded-sm border border-line bg-surface-chart p-3">
+    <div className="overflow-hidden rounded-sm border border-line bg-surface p-3">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full select-none"
@@ -1101,16 +1101,21 @@ function Verdict() {
     [],
   );
 
+  /* Intentional Exception #2 (DESIGN_SYSTEM.md): Warm Archival Thesis Plate with double-rule & dark takeaway callout to break 5-plate white monotony in §03 Arena and anchor the study's central statistical conclusion. */
   return (
-    <FigurePlate id="verdict" className="p-6 sm:p-8">
+    <FigurePlate
+      id="verdict"
+      className="double-rule border-t-0 bg-surface-chart p-6 sm:p-8"
+      style={{ "--band-bg": "var(--surface-chart)" } as React.CSSProperties}
+    >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
-            <span>Statistical verdict · N = 885 · B = 10,000 resamples</span>
+          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+            <span>Statistical verdict · N&nbsp;=&nbsp;885 · B&nbsp;=&nbsp;10,000 resamples</span>
             <FigurePermalink anchorId="verdict" label="Statistical Verdict" />
           </div>
-          <h3 className="font-display mt-1.5 text-2xl font-normal tracking-[-0.02em] text-ink sm:text-3xl">
-            No statistically detectable winner across architectures.
+          <h3 className="font-display font-display-tight mt-1.5 text-[clamp(1.65rem,1.25rem+1.1vw,2.2rem)] leading-[1.1] font-normal tracking-[-0.02em] text-ink">
+            No statistically detectable <span className="italic">winner</span> across architectures.
           </h3>
         </div>
         <Segmented
@@ -1131,15 +1136,16 @@ function Verdict() {
             exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             className="grid gap-8 lg:grid-cols-[0.78fr_1.45fr] lg:items-center"
           >
-            <div className="space-y-3">
+            <div className="space-y-4">
               <p className="text-sm leading-relaxed text-ink-2 sm:text-[15px]">
                 Every 95% bootstrap interval spans zero and all paired McNemar tests retain H₀ (p ≥
                 0.2806). Observed margins (+0.34 to +1.02 pp) lie within sampling noise.
               </p>
-              <Callout tone="ink" kicker="Operational takeaway">
-                Choose <span className="font-medium text-catboost">CatBoost</span> for batch scoring
-                (0.0026 ms/smp) or <span className="font-medium text-lightgbm">LightGBM</span> for
-                rapid nightly retraining (0.14 s).
+              <Callout tone="dark" kicker="Operational takeaway" className="ink-climax">
+                Choose <span className="font-medium text-ink-accent-blue">CatBoost</span> for batch
+                scoring (0.0026 ms/smp) or{" "}
+                <span className="font-medium text-ink-accent-emerald">LightGBM</span> for rapid
+                nightly retraining (0.14 s).
               </Callout>
             </div>
 
@@ -1313,7 +1319,7 @@ export function Arena() {
   const [selected, setSelected] = useState<ModelName>("CatBoost");
 
   return (
-    <SectionBand id="arena" tone="paper" aria-labelledby="arena-title">
+    <SectionBand id="arena" tone="paper" rhythm="airy" aria-labelledby="arena-title">
       <SectionHeading
         id="arena-title"
         index="03"

@@ -67,10 +67,10 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1280px] px-4 pt-8 pb-12 sm:px-6 sm:pt-11 sm:pb-14 lg:px-8"
+      className="mx-auto max-w-[1280px] px-4 pt-6 pb-10 sm:px-6 sm:pt-7 sm:pb-12 lg:px-8"
     >
       {/* Broadsheet masthead rule */}
-      <div className="double-rule flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line pt-3 pb-3 font-mono text-[11px] tracking-[0.11em] text-ink-3 uppercase">
+      <div className="double-rule flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line pt-2.5 pb-2.5 font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-semibold text-ink">{PUBLICATION.journalShort}</span>
           <span aria-hidden="true" className="text-ink-3">
@@ -103,16 +103,16 @@ export function Hero() {
         </span>
       </div>
 
-      {/* Asymmetric editorial front-page spread */}
-      <div className="grid items-start gap-9 pt-8 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      {/* Asymmetric editorial front-page spread (Intentional Exception #1: Hero Display Lockup) */}
+      <div className="grid items-start gap-8 pt-6 sm:pt-7 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-6">
-          <h1 className="font-display text-[clamp(2.45rem,4.5vw,4.05rem)] leading-[1.03] font-normal tracking-[-0.028em] text-balance text-ink">
+          <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.03] font-normal tracking-[-0.026em] text-balance text-ink">
             Predicting student dropout before{" "}
             <span className="whitespace-nowrap italic">year two.</span>
           </h1>
 
           {/* Author & institutional provenance */}
-          <div className="mt-4 border-s-2 border-ink ps-3.5 font-mono text-[11px] leading-relaxed text-ink-3">
+          <div className="mt-3.5 border-s-2 border-ink ps-3.5 font-mono text-[11px] leading-relaxed text-ink-3">
             <div className="font-medium text-ink">{PUBLICATION.authorsShort}</div>
             <div className="flex flex-wrap items-center gap-x-2">
               <span>{PUBLICATION.institution}</span>
@@ -128,7 +128,7 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="mt-5 max-w-[54ch] text-[15px] leading-[1.68] text-ink-2 sm:text-base">
+          <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.64] text-ink-2 sm:text-base">
             A rigorous benchmark of <strong className="font-medium text-ink">CatBoost</strong>,{" "}
             <strong className="font-medium text-ink">XGBoost</strong>, and{" "}
             <strong className="font-medium text-ink">LightGBM</strong> across{" "}
@@ -138,7 +138,7 @@ export function Hero() {
           </p>
 
           {/* Editorial action bar */}
-          <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href="#radar"
               className={buttonClasses({ variant: "primary", size: "md", className: "group" })}
@@ -174,8 +174,8 @@ export function Hero() {
         {/* Framed Figure 01: Direct-Labeled & Linked-Brushing Cohort Outcome Flow */}
         <figure className="lg:col-span-6">
           <FigurePlate id="fig-01">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
-              <span className="font-semibold text-ink">Fig. 01 — First-year cohort flow</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
+              <span className="font-semibold text-ink">Fig. 01 | First-year cohort flow</span>
               <div className="flex items-center gap-1.5">
                 <span className="tnum">
                   {activeCls ? (
@@ -190,14 +190,18 @@ export function Hero() {
                       Showing {activeCls} · Reset
                     </button>
                   ) : (
-                    `N = ${fullTotal.toLocaleString("en-US")} · Hover to isolate`
+                    <>
+                      N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")} ·{" "}
+                      <span className="hidden sm:inline">Hover to isolate</span>
+                      <span className="sm:hidden">Tap to isolate</span>
+                    </>
                   )}
                 </span>
                 <FigurePermalink anchorId="fig-01" label="Fig. 01" />
               </div>
             </div>
 
-            <div className="relative h-[258px] w-full bg-surface-canvas sm:h-[296px]">
+            <div className="relative h-[248px] w-full bg-surface-canvas sm:h-[278px]">
               <FlowCanvas
                 className="block h-full w-full"
                 activeClass={activeCls}
@@ -285,24 +289,24 @@ export function Hero() {
         </figure>
       </div>
 
-      {/* Ruled 4-column Key Findings Ledger */}
-      <dl className="double-rule mt-11 grid divide-y divide-line border-b border-line-strong sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+      {/* Ruled 4-column Key Findings Ledger | framed cleanly inside 1280×720 laptops */}
+      <dl className="double-rule mt-7 grid divide-y divide-line border-b border-line-strong sm:mt-8 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
         {ledger.map((item, i) => (
           <div
             key={item.label}
             className={cn(
-              i % 2 === 0 ? "sm:pr-2" : "sm:border-l sm:border-line sm:pl-2",
+              i % 2 === 0 ? "sm:pe-2" : "sm:border-s sm:border-line sm:ps-2",
               i >= 2 && "sm:border-t sm:border-line lg:border-t-0",
               i === 0
-                ? "lg:pl-0 lg:pr-2"
+                ? "lg:ps-0 lg:pe-2"
                 : i === 3
-                  ? "lg:border-l lg:border-line lg:pl-2 lg:pr-0"
-                  : "lg:border-l lg:border-line lg:px-2",
+                  ? "lg:border-s lg:border-line lg:ps-2 lg:pe-0"
+                  : "lg:border-s lg:border-line lg:px-2",
             )}
           >
             <a
               href={item.href}
-              className="group block px-2 py-5 transition-colors duration-150 hover:bg-surface/75 lg:px-3"
+              className="group block px-2 py-4 transition-colors duration-150 hover:bg-surface/75 lg:px-3"
             >
               <dt className="flex items-center justify-between gap-2 text-xs font-medium text-ink-2">
                 <span className="flex items-center gap-2">
