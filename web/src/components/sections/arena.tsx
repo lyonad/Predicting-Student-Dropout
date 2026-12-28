@@ -30,7 +30,7 @@ function ModelPillSwitcher({
   onSelect: (m: ModelName) => void;
 }) {
   return (
-    <div className="flex items-center gap-0.5 rounded-sm border border-line bg-bg-2/85 p-0.5">
+    <div className="flex items-center gap-0.5 rounded-sm border border-line bg-bg-2/80 p-0.5">
       {MODELS.map((m) => {
         const active = m === model;
         return (
@@ -439,7 +439,7 @@ function OperationalFrontier({
           Model training fit time in seconds and batch inference latency in milliseconds per student across 10 timed runs
         </caption>
         <thead>
-          <tr className="border-b border-line text-[11px] text-ink-3 uppercase">
+          <tr className="border-b border-line text-[11px] tracking-[0.07em] text-ink-3 uppercase">
             <th scope="col" className="py-1.5 text-start font-medium">
               Model
             </th>
@@ -461,7 +461,7 @@ function OperationalFrontier({
                 key={pt.m}
                 className={cn(
                   "transition-colors",
-                  isSelected ? "bg-bg-2/75" : "hover:bg-bg-2/40",
+                  isSelected ? "bg-bg-2/80" : "hover:bg-bg-2/45",
                 )}
               >
                 <th scope="row" className="py-1 text-start font-sans text-xs font-medium text-ink">
@@ -568,9 +568,10 @@ function Confusion({
 
   const info = activeCell ? describeCell(activeCell[0], activeCell[1]) : null;
 
+  /* exception: EX-04 | Dense analytical confusion matrix uses compact tabular grid scale */
   return (
     <FigurePlate id="fig-03" className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5">
         <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
           Fig. 03 | Confusion matrix ({model})
         </span>
@@ -711,7 +712,7 @@ function PerClass({
   const pc = MASTER_METRICS[model].perClass;
   return (
     <FigurePlate id="table-02" className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5">
         <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
           Table 02 | Per-class holdout performance ({model})
         </span>
@@ -749,17 +750,19 @@ function PerClass({
 
                 <div className="space-y-2">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[11px] text-ink-3 uppercase">F1 Score</span>
+                    <span className="font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+                      F1 Score
+                    </span>
                     <span className="font-display text-2xl font-normal tnum" style={{ color }}>
                       {(m.f1 * 100).toFixed(1)}%
                     </span>
                   </div>
-                  <div className="h-2.5 bg-bg-2">
+                  <div className="h-2.5 overflow-hidden bg-bg-2">
                     <motion.div
                       initial={false}
-                      animate={{ width: `${m.f1 * 100}%` }}
+                      animate={{ scaleX: m.f1 }}
                       transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                      className="h-full"
+                      className="h-full w-full origin-left"
                       style={{ background: color }}
                     />
                   </div>
@@ -1101,7 +1104,7 @@ function Verdict() {
     [],
   );
 
-  /* Intentional Exception #2 (DESIGN_SYSTEM.md): Warm Archival Thesis Plate with double-rule & dark takeaway callout to break 5-plate white monotony in §03 Arena and anchor the study's central statistical conclusion. */
+  /* exception: EX-02 | Archival Thesis Plate (warm parchment ground, double-rule, mounted SVG mat, dark takeaway) breaking §03 Arena monotony */
   return (
     <FigurePlate
       id="verdict"
@@ -1244,7 +1247,7 @@ function Verdict() {
                 <caption className="sr-only">
                   Head-to-head accuracy, macro F1, and ROC-AUC comparison against Vo et al. (2026) on the Portalegre cohort
                 </caption>
-                <thead className="border-b border-line bg-bg-2/50 font-mono text-[11px] tracking-wider text-ink-3 uppercase">
+                <thead className="border-b border-line bg-bg-2/45 font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
                   <tr>
                     <th scope="col" className="px-4 py-2.5 text-start font-medium">
                       Architecture
@@ -1262,7 +1265,7 @@ function Verdict() {
                 </thead>
                 <tbody className="divide-y divide-line font-mono text-xs tnum">
                   {VO_BASELINE.map((row) => (
-                    <tr key={row.model} className="hover:bg-bg-2/35">
+                    <tr key={row.model} className="hover:bg-bg-2/45">
                       <th scope="row" className="px-4 py-3.5 text-start font-sans text-sm font-medium text-ink">
                         <span className="inline-flex items-center gap-2">
                           <span
@@ -1330,7 +1333,7 @@ export function Arena() {
       />
 
       {/* Single-column through 768px tablet, 3-column CSS Subgrid from 1024px+ with locked baselines */}
-      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {MODELS.map((m) => {
           const meta = MODEL_META[m];
           const active = m === selected;
@@ -1341,17 +1344,17 @@ export function Arena() {
               onClick={() => setSelected(m)}
               aria-pressed={active}
               className={cn(
-                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] p-5 text-start sm:p-6 lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
+                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] p-5 text-start lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
                 active
                   ? "border-ink bg-surface ring-1 ring-ink/15"
-                  : "hover:border-line-strong hover:bg-surface/85",
+                  : "hover:border-line-strong hover:bg-surface/80",
               )}
               style={{ borderTopWidth: "3px", borderTopColor: meta.color }}
             >
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-display text-2xl font-normal text-ink">{m}</span>
-                  <span className="font-mono text-[11px] text-ink-3 uppercase">
+                  <span className="font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
                     {meta.superpower}
                   </span>
                 </div>
@@ -1360,7 +1363,9 @@ export function Arena() {
               </div>
               <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-3.5">
                 <div>
-                  <div className="font-mono text-[11px] text-ink-3 uppercase">Accuracy</div>
+                  <div className="font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+                    Accuracy
+                  </div>
                   <div
                     className="font-display text-3xl font-normal tnum"
                     style={{ color: meta.color }}
@@ -1369,7 +1374,9 @@ export function Arena() {
                   </div>
                 </div>
                 <div className="text-end">
-                  <div className="font-mono text-[11px] text-ink-3 uppercase">Macro AUC</div>
+                  <div className="font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+                    Macro AUC
+                  </div>
                   <div className="font-mono text-base font-medium text-ink tnum">
                     {MASTER_METRICS[m].rocAuc.toFixed(4)}
                   </div>
@@ -1380,7 +1387,7 @@ export function Arena() {
         })}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-12">
+      <div className="mt-5 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <MetricExplorer selected={selected} onSelect={setSelected} />
         </div>
@@ -1389,7 +1396,7 @@ export function Arena() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-12">
+      <div className="mt-5 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Confusion model={selected} onSelect={setSelected} />
         </div>

@@ -83,6 +83,7 @@ export function Hero() {
           <span aria-hidden="true" className="hidden text-ink-3 sm:inline">
             ·
           </span>
+          {/* exception: EX-05 | Inline masthead DOI link uses 24px WCAG 2.2 AA target spacing */}
           <a
             href={PUBLICATION.doiUrl}
             target="_blank"
@@ -103,7 +104,7 @@ export function Hero() {
         </span>
       </div>
 
-      {/* Asymmetric editorial front-page spread (Intentional Exception #1: Hero Display Lockup) */}
+      {/* exception: EX-01 | Bespoke fluid Hero display lockup & 1280x720 fold framing */}
       <div className="grid items-start gap-8 pt-6 sm:pt-7 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-6">
           <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.03] font-normal tracking-[-0.026em] text-balance text-ink">
@@ -174,7 +175,7 @@ export function Hero() {
         {/* Framed Figure 01: Direct-Labeled & Linked-Brushing Cohort Outcome Flow */}
         <figure className="lg:col-span-6">
           <FigurePlate id="fig-01">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
               <span className="font-semibold text-ink">Fig. 01 | First-year cohort flow</span>
               <div className="flex items-center gap-1.5">
                 <span className="tnum">
@@ -220,6 +221,7 @@ export function Hero() {
                 const isSelected = activeCls === l.key;
                 const isDimmed = activeCls !== null && !isSelected;
                 return (
+                  /* exception: EX-06 | Inset focus ring on edge-flush legend cell */
                   <button
                     key={l.key}
                     type="button"
@@ -232,7 +234,7 @@ export function Hero() {
                     onClick={() => togglePin(l.key)}
                     className={cn(
                       "cursor-pointer px-3.5 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px] sm:px-4",
-                      isSelected ? "bg-bg-2/85" : "hover:bg-bg-2/45",
+                      isSelected ? "bg-bg-2/80" : "hover:bg-bg-2/45",
                       isDimmed && "opacity-55",
                     )}
                   >
@@ -261,7 +263,7 @@ export function Hero() {
             </figcaption>
 
             {/* Context-sensitive empirical readout ribbon */}
-            <div className="flex min-h-[36px] items-center border-t border-line bg-bg/75 px-4 py-1.5 font-mono text-[11px] text-ink-2 tnum">
+            <div className="flex min-h-[36px] items-center border-t border-line bg-bg/70 px-4 py-1.5 font-mono text-[11px] text-ink-2 tnum">
               {activeProfile ? (
                 <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span
@@ -289,14 +291,14 @@ export function Hero() {
         </figure>
       </div>
 
-      {/* Ruled 4-column Key Findings Ledger | framed cleanly inside 1280×720 laptops */}
-      <dl className="double-rule mt-7 grid divide-y divide-line border-b border-line-strong sm:mt-8 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+      {/* Ruled 4-column Key Findings Ledger | 2x2 on phones, 4-col on desktop; framed inside 1280x720 */}
+      <dl className="double-rule mt-7 grid grid-cols-2 border-b border-line-strong sm:mt-8 lg:grid-cols-4">
         {ledger.map((item, i) => (
           <div
             key={item.label}
             className={cn(
-              i % 2 === 0 ? "sm:pe-2" : "sm:border-s sm:border-line sm:ps-2",
-              i >= 2 && "sm:border-t sm:border-line lg:border-t-0",
+              i % 2 === 0 ? "pe-1.5 sm:pe-2" : "border-s border-line ps-1.5 sm:ps-2",
+              i >= 2 && "border-t border-line lg:border-t-0",
               i === 0
                 ? "lg:ps-0 lg:pe-2"
                 : i === 3
@@ -306,26 +308,26 @@ export function Hero() {
           >
             <a
               href={item.href}
-              className="group block px-2 py-4 transition-colors duration-150 hover:bg-surface/75 lg:px-3"
+              className="group block px-2 py-3.5 transition-colors duration-150 hover:bg-surface/80 sm:py-4 lg:px-3"
             >
-              <dt className="flex items-center justify-between gap-2 text-xs font-medium text-ink-2">
-                <span className="flex items-center gap-2">
+              <dt className="flex items-start justify-between gap-1.5 text-[11px] leading-snug font-medium text-ink-2 sm:items-center sm:text-xs">
+                <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0 rounded-xs"
                     style={{ background: item.color }}
                   />
-                  {item.label}
+                  <span>{item.label}</span>
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="reveal-on-fine-hover h-3.5 w-3.5 text-ink-3"
+                  className="reveal-on-fine-hover hidden h-3.5 w-3.5 shrink-0 text-ink-3 sm:block"
                 />
               </dt>
-              <dd className="font-display mt-1.5 text-3xl font-normal tracking-[-0.02em] text-ink tnum sm:text-[2.1rem]">
+              <dd className="font-display mt-1.5 text-2xl font-normal tracking-[-0.02em] text-ink tnum sm:text-[2.1rem]">
                 {item.value}
               </dd>
-              <div className="mt-0.5 font-mono text-[11px] text-ink-3">{item.sub}</div>
+              <div className="mt-0.5 font-mono text-[11px] leading-snug text-ink-3">{item.sub}</div>
             </a>
           </div>
         ))}

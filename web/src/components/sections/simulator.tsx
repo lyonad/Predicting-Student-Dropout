@@ -270,8 +270,6 @@ export function Simulator() {
   const enrAvg = COHORT_PROFILE.find((c) => c.cls === "Enrolled")!.overallPassRatePct;
   const gradAvg = COHORT_PROFILE.find((c) => c.cls === "Graduate")!.overallPassRatePct;
 
-  const spectrumGradient = `linear-gradient(90deg, ${hexWithAlpha(CLASS_INK.Dropout, 0.22)}, ${hexWithAlpha(CLASS_INK.Enrolled, 0.18)} 58%, ${hexWithAlpha(CLASS_INK.Graduate, 0.22)})`;
-
   const copySummary = async () => {
     const md = [
       `- **Beacon Counterfactual Sandbox Profile**`,
@@ -360,9 +358,9 @@ export function Simulator() {
         </Button>
       </div>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-12">
+      <div className="mt-5 grid gap-5 lg:grid-cols-12">
         {/* Left: tactile inputs | 1:3 Gestalt label-to-track vs row-to-row bonding */}
-        <FigurePlate className="p-5 sm:p-6 lg:col-span-5">
+        <FigurePlate className="p-5 lg:col-span-5">
           <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
             Student profile inputs
           </div>
@@ -500,8 +498,8 @@ export function Simulator() {
         </FigurePlate>
 
         {/* Right: live derived outputs */}
-        <div className="grid gap-4 lg:col-span-7">
-          <Card padding="lg" className="@container">
+        <div className="grid gap-5 lg:col-span-7">
+          <Card padding="md" className="@container">
             <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               Derived progression ratios (5 engineered features)
             </div>
@@ -528,7 +526,7 @@ export function Simulator() {
                     "rounded-sm border p-2.5",
                     r.highlight
                       ? "border-engineered/50 bg-engineered/[0.08]"
-                      : "border-line bg-bg/65",
+                      : "border-line bg-bg/70",
                   )}
                 >
                   <div className="font-mono text-[11px] text-ink-3">{r.k}</div>
@@ -540,17 +538,14 @@ export function Simulator() {
 
             <div className="mt-5 border-t border-line pt-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span className="font-mono tracking-[0.11em] text-ink-3 uppercase">
+                <span className="font-mono tracking-[0.085em] text-ink-3 uppercase">
                   Cohort pass-rate benchmark
                 </span>
                 <span className="font-mono text-ink tnum">
                   Profile: <b>{(ratios.overallPassRate * 100).toFixed(0)}%</b>
                 </span>
               </div>
-              <div
-                className="relative h-2.5 border border-line"
-                style={{ background: spectrumGradient }}
-              >
+              <div className="beacon-spectrum-gradient relative h-2.5 border border-line">
                 {[
                   { label: "Dropout avg", val: dropAvg, color: CLASS_META.Dropout.color },
                   { label: "Enrolled avg", val: enrAvg, color: CLASS_META.Enrolled.color },
@@ -760,7 +755,7 @@ export function Simulator() {
                 return (
                   <div
                     key={m}
-                    className="flex items-center justify-between rounded-sm border border-line bg-bg/65 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-sm border border-line bg-bg/70 px-3 py-2 text-xs"
                   >
                     <span className="flex items-center gap-1.5 font-medium text-ink">
                       <span

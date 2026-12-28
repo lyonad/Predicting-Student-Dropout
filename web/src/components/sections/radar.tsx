@@ -844,7 +844,7 @@ export function Radar() {
                 onSelectIdx={setPinnedIdx}
               />
 
-              <div className="mt-2.5 flex min-h-[40px] flex-wrap items-center justify-between gap-2 rounded-sm border border-line bg-bg/65 px-3.5 py-2 text-xs">
+              <div className="mt-2.5 flex min-h-[40px] flex-wrap items-center justify-between gap-2 rounded-sm border border-line bg-bg/70 px-3.5 py-2 text-xs">
                 {activeIdx !== null ? (
                   <>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tnum">
@@ -920,7 +920,7 @@ export function Radar() {
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-sm border border-line bg-bg/65 p-4">
+              <div className="rounded-sm border border-line bg-bg/70 p-4">
                 <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
                   Students flagged
                 </div>
@@ -932,7 +932,7 @@ export function Radar() {
                 </div>
               </div>
 
-              <div className="space-y-4 rounded-sm border border-line bg-bg/65 p-4">
+              <div className="space-y-4 rounded-sm border border-line bg-bg/70 p-4">
                 <Meter
                   title="Dropout recall"
                   value={recall}
@@ -965,7 +965,7 @@ export function Radar() {
                     {missed}
                   </div>
                   <div className="text-xs font-medium text-ink-2">dropouts missed</div>
-                  <div className="mt-0.5 font-mono text-[11px] text-dropout/90">
+                  <div className="mt-0.5 font-mono text-[11px] text-dropout">
                     {lens === "missed" ? "Isolated · reset" : "Click to isolate"}
                   </div>
                 </button>

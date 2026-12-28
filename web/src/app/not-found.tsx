@@ -49,6 +49,7 @@ export default function NotFound() {
           <span>Beacon Research Companion</span>
         </div>
 
+        {/* exception: EX-07 | Expressive editorial italic erratum 404 plate preserving monograph shell */}
         <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h1 className="font-display text-[clamp(2.3rem,4.5vw,3.6rem)] leading-[1.06] font-normal tracking-[-0.025em] text-balance text-ink">
@@ -87,12 +88,13 @@ export default function NotFound() {
 
           <div className="lg:col-span-5">
             <FigurePlate>
-              <div className="border-b border-line bg-bg-2/40 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
+              <div className="border-b border-line bg-bg-2/45 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink uppercase">
                 Suggested destinations
               </div>
               <ul className="divide-y divide-line">
                 {QUICK_ROUTES.map((item) => (
                   <li key={item.num}>
+                    {/* exception: EX-06 | Inset focus ring on edge-flush plate link */}
                     <Link
                       href={item.href}
                       className="group flex items-start justify-between gap-4 px-5 py-4 transition-colors hover:bg-bg-2/45 focus-visible:outline-offset-[-2px]"

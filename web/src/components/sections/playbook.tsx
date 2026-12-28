@@ -64,7 +64,7 @@ export function Playbook() {
         lead="Observable academic and tuition triggers map directly to advising triage, audited empirically across all 885 held-out students."
       />
 
-      {/* Intentional Exception #3 (DESIGN_SYSTEM.md): Inverted Dark Archival Ink Climax Plate */}
+      {/* exception: EX-03 | Inverted dark archival climax plate highlighting 87.0% Tier 1-3 capture */}
       <div className="ink-climax mt-10 rounded-sm border border-ink-border bg-ink-bg p-6 text-ink-fg shadow-xs sm:p-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-center">
           <div className="md:col-span-4">
@@ -92,7 +92,7 @@ export function Playbook() {
 
             {/* Share-of-all-284-dropouts proportional breakdown bar | wraps cleanly at 390px */}
             <div>
-              <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[11px] text-ink-fg-muted uppercase">
+              <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[11px] tracking-[0.07em] text-ink-fg-muted uppercase">
                 <span>Share of all {totalDropouts} dropouts by tier</span>
                 <span className="tnum">N_dropout = {totalDropouts}</span>
               </div>
@@ -150,7 +150,7 @@ export function Playbook() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TIER_EMPIRICAL.map((t) => {
           const m = META[t.id];
           const parts = [
@@ -162,7 +162,7 @@ export function Playbook() {
             <Card
               key={t.id}
               padding="md"
-              className="grid h-full grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0 sm:p-6"
+              className="grid h-full grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0"
               style={{ borderTopWidth: "3px", borderTopColor: m.accent }}
             >
               <div>

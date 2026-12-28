@@ -234,7 +234,7 @@ export function Lab() {
                 ))}
               </ul>
             </div>
-            <p className="border-t border-line bg-bg-2/40 px-5 py-3 font-mono text-[11px] text-ink-3">
+            <p className="border-t border-line bg-bg-2/45 px-5 py-3 font-mono text-[11px] text-ink-3">
               Consensus gain rank across all 3 models · &ldquo;{prettyFeature(topFeature)}&rdquo;
               leads #1.
             </p>

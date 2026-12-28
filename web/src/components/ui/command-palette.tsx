@@ -321,7 +321,7 @@ export function CommandPalette() {
                 onKeyDown={handleInputKey}
                 placeholder="Jump to section, case (H-0808), signal, or citation…"
                 aria-label="Search sections, holdout cases, features, or references"
-                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-3 focus:outline-none focus-visible:outline-none"
+                className="w-full bg-transparent text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:outline-none sm:text-sm"
               />
               <button
                 type="button"
@@ -391,7 +391,7 @@ export function CommandPalette() {
                                 onClick={() => go(item)}
                                 className={cn(
                                   "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-start transition-colors",
-                                  active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/60",
+                                  active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/45",
                                 )}
                               >
                                 <span
@@ -426,7 +426,7 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/60 px-4 py-2 font-mono text-[11px] text-ink-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] text-ink-3">
               <span>↑↓ navigate · Enter open · [ ] chapters · Esc close</span>
               <span>⌘K · /</span>
             </div>

@@ -490,7 +490,7 @@ function Detail({
               id="compare-student-select"
               value={compareSpecimen ? compareSpecimen.id : ""}
               onChange={(e) => onChangeCompareId(e.target.value)}
-              className="min-h-11 cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-[11px] font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:py-1"
+              className="min-h-11 cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:py-1 sm:text-[11px]"
             >
               <option value="">Compare slope…</option>
               {UNIQUE_SPECIMENS.filter((x) => x.id !== s.id).map((x) => (
@@ -824,12 +824,13 @@ export function Students() {
             flash && "ring-2 ring-catboost/60",
           )}
         >
-          <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-line bg-bg-2/55 p-3 lg:flex-col lg:overflow-visible lg:border-e lg:border-b-0">
+          <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-line bg-bg-2/45 p-3 lg:flex-col lg:overflow-visible lg:border-e lg:border-b-0">
             {list.map((s) => {
               const active = s.id === current.id;
               const color = CLASS_META[s.trueClass as OutcomeClass].color;
               const hits = MODELS.map((m) => s.preds[m] === s.trueClass);
               return (
+                /* exception: EX-06 | Inset focus ring on edge-flush case rail button */
                 <button
                   key={`${s.category}-${s.id}`}
                   type="button"
@@ -839,7 +840,7 @@ export function Students() {
                     "flex shrink-0 snap-start cursor-pointer items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px]",
                     active
                       ? "border-ink bg-surface text-ink shadow-xs"
-                      : "border-transparent text-ink-2 hover:bg-surface/65",
+                      : "border-transparent text-ink-2 hover:bg-surface/80",
                   )}
                 >
                   <span className="flex items-center gap-2.5">

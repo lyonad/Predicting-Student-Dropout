@@ -98,7 +98,7 @@ function Waffle({
                 onClick={() => onToggleLock(c)}
                 className={cn(
                   "flex w-full cursor-pointer items-center gap-3.5 px-3 py-3.5 text-start transition-[background-color,opacity] duration-150",
-                  isActive ? "bg-bg-2/85" : "hover:bg-bg-2/45",
+                  isActive ? "bg-bg-2/80" : "hover:bg-bg-2/45",
                   isDimmed && "opacity-45",
                 )}
               >
@@ -232,7 +232,7 @@ function Contrast({
                       onClick={() => onToggleLock(cls)}
                       className={cn(
                         "block min-h-11 w-full cursor-pointer rounded-sm px-1.5 py-2 text-start transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
-                        isFocused && "bg-bg-2/75",
+                        isFocused && "bg-bg-2/80",
                         isDimmed && "opacity-30",
                       )}
                     >
@@ -321,10 +321,12 @@ export function Cohort() {
           <Card padding="lg" className="flex h-full flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+                <span className="font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
                   Observed attrition
                 </span>
-                <span className="font-mono text-[11px] text-ink-3 uppercase">Seed 42 · 80/20</span>
+                <span className="font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+                  Seed 42 · 80/20
+                </span>
               </div>
               <div className="mt-2.5 flex items-baseline gap-3">
                 <span className="font-display text-[3.85rem] leading-none font-normal tracking-[-0.03em] text-dropout sm:text-[4.5rem]">
@@ -337,7 +339,7 @@ export function Cohort() {
             </div>
 
             <div className="mt-6">
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.1em] text-ink-3 uppercase">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
                 <span>Stratified partition</span>
                 <span className="tnum">Train 3,539 / Holdout 885</span>
               </div>
@@ -346,7 +348,7 @@ export function Cohort() {
                   Stratified 80/20 train and holdout student counts by outcome class (seed 42)
                 </caption>
                 <thead>
-                  <tr className="border-b border-line text-[11px] text-ink-3 uppercase">
+                  <tr className="border-b border-line text-[11px] tracking-[0.07em] text-ink-3 uppercase">
                     <th scope="col" className="py-2 text-start font-medium">
                       Class
                     </th>
@@ -399,7 +401,9 @@ export function Cohort() {
                   <dd className="font-display text-2xl font-normal text-ink tnum">
                     <CountUp to={s.v} />
                   </dd>
-                  <dt className="mt-0.5 font-mono text-[11px] text-ink-3 uppercase">{s.l}</dt>
+                  <dt className="mt-0.5 font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+                    {s.l}
+                  </dt>
                 </div>
               ))}
             </dl>

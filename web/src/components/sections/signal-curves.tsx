@@ -380,7 +380,7 @@ function RocView({ model }: { model: ModelName }) {
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/65 px-4 py-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
         {hoverFpr !== null ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="text-ink-2">
@@ -683,7 +683,7 @@ function CalibrationView({ model }: { model: ModelName }) {
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/65 px-4 py-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
         {active ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="font-semibold" style={{ color: CLASS_META[active.cls].color }}>
@@ -920,7 +920,7 @@ function StabilityView({
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/65 px-4 py-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
         {hoverFold !== null ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="font-semibold text-ink">Fold {hoverFold + 1}</span>

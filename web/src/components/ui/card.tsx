@@ -93,7 +93,7 @@ export function FigureHeader({ label, title, meta, anchorId, className }: Figure
     <div
       id={anchorId}
       className={cn(
-        "flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5",
+        "flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5",
         className,
       )}
     >

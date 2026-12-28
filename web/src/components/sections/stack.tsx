@@ -184,7 +184,7 @@ function ConfigPanel() {
             <div className="flex">
               <span
                 aria-hidden="true"
-                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/85 select-none"
               >
                 01
               </span>
@@ -194,7 +194,7 @@ function ConfigPanel() {
               <div key={k} className="flex">
                 <span
                   aria-hidden="true"
-                  className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+                  className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/85 select-none"
                 >
                   {String(i + 2).padStart(2, "0")}
                 </span>
@@ -216,7 +216,7 @@ function ConfigPanel() {
             <div className="flex">
               <span
                 aria-hidden="true"
-                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/55 select-none"
+                className="mr-4 inline-block w-6 shrink-0 text-right text-[11px] text-ink-fg-muted/85 select-none"
               >
                 {String(entries.length + 2).padStart(2, "0")}
               </span>
@@ -326,10 +326,10 @@ function PublicationPanel() {
               <span aria-hidden="true">·</span>
               <span>{PUBLICATION.license}</span>
             </div>
-            <h3 className="font-display mt-2.5 text-2xl leading-[1.15] font-normal text-ink sm:text-[1.75rem]">
+            <h3 className="font-display mt-3.5 text-2xl leading-[1.15] font-normal text-ink sm:text-[1.75rem]">
               {PUBLICATION.title}
             </h3>
-            <p className="mt-2 text-sm text-ink-2">
+            <p className="mt-1.5 text-sm text-ink-2">
               <strong className="font-medium text-ink">{PUBLICATION.authorsShort}</strong>{" "}
               <span aria-hidden="true">·</span> {PUBLICATION.journal}, {PUBLICATION.month}{" "}
               {PUBLICATION.year}
@@ -591,7 +591,7 @@ function LiteraturePanel() {
               return (
                 <li
                   key={r.num}
-                  className="flex flex-col gap-2 py-4 transition-colors hover:bg-bg-2/35 sm:flex-row sm:items-start sm:gap-5 sm:px-2"
+                  className="flex flex-col gap-2 py-4 transition-colors hover:bg-bg-2/45 sm:flex-row sm:items-start sm:gap-5 sm:px-2"
                 >
                   <div className="flex shrink-0 items-center gap-2 sm:w-28 sm:flex-col sm:items-start sm:gap-1">
                     <div className="flex items-center gap-2">
@@ -601,7 +601,7 @@ function LiteraturePanel() {
                       <span className="font-mono text-[11px] text-ink-3 tnum">{r.year}</span>
                     </div>
                     <span
-                      className="font-mono text-[11px] font-medium uppercase"
+                      className="font-mono text-[11px] font-medium tracking-[0.07em] uppercase"
                       style={{ color: meta.color }}
                     >
                       {meta.label}
@@ -610,6 +610,7 @@ function LiteraturePanel() {
                   <div className="min-w-0 flex-1 text-xs leading-relaxed text-ink-2 sm:text-[13px]">
                     <p>{r.text}</p>
                     {r.doi && (
+                      /* exception: EX-05 | Inline bibliography DOI link uses 24px WCAG 2.2 AA target spacing */
                       <a
                         href={`https://doi.org/${r.doi}`}
                         target="_blank"
@@ -690,7 +691,7 @@ export function Stack() {
                 <p className="mt-1 text-xs leading-relaxed text-ink-2 sm:text-[13px]">{s.d}</p>
               </div>
             ))}
-            <div className="flex flex-wrap content-center gap-1.5 bg-bg-2/55 p-5">
+            <div className="flex flex-wrap content-center gap-1.5 bg-bg-2/45 p-5">
               <div className="mb-1 w-full font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
                 Verified runtime
               </div>
@@ -733,11 +734,11 @@ export function Stack() {
                   i % 2 === 0 && "sm:border-e sm:border-line",
                 )}
               >
-                <div className="font-mono text-[11px] font-semibold tracking-[0.095em] text-dropout uppercase">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.09em] text-dropout uppercase">
                   Limitation {l.n}
                 </div>
-                <h3 className="font-display mt-1.5 text-xl font-normal text-ink">{l.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-2">{l.d}</p>
+                <h3 className="font-display mt-3.5 text-xl font-normal text-ink">{l.t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{l.d}</p>
               </div>
             ))}
           </div>

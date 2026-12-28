@@ -52,7 +52,7 @@ export function SearchInput({
         }}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="min-h-11 w-full bg-transparent py-2 pe-10 ps-2.5 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus-visible:outline-none sm:min-h-9 sm:py-1.5 [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-11 w-full bg-transparent py-2 pe-10 ps-2.5 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:outline-none sm:min-h-9 sm:py-1.5 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button

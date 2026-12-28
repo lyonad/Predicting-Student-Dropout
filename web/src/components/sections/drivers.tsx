@@ -67,6 +67,7 @@ function CorrelationHeatmap() {
 
   const scaleBarGradient = `linear-gradient(90deg, ${CLASS_INK.Dropout}, ${SURFACE.chart} 50%, ${CLASS_INK.Graduate})`;
 
+  /* exception: EX-04 | Dense 12x12 Pearson correlation matrix uses compact tabular cell scale */
   return (
     <div>
       <div className="scroll-hint-x print-compact-matrix overflow-x-auto rounded-sm border border-line bg-surface-chart p-4">
@@ -195,7 +196,7 @@ function CorrelationHeatmap() {
         </table>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/65 px-4 py-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
         {active ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-medium text-ink">
@@ -473,8 +474,8 @@ export function Drivers() {
                               isHighlighted
                                 ? "bg-catboost/[0.08]"
                                 : isExpanded
-                                  ? "bg-bg-2/60"
-                                  : "hover:bg-bg-2/35",
+                                  ? "bg-bg-2/80"
+                                  : "hover:bg-bg-2/45",
                             )}
                           >
                             <button

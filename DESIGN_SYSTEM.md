@@ -1,6 +1,6 @@
 # Beacon Design System
 
-Authoritative living design architecture for **Beacon** (`web/` | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Motion, D3), the interactive research companion to Djuanda & Arifudin (*Journal of Information Systems and Informatics*, Vol.&nbsp;8, No.&nbsp;6, pp.&nbsp;7323–7354, Dec 2026, `doi:10.63158/journalisi.v8i6.1963`). For pre-release verification, run [`DESIGN_QA_CHECKLIST.md`](./DESIGN_QA_CHECKLIST.md).
+Authoritative living design architecture for **Beacon** (`web/` | Next.js 16.5.3, React 19.3.1, TypeScript, Tailwind CSS v4.3.3, Motion 15, D3), the interactive research companion to Djuanda & Arifudin (*Journal of Information Systems and Informatics*, Vol.&nbsp;8, No.&nbsp;6, pp.&nbsp;7323–7354, Dec 2026, `doi:10.63158/journalisi.v8i6.1963`). For pre-release verification, run [`DESIGN_QA_CHECKLIST.md`](./DESIGN_QA_CHECKLIST.md).
 
 ---
 
@@ -11,44 +11,52 @@ Authoritative living design architecture for **Beacon** (`web/` | Next.js 16, Re
 
 ---
 
-## 2. Three-Tier Spacing Architecture & Gestalt Proximity
+## 2. 4-Tier Spatial Architecture, Fluid Scaling & Gestalt Geometry
 
-Single spatial grammar in `web/src/app/globals.css`: **internal padding < sibling gap < group gap < chapter macro padding**.
+Single spatial grammar in `web/src/app/globals.css`: **Nano clearance < Micro anatomy < Meso card padding (`<=` sibling gutter) < Macro fluid chapter bands**.
 
-| Tier | Token / Scale | Value | Role & Ratio Rule |
+| Tier | Token / Scale | Value | Role & Gestalt Ratio Rule |
 |---|---|---|---|
-| **Micro** (Anatomy) | `--space-micro-1` / `--space-micro-2` | `4px` / `8px` (`gap-1.5`, `gap-2`) | Icon-to-label offsets, badge padding, chip clusters, slider label-to-track bond (`14px` desktop). |
-| **Meso** (Components) | `--space-meso-1` / `--space-meso-2` | `16px` / `24px` (`gap-4`, `space-y-6`) | Sibling card gutters (`16px`), form row gaps (`43px` track-to-next-label → **`1:3.07` Gestalt proximity ratio** in `Simulator`), heading-to-body anchor (`>= 2:1` above vs. below). |
-| **Macro (Tight)** | `--space-macro-tight` | `clamp(3rem, 2.2rem + 2.5vw, 4.5rem)` (`48–72px`) | High-velocity proof bridges across tonal shifts (`§07 Ablation`). |
-| **Macro (Balanced)** | `--space-macro-balanced` | `clamp(3.5rem, 2.5rem + 3vw, 5rem)` (`56–80px`) | Mid-act interactive chapters separated by `paper ↔ vellum` polarity shifts (`§02`, `§04`, `§05`, `§06`, `§08`). |
-| **Macro (Airy)** | `--space-macro-airy` | `clamp(4rem, 2.8rem + 3.5vw, 6rem)` (`64–96px`) | Primary narrative anchor chapters (`§01 Cohort`, `§03 Arena`, `§09 Methods`). |
-| **Outer Page Gutters** | `max-w-[1280px] px-4 sm:px-6 lg:px-8` | `16px` mobile / `24px` tablet / `32px` desktop | Verified `0` overflow `320px`–`2560px`; `1280×720` Hero keeps headline, CTA, `Fig. 01`, and all 4 KPI numbers cleanly above the fold. |
+| **Tier 0: Nano** | `--space-nano-1` / `--space-nano-2` | `2px` / `4px` | Focus-ring offset (`2px`), double-rule seam (`3px`/`1px`), hairline link underline offset (`0.2em` / `1px` thickness), tight optical clearance. |
+| **Tier 1: Micro** | `--space-micro-1` / `--space-micro-2` | `6px` / `8px` (`gap-1.5`, `gap-2`) | Eyebrow-to-heading inner bond, chip/badge clusters, button icon-to-label clearance (`6–8px`), slider label-to-track bond (`14px` desktop). |
+| **Tier 2: Meso** | `--space-meso-1` / `--space-meso-2` | `20px` / `24px` (`gap-5`, `space-y-6`) | **Monotonic Gap Ladder enforced (`0` violations):** sibling card grids (`Arena` 3-model, `Playbook` 4-tier, `Simulator` panels) pair `20px` (`p-5`) internal card padding with `20px` (`gap-5`) sibling gutters (`childPad <= siblingGap`). `Simulator` slider form rows maintain `1:3.07` Gestalt bonding (`14px` label-to-track vs. `43px` track-to-next-label). |
+| **Tier 3: Macro (Tight)** | `--space-macro-tight` | `clamp(3rem, 2.2rem + 2.5vw, 4.5rem)` (`48–72px`) | High-velocity proof bridges across tonal shifts (`§07 Ablation`). |
+| **Tier 3: Macro (Balanced)** | `--space-macro-balanced` | `clamp(3.5rem, 2.5rem + 3vw, 5rem)` (`56–80px`) | Mid-act interactive chapters separated by `paper ↔ vellum` polarity shifts (`§02`, `§04`, `§05`, `§06`, `§08`). |
+| **Tier 3: Macro (Airy)** | `--space-macro-airy` | `clamp(4rem, 2.8rem + 3.5vw, 6rem)` (`64–96px`) | Primary narrative anchor chapters (`§01 Cohort`, `§03 Arena`, `§09 Methods`). |
+| **Page Spine & Fold** | `max-w-[1280px] px-4 sm:px-6 lg:px-8` | `16px` mobile / `24px` tablet / `32px` desktop | Verified `0` horizontal overflow `320px`–`2560px`; `1280×720` Hero frames headline, CTAs, `Fig. 01`, and all 4 KPI values cleanly above the fold (`kpiBottom: 707px`); `390×844` Hero compacts to `1,303px` via 2×2 KPI ledger with zero label truncation even at `320px`. |
 
 ---
 
-## 3. Color Architecture, OKLCH Temperature & Dual-Encoding
+## 3. Color Alchemy, Native OKLCH Ramps & Dual-Encoding
 
-Single source of truth: CSS variables in `web/src/app/globals.css` mirrored programmatically in `web/src/lib/tokens.ts`. **Never hardcode raw hex codes inside components.**
+Single source of truth: CSS variables in `web/src/app/globals.css` (hex fallbacks + progressive `@supports (color: oklch(...))` native perceptual tokens) mirrored programmatically in `web/src/lib/tokens.ts`. **Never hardcode raw hex codes inside TSX components.**
 
-- **Palette Rationale (Rejected Clichés):** Rejected cold SaaS snow/cobalt (`#f7f8fa` + `#0369a1` legacy draft), boilerplate Tailwind indigo/violet/flat-grey, and hyper-saturated neon accents. Every screen neutral shares a **perceptually unified warm archival stone hue axis (`OKLCH H = 82°–90°`)** paired with print-calibrated mid-dark lithographic data inks (`OKLCH L = 0.416–0.540`).
-- **Role Distribution:** `~65%` calm archival paper/vellum canvas, `~29%` structural plates/rules/warm obsidian typography, `~6%` semantic data inks & focal accents.
+### Palette Tournament Record (Pass 6.5)
+- **Winner (Direction A: Archival Stone & Lithograph):** Monohue warm-stone neutral spine (`OKLCH H = 82°–90°`, natural chroma taper `0.004–0.029`) + print-calibrated mid-dark lithographic data inks (`L = 0.416–0.540`) + obsidian climax punctuations (`#171614`) + `in oklch` gradient interpolation (`.beacon-spectrum-gradient`). Role balance: `~65%` paper/vellum canvas, `~29%` structural plates/rules/warm obsidian ink, `~6%` semantic data inks.
+- **Rejected (Direction B: Mineral Chalk & Botanical Pine):** Cool `#f6f7f5` + pine `#144a3c` + copper `#a84a22` shifts temperature toward cool lifestyle editorial and disrupts the established Prussian-blue / burnt-ochre / teal model triad.
+- **Rejected (Direction C: Sepia Parchment & Vermilion):** Heavy `#f2eadc` sepia reduces daytime projector legibility and collides vermilion brand accent with reserved `Dropout` alarm crimson.
 
-### Monohue Warm-Stone Neutral Scale (`OKLCH H = 82°–90°`)
-| Token | Hex | OKLCH `(L, C, H)` | Role |
+### Monohue Warm-Stone Neutral Scale (`@supports (color: oklch(...))` + Hex Fallback)
+| Token | Hex Fallback | Native OKLCH `(L, C, H)` | Role |
 |---|---|---|---|
-| `--surface` | `#fbf9f4` | `(0.982, 0.007, 89°)` | Elevated archival plate (`Card`, `FigurePlate`, mounted SVG mat) |
-| `--surface-chart` | `#f7f4ec` | `(0.967, 0.011, 90°)` | Inset plot ground & Warm Parchment Thesis Plate (`#verdict`) |
-| `--bg` | `#f5f2eb` | `(0.962, 0.010, 87°)` | Primary archival folio ground (`SectionBand tone="paper"`) |
-| `--bg-band` | `#ede8dc` | `(0.932, 0.017, 88°)` | Full-bleed tonal chapter ground (`SectionBand tone="vellum"`) |
-| `--bg-2` | `#e7e1d3` | `(0.911, 0.020, 88°)` | Control tracks (`Segmented`, bar tracks, figure header wash) |
-| `--line` / `--line-strong` | `#d6cebe` / `#b0a693` | `(0.853, 0.023, 85°)` / `(0.728, 0.029, 84°)` | Hairline & active rules |
-| `--ink-3` / `--ink-2` / `--ink` | `#5d584f` / `#44413b` / `#171614` | `(0.462..0.201, 0.016..0.004, 82–85°)` | Muted (`>= 5.5:1`), body (`>= 9.2:1`), primary ink (`>= 16:1`) |
+| `--surface` | `#fbf9f4` | `oklch(0.982 0.007 89)` | Elevated archival plate (`Card`, `FigurePlate`, mounted SVG mat) |
+| `--surface-chart` | `#f7f4ec` | `oklch(0.967 0.011 90)` | Inset plot ground & Warm Parchment Thesis Plate (`#verdict`) |
+| `--bg` | `#f5f2eb` | `oklch(0.962 0.010 87)` | Primary archival folio ground (`SectionBand tone="paper"`) |
+| `--bg-band` | `#ede8dc` | `oklch(0.932 0.017 88)` | Full-bleed tonal chapter ground (`SectionBand tone="vellum"`) |
+| `--bg-2` | `#e7e1d3` | `oklch(0.911 0.020 88)` | Control tracks (`Segmented`, bar tracks, figure header wash) |
+| `--line` / `--line-strong` | `#d6cebe` / `#b0a693` | `oklch(0.853 0.023 85)` / `oklch(0.728 0.029 84)` | Hairline & active rules |
+| `--ink-3` / `--ink-2` / `--ink` | `#5d584f` / `#44413b` / `#171614` | `oklch(0.462..0.201 0.016..0.004 82–85)` | Muted (`>= 5.5:1`), body (`>= 9.2:1`), primary ink (`>= 16:1`) |
+
+### Canonical 3-Tier Surface Washes (Zero Ad-Hoc Opacity Drift)
+- **Subtle Wash (`bg-bg-2/45`):** Figure/table header bands, hover states, empty-state recessed ground, case rail ground.
+- **Active Wash (`bg-bg-2/80`):** Selected legend cells, active table rows, expanded signal rows, segmented switch tracks.
+- **Inset Wash (`bg-bg/70`):** Readout ribbons, summary callout cells, and nested readout boxes inside plates (`bg-surface/80` for subtle light-plate hover lift).
 
 ### Inverted Dark Surfaces & Print Re-Scoping
-| Token | Screen Hex | Print Hex (`@media print`) | Role |
+| Token | Screen Hex / OKLCH | Print Hex (`@media print`) | Role |
 |---|---|---|---|
-| `--ink-bg` / `--ink-surface` / `--ink-surface-2` | `#171614` / `#1f1e1a` / `#2a2823` | `#ffffff` / `#f7f7f7` / `#e5e5e5` | Climax banner, `#verdict` takeaway, footer, JSON/citation specs, toasts |
-| `--ink-fg` / `--ink-fg-2` / `--ink-fg-muted` | `#f5f2eb` / `#dbd5c9` / `#aca598` | `#111111` / `#333333` / `#555555` | Dark-surface text hierarchy |
+| `--ink-bg` / `--ink-surface` / `--ink-surface-2` | `#171614` (`0.201`) / `#1f1e1a` (`0.236`) / `#2a2823` (`0.278`) | `#ffffff` / `#f7f7f7` / `#e5e5e5` | Climax banner, `#verdict` takeaway, footer, JSON/citation specs, toasts |
+| `--ink-fg` / `--ink-fg-2` / `--ink-fg-muted` | `#f5f2eb` / `#dbd5c9` / `#aca598` | `#111111` / `#333333` / `#555555` | Dark-surface text hierarchy (with `+0.008em` halation tracking on dark `<p>`; JSON line numbers `>= 85%` muted ink for WCAG AA+) |
 | `--ink-accent-emerald` / `blue` / `amber` / `crimson` / `orange` | `#6cd3a8` / `#90baf7` / `#f2c679` / `#e46c60` / `#e6895b` | `#196b4d` / `#224a8a` / `#945c07` / `#b83227` / `#b5471a` | Syntax tokens, dark-plate bars, `DARK_MODEL_INK` pips |
 
 ### Lithographic Data Inks & Mandatory Color-Blindness Dual-Encoding
@@ -61,51 +69,65 @@ Single source of truth: CSS variables in `web/src/app/globals.css` mirrored prog
 | Model: CatBoost / XGBoost / LightGBM | `--catboost` / `--xgboost` / `--lightgbm` | `#224a8a` / `#b5471a` / `#116f75` | `(0.416..0.540)` | Active solid vs ghost `"4 4"` | Direct labels |
 | Engineered Velocity | `--engineered` | `#6b3465` | `(0.416, 0.103, 331°)` | n/a | `Ratio` badge |
 
+**Contrast Verification:** True canvas-resolved OKLCH-to-sRGB audit verified **`0 / 956`** WCAG 2.2 AA+ failures across all light, tinted, and dark surfaces.
+
 ---
 
-## 4. Typography Pairing, Micro-Text Spacing & Multi-Axis Hierarchy
+## 4. Font Pairing, OpenType Physics & Multi-Axis Hierarchy Matrix
 
-**Strict 2-Font Architecture:**
-1. **`Newsreader` (`--font-display`, weights `400/500/600` normal + true italic, `font-optical-sizing: auto`):** Literary serif authority for display headlines, editorial italic accents, and sculptural KPI figures. Never synthesize faux-bold (`>= 700`).
+**Strict 2-Font Architecture (Optical Bridge: compatible crisp apertures & generous x-height balance):**
+1. **`Newsreader` (`--font-display`, weights `400/500/600` normal + true italic, `font-optical-sizing: auto`):** Literary serif authority for display headlines, editorial italic accents, and sculptural KPI figures.
 2. **`Geist` (`--font-sans` & `--font-mono`, variable `100–900`):** Crisp neo-grotesque for prose, UI controls, and tabular data (`font-variant-numeric: tabular-nums`, `cv02/03/04/11`). **Zero monospace/typewriter fonts.**
 
-**Micro-Typographic Rules:** `font-kerning: normal` globally on `html` & `.font-display`; subtle `+0.015em` `word-spacing` (`.font-display-tight`) compensates for negative display tracking; uppercase eyebrows harmonized strictly to `+0.085em`–`+0.095em` (`0` over-tracked labels `>0.115em`); comfortable prose measure `52–65ch`; non-breaking spaces (`\u00A0`) inside publication units (`Vol.\u00A08`, `No.\u00A06`, `N\u00A0=\u00A04,424`); **zero em-dashes (`—`) anywhere in UI copy, figure/table headers, aria-labels, metadata, or browser tab `<title>`**: use `|` for title/header/label/caveat separators and clean natural punctuation (`;`, `:`, `,`, parentheses) in prose (preserving en-dash `–` strictly for numeric ranges like `7323–7354` and `−` for math minus signs).
+**OpenType & Micro-Typographic Physics:**
+- `font-synthesis: none` on `html` (zero browser faux-bold or faux-italic synthesis).
+- `font-kerning: normal` globally; `.font-display-tight` adds `+0.015em` `word-spacing` to compensate for tight display tracking.
+- `p { text-wrap: pretty; }` globally in `@layer base` + `text-wrap: balance` on multi-line display headings.
+- `a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }` for archival hairline link underlines.
+- Dark-polarity halation compensation: `.bg-ink-bg p, .bg-ink-surface p, footer p { letter-spacing: 0.008em; }`.
+- **2-step uppercase tracking lock:** `--track-micro: 0.07em` (table headers, card sub-labels, category tags) and `--track-eyebrow: 0.09em` (section kickers, figure plates; **`0`** over-tracked labels `>0.10em` and **`0`** zero-tracked uppercase micro-labels).
+- **Heading Anchor Law:** Space above every heading meaningfully exceeds space below (`>= 2.0:1`; e.g., `14px / 6px = 2.33:1` across `#boundaries` and `#publication`).
+- **Zero em-dash (`—`) punctuation lock:** Zero em-dashes in UI copy, figure/table headers, aria-labels, Markdown exports, or browser tab `<title>`. Use `|` for title/header/label/caveat separators and natural punctuation (`;`, `:`, `,`) in prose (preserve en-dash `–` strictly for numeric ranges like `7323–7354` and `−` for math minus signs). Non-breaking spaces (`\u00A0`) lock short publication units (`Vol.\u00A08`, `No.\u00A06`, `N\u00A0=\u00A04,424`).
+- **Mobile iOS Auto-Zoom Prevention:** All text inputs & selects (`SearchInput`, `CommandPalette`, `Students` compare select) render at `16px` (`text-base`) below `640px` and compact sizes on `sm:+` (`0` inputs `< 16px` on mobile).
 
-| Role | Font Family | Fluid Size (`clamp`) | Leading | Weight | Tracking / Case | Tone |
+| Role | Family | Fluid Size (`clamp` / Scale) | Leading | Weight | Tracking / Case | Tone |
 |---|---|---|---|---|---|---|
-| **Hero Display (`H1`)** | `Newsreader` | `--text-hero`: `clamp(2.4rem, 1.75rem + 2.55vw, 4.05rem)` (`38–65px`) | `1.03` | `400` (+ *italic*) | `-0.026em` · `+0.015em` word | `--ink` |
-| **Chapter `H2`** | `Newsreader` | `--text-h2`: `clamp(1.9rem, 1.35rem + 1.8vw, 2.85rem)` (`30–46px`) | `1.08` | `400` | `-0.022em` · `+0.015em` word | `--ink` |
-| **Plate / Thesis `H3`** | `Newsreader` | `1.5rem`–`2.2rem` (`24–35px`) | `1.10–1.20` | `400` (+ *italic*) | `-0.015em` to `-0.02em` | `--ink` |
-| **Compact Card `H3`** | `Newsreader` | `1.25rem` (`20px`) | `1.30–1.40` | `400–500` | `0em` | `--ink` |
-| **Deck / Primary Body** | `Geist` | `15–16px` (`0.9375–1rem`) | `1.64` | `400` | `0em` (`52–65ch` measure) | `--ink-2` |
-| **Card Body / Controls** | `Geist` | `12–14px` | `1.40–1.63` | `400–500` | `0em` | `--ink-2` / `--ink` |
-| **Eyebrows & Table Headers** | `Geist` (`tnum`) | `11px` floor | `1.40–1.50` | `500–600` | `+0.085em`–`+0.095em` `UPPER` | `--ink-3` / `--ink` |
-| **KPI Numerals** | `Newsreader` (`tnum`) | `30–60px` | `1.00–1.20` | `400` | `-0.02em` | Semantic ink / `--ink` |
+| **Hero Display (`H1`)** | `Newsreader` | `--text-hero`: `clamp(2.15rem, 1.48rem + 2.85vw, 4.05rem)` (`34.4–64.8px`, `1.42×` over H2) | `1.03` | `400` (+ *italic*) | `-0.026em` · `+0.015em` word | `--ink` |
+| **Chapter `H2`** | `Newsreader` | `--text-h2`: `clamp(1.65rem, 1.18rem + 1.85vw, 2.85rem)` (`26.4–45.6px`) | `1.08` | `400` | `-0.022em` · `+0.015em` word | `--ink` |
+| **Plate / Thesis `H3`** | `Newsreader` | `--text-h3` / `1.5–2.2rem` (`24–35px`) | `1.10–1.20` | `400` (+ *italic*) | `-0.015em` to `-0.02em` | `--ink` |
+| **Nested Card / Modal `H3`** | `Newsreader` | `1.25rem` (`20px`, subordinated well below page `H2`) | `1.30–1.40` | `400–500` | `0em` | `--ink` |
+| **Deck / Primary Prose** | `Geist` | `15–16px` (`0.9375–1rem`, `52–65ch` measure) | `1.64` | `400` | `0em` (`+0.008em` on dark) | `--ink-2` / `--ink-fg-2` |
+| **Card Body / Controls** | `Geist` | `12–14px` (`16px` on mobile `<input>`/`<select>`) | `1.40–1.63` | `400–500` | `0em` | `--ink-2` / `--ink` |
+| **Micro-Labels & Table Headers** | `Geist` (`tnum`) | `11px` floor | `1.40–1.50` | `500–600` | `+0.07em`–`+0.095em` `UPPER` | `--ink-3` / `--ink` |
+| **KPI Numerals** | `Newsreader` (`tnum`) | `24–60px` | `1.00–1.20` | `400` | `-0.02em` | Semantic ink / `--ink` |
 
 ---
 
-## 5. Consistency vs. Dynamics Blueprint & Intentional Exception Registry
+## 5. Surface Taxonomy, Dynamics Blueprint & Intentional Exception Registry
 
-- **Locked Spine (Never Break):** Monohue warm-stone neutral temperature, 2-font voice, `1280px` grid spine, WCAG AA contrast (`0` fails), `44px` mobile UI hit targets, semantic color meanings, WAI-ARIA keyboard/screen-reader contracts, GPU-composited `scaleX` bars, `@container`/`subgrid`/logical CSS, and A4 print fidelity.
-- **Approved Pulse (Dynamics):** Scale tension (`65px` serif vs. `11px` tracked metadata), 3-tier macro rhythm (`airy` / `balanced` / `tight`), alternating `paper` ↔ `vellum` long-chapter cues, dark archival focal punctuations (`#verdict` takeaway & `§08 Playbook` climax), and asymmetric spreads (`5/7`, `7/5`, `1.15/1`).
+- **Surface Taxonomy (Max nested border depth = `2`, `0` 3-deep box-soup hotspots):**
+  1. *Open Canvas* (`--bg` / `--bg-band`): Editorial headings, decks, and footnotes.
+  2. *Single Hairline / Double Rule* (`border-line`, `.double-rule`): Broadsheet openers, ruled 4-column Hero KPI ledger, bibliography rows.
+  3. *Tonal Recess* (`bg-surface-chart`, `bg-bg/70`, `bg-bg-2/45`): Plot mats, readout strips, figure header bands.
+  4. *Subtle Bordered Elevation* (`.card`, `.figure-frame`): Interactive model cards, empirical tier cards, and primary figure plates.
+  5. *Full Polarity Flip* (`--ink-bg`): Used strictly 3 bounded times (`#verdict` takeaway, `§08` `.ink-climax`, `Footer` colophon) for decisive narrative punctuation.
+- **Exception Budget Compliance:** Exactly **7 bounded exceptions (`EX-01`–`EX-07`)**, representing **`~8%`** of visual surface decisions (comfortably inside the `10–15%` Exception Budget), every one tagged inline in code via `/* exception: EX-0# | ... */` (`13` tag sites).
 
 ### Intentional Exception Registry (Do NOT Flatten!)
-Every entry below passed the 4-point *Art Direction vs. Bug* Litmus Test (Explicit Purpose, Bounded Blast Radius, >=2 Harmonic Anchors, Documented Intent):
-
-| # | Component / Selector | Rule Intentionally Broken | Exact Reason | Anchor Traits Preserved | Do-Not-Flatten Warning |
-|---|---|---|---|---|---|
-| **E1** | `Hero` (`hero.tsx` `#top` `h1` & spread) | Bespoke `--text-hero` (`4.05rem`), `1.03` leading, tightened `1280×720` fold spacing | Keeps headline, CTAs, `Fig. 01`, and all 4 KPI values above the fold on short `1280×720` laptops while giving front-page authority | `1280px` grid, `Newsreader` + `Geist`, warm paper ground, `double-rule` masthead | Do not swap `h1` to `--text-h2` or inflate hero top padding (`>32px`) |
-| **E2** | `Verdict` (`arena.tsx` `#verdict`) | Warm parchment ground (`bg-surface-chart`) + `double-rule` + mounted `bg-surface` forest plot + inverted dark `Callout tone="dark"` | Breaks 5-plate white monotony in `§03 Arena` (`3.49vh`) and visually elevates the study's central statistical conclusion | Warm-stone tokens, `Newsreader` italic voice, `double-rule`, `--ink-*` print inversion | Do not revert `#verdict` to a plain white card or lighten its dark takeaway callout |
-| **E3** | `Playbook` Climax (`playbook.tsx` `.ink-climax`) | Full-width dark obsidian surface (`--ink-bg`) inside light monograph | Emotional visual peak highlighting `87.0%` Tier 1–3 dropout capture before closing | Warm obsidian `#171614` (`H=85°`), `Newsreader` numeral, print token re-scoping | Do not invert back to white on screen or remove `.ink-climax` specular top hairline |
-| **E4** | Dense Analytical Grids (`CorrelationHeatmap`, `Confusion`, SVG axes) | Compact `9.5–11px` tabular labels and tight square cell matrix | Enables full 12×12 matrix & multi-series curves to scan coherently without distortion | `Geist` `tnum`, lithographic semantic inks, 2D keyboard navigation | Do not force `15px` prose spacing into matrix cells or drop `<9.5px` floor |
-| **E5** | Bibliography Inline DOI Links (`stack.tsx`, `hero.tsx`, `marquee.tsx`) | `24–26px` vertical height on mobile instead of `44px` button height | Prevents doubling height of 40-reference reading lists while satisfying WCAG 2.2 AA `24×24px` target spacing | `--catboost` link ink, `[overflow-wrap:anywhere]`, `(opens in new tab)` SR cue | Do not inflate inline bibliography links to `44px` tall buttons |
-| **E6** | Edge-Flush Plate Controls (`Hero` legend, `Students` rail, `not-found` links) | `outline-offset: -2px` inset focus ring instead of global `+2px` outset | Prevents `overflow-hidden` plates from slicing `:focus-visible` outlines | Exact `2px solid var(--catboost)` focus color & contrast | Do not strip `focus-visible:outline-offset-[-2px]` |
-| **E7** | Broadsheet Erratum 404 & Colophon Footer (`not-found.tsx`, `footer.tsx`) | Expressive editorial italic headlines and inverted colophon closing | Bookends normal and error journeys with unmistakable monograph craft | Identical `Nav`/`Footer` shell, `1280px` spine, `Newsreader` + `Geist` | Do not replace with generic centered utility error cards |
+| ID | Target / Selector | Rule Intentionally Broken | Exact Purpose | Preserved Anchors (`>= 2`) | Blast Radius | Do-Not-Flatten Note |
+|---|---|---|---|---|---|---|
+| **EX-01** | `Hero` (`hero.tsx`, `globals.css` `--text-hero`) | Bespoke fluid `34.4–64.8px` display lockup & `1280×720` fold spacing | Keeps headline, CTAs, `Fig. 01`, and all 4 KPIs above `720px` laptop fold while delivering front-page authority | `1280px` spine, `Newsreader` + `Geist`, warm paper ground, `double-rule` | `#top` Hero only | Do not swap `h1` to `--text-h2` or inflate hero top padding (`>32px`) |
+| **EX-02** | `Verdict` (`arena.tsx` `#verdict`) | Warm parchment ground (`bg-surface-chart`), `double-rule`, mounted `bg-surface` SVG mat, dark takeaway callout | Breaks 5-plate white monotony in `§03 Arena` (`3.46vh`) and spotlights the study's central statistical verdict | Warm-stone OKLCH tokens, `Newsreader` italic voice, `double-rule`, `--ink-*` print inversion | `#verdict` plate only | Do not revert `#verdict` to plain white or lighten its dark takeaway callout |
+| **EX-03** | `Playbook` Climax (`playbook.tsx` `.ink-climax`) | Full-width inverted obsidian surface (`--ink-bg`) inside light monograph | Emotional focal peak highlighting `87.0%` Tier 1–3 dropout capture before closing | Warm obsidian `oklch(0.201 0.004 85)`, `Newsreader` numeral, print token re-scoping | `§08` climax banner only | Do not invert back to white on screen or remove `.ink-climax` top specular hairline |
+| **EX-04** | Dense Analytical Matrices (`drivers.tsx`, `arena.tsx`, `signal-curves.tsx`) | Compact `9.5–11px` tabular labels and tight square cell matrix | Allows full 12×12 Pearson matrix, 3×3 confusion grid, and multi-series curves to scan coherently without distortion | `Geist` `tnum`, lithographic semantic inks, 2D keyboard navigation | Analytical matrices & SVG plots | Do not force `15px` prose spacing into matrix cells or drop `<9.5px` floor |
+| **EX-05** | Inline DOI Links (`stack.tsx`, `hero.tsx`, `marquee.tsx`) | `24px` (`min-h-6`) vertical target height instead of `44px` button height | Prevents doubling height of 40-reference reading lists while meeting WCAG 2.2 AA `24×24px` target spacing | `--catboost` link ink, hairline underline, `[overflow-wrap:anywhere]`, `(opens in new tab)` SR cue | Inline DOI links only | Do not inflate inline bibliography links to `44px` tall buttons |
+| **EX-06** | Edge-Flush Plate Controls (`hero.tsx`, `students.tsx`, `not-found.tsx`) | `focus-visible:outline-offset-[-2px]` inset focus ring instead of global `+2px` outset | Prevents `overflow-hidden` plates from clipping `:focus-visible` outlines | Exact `2px solid var(--catboost)` focus color & contrast | Edge-flush plate buttons/links | Do not strip `focus-visible:outline-offset-[-2px]` |
+| **EX-07** | Broadsheet Erratum 404 & Colophon Footer (`not-found.tsx`, `footer.tsx`) | Expressive editorial italic headline and inverted dark colophon closing | Bookends normal and error journeys with unmistakable monograph craft | Identical `Nav`/`Footer` shell, `1280px` spine, `Newsreader` + `Geist`, `+0.008em` dark copy tracking | `/404` & `<footer>` only | Do not replace with generic centered utility error cards |
 
 ---
 
 ## 6. Modern Platform, Pointer, Screen-Reader & Print Contracts
 
-- **Modern CSS:** `@container` (`Simulator` ratios, `Students` dossier), CSS `subgrid` (`Playbook` & `Arena` cards, `0px` baseline spread), `.figure-frame:has(:focus-visible)`, full CSS logical utilities (`ps/pe/ms/me/border-s/border-e/rounded-e/end/text-start/text-end`).
-- **Real-World Pointer, Glare & Low-GPU:** `.reveal-on-fine-hover` (`@media (hover: hover) and (pointer: fine)`), touch-safe `onPointerEnter`, `@media (prefers-reduced-transparency: reduce)` solid `Nav`, GPU `transform: scaleX(...)` bars (`0` layout transitions), `FlowCanvas` `IntersectionObserver` + `visibilitychange` + local `redrawRef`, `scroll-padding-top: 4.5rem`, `overscroll-contain` on overlays.
+- **Modern CSS:** `@supports (color: oklch(...))` neutral ramps, `@supports (background: linear-gradient(in oklch ...))` `.beacon-spectrum-gradient`, `@container` (`Simulator` ratios, `Students` dossier), CSS `subgrid` (`Playbook` & `Arena` cards, `0px` baseline spread), `.figure-frame:has(:focus-visible)`, full CSS logical utilities (`ps/pe/ms/me/border-s/border-e/rounded-e/end/text-start/text-end`).
+- **Real-World Pointer, Glare & Low-GPU:** `.reveal-on-fine-hover` (`@media (hover: hover) and (pointer: fine)`), touch-safe `onPointerEnter`, `@media (prefers-reduced-transparency: reduce)` solid `Nav`, GPU `transform: scaleX(...)` bars across all bar charts including `Table 02` (`0` layout-thrashing width transitions), `FlowCanvas` `IntersectionObserver` + `visibilitychange` + local `redrawRef`, `scroll-padding-top: 4.5rem`, `overscroll-contain` on overlays.
 - **Screen Reader & Print:** `<caption className="sr-only">` + `scope="col"/"row"` on all 5 data tables; `rel="noopener noreferrer"` + `(opens in new tab)` on all external links; `aria-live="polite"` on `Drivers`, `Stack`, `Radar`, and `Toast`; WAI-ARIA 1.2 Combobox on `CommandPalette`; `@media (forced-colors: active)`; `@media print` hides ONLY `body > header` + `.print-hide`, welds `main header` (`break-inside: avoid; break-after: avoid`), re-scopes `--ink-*`, inverts dark CTA links, and compacts wide heatmaps via `.print-compact-matrix`.

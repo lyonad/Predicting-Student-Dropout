@@ -24,7 +24,7 @@ export default function ErrorPage({
       className="flex min-h-dvh items-center justify-center bg-bg px-4 py-16 sm:px-6"
     >
       <div className="w-full max-w-xl">
-        <div className="double-rule flex items-baseline justify-between gap-2 pt-3 pb-3.5 font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
+        <div className="double-rule flex items-baseline justify-between gap-2 pt-3 pb-3.5 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
           <span className="flex items-center gap-2 font-semibold text-ink">
             <span className="inline-block h-1.5 w-1.5 bg-dropout" aria-hidden="true" />
             Runtime recovery

@@ -205,7 +205,7 @@ export function Nav() {
                   <span
                     className={cn(
                       "font-mono text-[11px] tnum transition-colors",
-                      isActive ? "text-ink" : "text-ink-3/80",
+                      isActive ? "text-ink" : "text-ink-3",
                     )}
                   >
                     {l.num}
@@ -290,7 +290,7 @@ export function Nav() {
                       "flex min-h-11 items-center gap-2 px-4 py-3 text-sm transition-colors sm:px-5",
                       active === l.id
                         ? "bg-bg-2 font-medium text-ink"
-                        : "text-ink-2 hover:bg-bg-2/50 hover:text-ink",
+                        : "text-ink-2 hover:bg-bg-2/45 hover:text-ink",
                     )}
                   >
                     <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
