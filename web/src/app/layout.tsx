@@ -17,6 +17,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Beacon — Student Dropout & Academic Success Benchmark",
   description:
     "Extended interactive research companion to Djuanda & Arifudin (JISI, Vol. 8, No. 6, 2026) comparing XGBoost, LightGBM, and CatBoost on 4,424 undergraduate records from the Polytechnic Institute of Portalegre.",
@@ -38,6 +39,12 @@ export const metadata: Metadata = {
     type: "article",
     publishedTime: PUBLICATION.publishedIso,
     authors: PUBLICATION.authors.map((a) => a.name),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Beacon — Student Dropout & Academic Success Benchmark",
+    description:
+      "Interactive GBDT benchmark of CatBoost, XGBoost, and LightGBM on 4,424 undergraduate records (JISI 2026).",
   },
   other: {
     citation_title: PUBLICATION.title,

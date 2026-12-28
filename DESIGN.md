@@ -88,6 +88,9 @@ components:
     padding: "16px 24px"
 ---
 
+> [!NOTE]
+> **Historical Reference Only.** This document records the earlier pre-Next.js archival draft (`#f7f8fa`, `IBM Plex Sans`, reading progress track). For the active production **Beacon** web application (`web/`, Next.js 16 — warm vellum `#FBF9F4`, 2-font `Newsreader` + `Geist` tabular system, zero scroll progress line), refer to [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) and [`DESIGN_ROADMAP.md`](./DESIGN_ROADMAP.md) as the single authoritative source of truth.
+
 # Design System: Archival Scientific Monograph
 
 ## Overview

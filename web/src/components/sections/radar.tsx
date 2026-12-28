@@ -3,14 +3,15 @@
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { motion } from "motion/react";
-import { AlertTriangle, Radar as RadarIcon, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Check, Copy, Radar as RadarIcon, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button, FilterChip } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { FigurePlate, SectionBand } from "@/components/ui/card";
+import { FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
-import { CLASS_META, MODELS, MODEL_META, type ModelName } from "@/lib/beacon";
+import { CLASS_META, MODELS, MODEL_META, showBeaconToast, type ModelName } from "@/lib/beacon";
 import {
   CLASS_INK,
   EASE_EDITORIAL,
@@ -155,15 +156,24 @@ function TradeoffCurve({
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px]">
         <div className="flex flex-wrap items-center gap-3.5 font-mono tnum">
           <span className="flex items-center gap-1.5 text-dropout">
-            <span aria-hidden="true" className="h-0.5 w-3 bg-dropout" />
+            <svg width={18} height={10} viewBox="0 0 18 10" aria-hidden="true" className="shrink-0">
+              <line x1={1} y1={5} x2={17} y2={5} stroke={CLASS_INK.Dropout} strokeWidth={2} />
+              <circle cx={9} cy={5} r={2.5} fill={CLASS_INK.Dropout} stroke={SURFACE.card} strokeWidth={0.8} />
+            </svg>
             Recall {(current.recall * 100).toFixed(1)}%
           </span>
           <span className="flex items-center gap-1.5 text-graduate">
-            <span aria-hidden="true" className="h-0.5 w-3 bg-graduate" />
+            <svg width={18} height={10} viewBox="0 0 18 10" aria-hidden="true" className="shrink-0">
+              <line x1={1} y1={5} x2={17} y2={5} stroke={CLASS_INK.Graduate} strokeWidth={2} strokeDasharray="7 3" />
+              <rect x={6.6} y={2.6} width={4.8} height={4.8} fill={CLASS_INK.Graduate} stroke={SURFACE.card} strokeWidth={0.8} />
+            </svg>
             Precision {(current.precision * 100).toFixed(1)}%
           </span>
           <span className="flex items-center gap-1.5 text-catboost">
-            <span aria-hidden="true" className="h-0 w-3 border-t-2 border-dashed border-catboost" />
+            <svg width={18} height={10} viewBox="0 0 18 10" aria-hidden="true" className="shrink-0">
+              <line x1={1} y1={5} x2={17} y2={5} stroke={MODEL_INK.CatBoost} strokeWidth={2} strokeDasharray="2.5 2.5" />
+              <polygon points="9,1.8 12.2,5 9,8.2 5.8,5" fill={MODEL_INK.CatBoost} stroke={SURFACE.card} strokeWidth={0.8} />
+            </svg>
             F1 {(current.f1 * 100).toFixed(1)}%
           </span>
         </div>
@@ -212,14 +222,20 @@ function TradeoffCurve({
           strokeDasharray="2 3"
         />
 
-        <path d={recPath} fill="none" stroke={CLASS_INK.Dropout} strokeWidth={1.9} />
-        <path d={precPath} fill="none" stroke={CLASS_INK.Graduate} strokeWidth={1.9} />
+        <path d={recPath} fill="none" stroke={CLASS_INK.Dropout} strokeWidth={2} />
+        <path
+          d={precPath}
+          fill="none"
+          stroke={CLASS_INK.Graduate}
+          strokeWidth={2}
+          strokeDasharray="7 3"
+        />
         <path
           d={f1Path}
           fill="none"
           stroke={MODEL_INK.CatBoost}
-          strokeWidth={1.9}
-          strokeDasharray="4 3"
+          strokeWidth={2}
+          strokeDasharray="2.5 2.5"
         />
 
         <g className="pointer-events-none">
@@ -240,18 +256,18 @@ function TradeoffCurve({
             stroke={SURFACE.card}
             strokeWidth={1.5}
           />
-          <circle
-            cx={x(t)}
-            cy={y(current.precision)}
-            r={3.8}
+          <rect
+            x={x(t) - 3.3}
+            y={y(current.precision) - 3.3}
+            width={6.6}
+            height={6.6}
+            rx={1}
             fill={CLASS_INK.Graduate}
             stroke={SURFACE.card}
             strokeWidth={1.5}
           />
-          <circle
-            cx={x(t)}
-            cy={y(current.f1)}
-            r={3.8}
+          <polygon
+            points={`${x(t)},${y(current.f1) - 4.4} ${x(t) + 4.4},${y(current.f1)} ${x(t)},${y(current.f1) + 4.4} ${x(t) - 4.4},${y(current.f1)}`}
             fill={MODEL_INK.CatBoost}
             stroke={SURFACE.card}
             strokeWidth={1.5}
@@ -616,6 +632,7 @@ export function Radar() {
   const [lens, setLens] = useState<LensMode>("all");
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   const prep = PREPARED[model];
   const flagged = useMemo(() => {
@@ -633,6 +650,26 @@ export function Radar() {
   const missed = DROPOUTS - tp;
   const recall = tp / DROPOUTS;
   const precision = flagged ? tp / flagged : 0;
+
+  const copySummary = async () => {
+    const md = [
+      `- **Beacon Risk Radar Snapshot** (N = ${TOTAL} holdout, ${DROPOUTS} observed dropouts)`,
+      `- Model: \`${model}\` · Threshold: \`P(dropout) >= ${t}%\``,
+      `- Flagged: \`${flagged}/${TOTAL} (${((flagged / TOTAL) * 100).toFixed(1)}%)\` · Captured: \`${tp}/${DROPOUTS} (${(recall * 100).toFixed(1)}% recall)\` · Alert precision: \`${(precision * 100).toFixed(1)}%\` · Missed: \`${missed}\` · False alarms: \`${falseAlarms}\` (${fpE} enrolled, ${fpG} graduate)`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(md);
+      setCopiedSummary(true);
+      showBeaconToast({
+        message: "Copied Risk Radar summary (Markdown)",
+        detail: `${model} @ P(dropout) ≥ ${t}%`,
+        tone: "success",
+      });
+      window.setTimeout(() => setCopiedSummary(false), 1800);
+    } catch {
+      showBeaconToast({ message: "Clipboard permission unavailable", tone: "error" });
+    }
+  };
 
   const verdict =
     flagged === 0
@@ -682,21 +719,45 @@ export function Radar() {
       />
 
       <div className="mt-10">
-        <FigurePlate className="p-5 sm:p-7">
+        <FigurePlate id="fig-05" className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-              Fig. 05 — Holdout risk ranking (N = {TOTAL})
-            </span>
-            <Segmented
-              size="sm"
-              ariaLabel="Model"
-              value={model}
-              onChange={(m) => {
-                setModel(m);
-                setPinnedIdx(null);
-              }}
-              options={MODELS.map((m) => ({ value: m, label: m, color: MODEL_META[m].color }))}
-            />
+            <div className="flex items-center gap-1.5">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
+                Fig. 05 — Holdout risk ranking (N = {TOTAL})
+              </span>
+              <FigurePermalink anchorId="fig-05" label="Fig. 05" />
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={copySummary}
+                aria-label="Copy current Risk Radar threshold summary as Markdown"
+                className="print-hide font-mono text-[11px]"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-graduate" aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    Copy summary
+                  </>
+                )}
+              </Button>
+              <Segmented
+                size="sm"
+                ariaLabel="Model"
+                value={model}
+                onChange={(m) => {
+                  setModel(m);
+                  setPinnedIdx(null);
+                }}
+                options={MODELS.map((m) => ({ value: m, label: m, color: MODEL_META[m].color }))}
+              />
+            </div>
           </div>
 
           <div
@@ -715,32 +776,18 @@ export function Radar() {
               </label>
               <div className="flex flex-wrap gap-1.5">
                 {PRESETS.map((p) => (
-                  <button
-                    key={p.label}
-                    type="button"
-                    onClick={() => setT(p.t)}
-                    className={cn(
-                      "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] sm:min-h-8",
-                      t === p.t
-                        ? "border-ink bg-ink text-bg"
-                        : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
-                    )}
-                  >
+                  <FilterChip key={p.label} active={t === p.t} onClick={() => setT(p.t)}>
                     {p.label}
-                  </button>
+                  </FilterChip>
                 ))}
-                <button
-                  type="button"
+                <FilterChip
+                  tone="catboost"
+                  active={t === prep.optimalT}
                   onClick={() => setT(prep.optimalT)}
-                  className={cn(
-                    "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum sm:min-h-8",
-                    t === prep.optimalT
-                      ? "border-catboost bg-catboost text-white"
-                      : "border-catboost/40 bg-catboost/[0.06] text-catboost hover:border-catboost",
-                  )}
+                  className="tnum"
                 >
                   Optimal F1 ({prep.optimalT}%)
-                </button>
+                </FilterChip>
               </div>
             </div>
 
@@ -947,7 +994,7 @@ export function Radar() {
             </div>
           </div>
 
-          <Callout tone="ink" className="mt-5 flex items-start gap-3">
+          <Callout tone="ink" aria-live="polite" aria-atomic="true" className="mt-5 flex items-start gap-3">
             <verdict.icon className={cn("mt-0.5 h-4 w-4 shrink-0", verdict.tone)} aria-hidden="true" />
             <span>{verdict.text}</span>
           </Callout>

@@ -58,7 +58,9 @@ function Waffle({
             <span
               key={i}
               role="presentation"
-              onMouseEnter={() => onHover(c)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "touch") onHover(c);
+              }}
               onClick={() => onToggleLock(c)}
               className="block aspect-square cursor-pointer rounded-xs transition-[opacity,transform] duration-150 ease-out"
               style={{
@@ -88,12 +90,14 @@ function Waffle({
               <button
                 type="button"
                 aria-pressed={isSelected}
-                onMouseEnter={() => onHover(c)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") onHover(c);
+                }}
                 onFocus={() => onHover(c)}
                 onBlur={() => onHover(null)}
                 onClick={() => onToggleLock(c)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-3.5 px-3 py-3.5 text-left transition-[background-color,opacity] duration-150",
+                  "flex w-full cursor-pointer items-center gap-3.5 px-3 py-3.5 text-start transition-[background-color,opacity] duration-150",
                   isActive ? "bg-bg-2/85" : "hover:bg-bg-2/45",
                   isDimmed && "opacity-45",
                 )}
@@ -188,6 +192,7 @@ function Contrast({
   return (
     <FigurePlate>
       <FigureHeader
+        anchorId="table-01"
         label="Table 01"
         title="Outcome divergence across key indicators"
         meta={
@@ -203,7 +208,7 @@ function Contrast({
           const cellBorder = cn(
             mi < 2 && "border-b border-line",
             mi === 2 && "border-b border-line sm:border-b-0",
-            mi % 2 === 0 && "sm:border-r sm:border-line",
+            mi % 2 === 0 && "sm:border-e sm:border-line",
           );
           return (
             <div key={m.label} className={cn("p-5 sm:p-7", cellBorder)}>
@@ -219,12 +224,14 @@ function Contrast({
                     <button
                       key={cls}
                       type="button"
-                      onMouseEnter={() => onHover(cls)}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "touch") onHover(cls);
+                      }}
                       onFocus={() => onHover(cls)}
                       onBlur={() => onHover(null)}
                       onClick={() => onToggleLock(cls)}
                       className={cn(
-                        "block min-h-11 w-full cursor-pointer rounded-sm px-1.5 py-2 text-left transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
+                        "block min-h-11 w-full cursor-pointer rounded-sm px-1.5 py-2 text-start transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
                         isFocused && "bg-bg-2/75",
                         isDimmed && "opacity-30",
                       )}
@@ -240,7 +247,7 @@ function Contrast({
                       </div>
                       <div className="h-2 bg-bg-2">
                         <div
-                          className="h-full transition-all duration-150"
+                          className="h-full"
                           style={{
                             width: `${(vals[i] / max) * 100}%`,
                             background: CLASS_META[cls].color,
@@ -294,6 +301,7 @@ export function Cohort() {
         <div className="lg:col-span-7">
           <FigurePlate className="h-full">
             <FigureHeader
+              anchorId="fig-02"
               label="Fig. 02"
               title="Outcome mix per 100 students"
               meta={activeCls ? CLASS_META[activeCls].label : "Linked filter"}
@@ -334,11 +342,20 @@ export function Cohort() {
                 <span className="tnum">Train 3,539 / Holdout 885</span>
               </div>
               <table className="w-full border-y border-line font-mono text-xs tnum">
+                <caption className="sr-only">
+                  Stratified 80/20 train and holdout student counts by outcome class (seed 42)
+                </caption>
                 <thead>
                   <tr className="border-b border-line text-[11px] text-ink-3 uppercase">
-                    <th className="py-2 text-left font-medium">Class</th>
-                    <th className="py-2 text-right font-medium">Train (80%)</th>
-                    <th className="py-2 text-right font-medium">Holdout (20%)</th>
+                    <th scope="col" className="py-2 text-start font-medium">
+                      Class
+                    </th>
+                    <th scope="col" className="py-2 text-end font-medium">
+                      Train (80%)
+                    </th>
+                    <th scope="col" className="py-2 text-end font-medium">
+                      Holdout (20%)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/70">
@@ -350,7 +367,7 @@ export function Cohort() {
                         activeCls && activeCls !== row.cls && "opacity-35",
                       )}
                     >
-                      <td className="py-2 font-sans text-xs font-medium text-ink">
+                      <th scope="row" className="py-2 text-start font-sans text-xs font-medium text-ink">
                         <span className="inline-flex items-center gap-2">
                           <span
                             aria-hidden="true"
@@ -359,11 +376,11 @@ export function Cohort() {
                           />
                           {CLASS_META[row.cls].label}
                         </span>
-                      </td>
-                      <td className="py-2 text-right text-ink-2">
+                      </th>
+                      <td className="py-2 text-end text-ink-2">
                         {row.train.toLocaleString("en-US")}
                       </td>
-                      <td className="py-2 text-right font-medium text-ink">
+                      <td className="py-2 text-end font-medium text-ink">
                         {row.test.toLocaleString("en-US")}
                       </td>
                     </tr>

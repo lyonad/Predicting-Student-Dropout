@@ -22,7 +22,7 @@ Unlike conventional ML benchmark showcases that declare a single winner from fra
 ## Operating Context
 
 - Presented publicly on the web and to academic experts/researchers; must read cleanly on desktop monitors, mobile viewports, and bright presentation displays without visual fatigue.
-- Fully static frontend inside `web/` (React 19, Vite, TypeScript, Tailwind CSS v4); no backend or live model inference API required.
+- Fully static frontend inside `web/` (**Next.js 16**, React 19, TypeScript, Tailwind CSS v4, Motion, D3); no backend or live model inference API required. For the active design specification and evolution history, see [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) and [`DESIGN_ROADMAP.md`](./DESIGN_ROADMAP.md).
 - All charts, matrices, curves, and diagrams must be rendered natively in the web app directly from exact exported research datasets—never reusing raw PNG outputs from `outputs/figures/`.
 
 ## Capabilities and Constraints
@@ -47,4 +47,4 @@ Unlike conventional ML benchmark showcases that declare a single winner from fra
 2. **Progressive Dual-Audience Clarity**: Lead every section with a crisp plain-language takeaway for public readers, backed immediately by interactive charts and deep methodological detail for researchers.
 3. **Native Data Craft**: Every figure is a first-class, responsive, accessible web visualization driven by real numbers—never a pasted static raster plot.
 4. **Zero Decorative Distraction**: Visual craft serves comprehension, contrast, and scholarly authority rather than competing with data or prose.
-5. **Bilingual Parity**: Indonesian and English editions carry equal editorial polish, accurate terminology, and unbroken layout geometry.
+5. **Universal Resilience & Print Parity**: Multi-series figures remain legible under color-blindness (non-color dual-encoding), Windows High Contrast (`forced-colors`), keyboard-only navigation, and direct A4 PDF monograph printing.

@@ -30,7 +30,7 @@ const META = {
     tag: "Tier 03 · Pacing",
     short: "Tier 3",
     title: "Academic coaching",
-    rule: "Sem-2 grade between 10 and 12 / 20",
+    rule: "Sem-2 grade 10–12 / 20",
     action: "Reduced-load pacing for students hovering just above 10/20.",
     accent: CLASS_INK.Enrolled,
     darkAccent: DARK_ACCENT.amber,
@@ -79,7 +79,7 @@ export function Playbook() {
             </div>
           </div>
 
-          <div className="space-y-4 md:col-span-8 md:border-l md:border-ink-border md:pl-7">
+          <div className="space-y-4 md:col-span-8 md:border-s md:border-ink-border md:ps-7">
             <p className="text-sm leading-relaxed text-ink-fg-2 sm:text-[15px]">
               Tiers 1–3 span{" "}
               <strong className="font-medium text-ink-fg tnum">
@@ -162,17 +162,19 @@ export function Playbook() {
             <Card
               key={t.id}
               padding="md"
-              className="flex h-full flex-col sm:p-6"
+              className="grid h-full grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0 sm:p-6"
               style={{ borderTopWidth: "3px", borderTopColor: m.accent }}
             >
-              <span
-                className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase"
-                style={{ color: m.accent }}
-              >
-                {m.tag}
-              </span>
-              <h3 className="font-display mt-2 text-xl font-normal text-ink">{m.title}</h3>
-              <p className="mt-1 font-mono text-[11px] text-ink-3">{m.rule}</p>
+              <div>
+                <span
+                  className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase"
+                  style={{ color: m.accent }}
+                >
+                  {m.tag}
+                </span>
+                <h3 className="font-display mt-2 text-xl font-normal text-ink">{m.title}</h3>
+                <p className="mt-1 font-mono text-[11px] text-ink-3">{m.rule}</p>
+              </div>
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
@@ -184,7 +186,7 @@ export function Playbook() {
                   </div>
                   <div className="text-[11px] text-ink-3">dropout rate</div>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <div className="font-mono text-base font-medium text-ink tnum">
                     n = {t.total}
                   </div>
@@ -192,24 +194,26 @@ export function Playbook() {
                 </div>
               </div>
 
-              <div className="mt-4 flex h-2 overflow-hidden bg-bg-2">
-                {parts.map((p) => (
-                  <div
-                    key={p.c}
-                    style={{ width: `${p.v}%`, background: CLASS_META[p.c].color }}
-                    title={`${p.c}: ${p.v}%`}
-                  />
-                ))}
-              </div>
-              <div className="mt-1.5 flex justify-between font-mono text-[11px] tnum">
-                {parts.map((p) => (
-                  <span key={p.c} style={{ color: CLASS_META[p.c].color }}>
-                    {p.v.toFixed(0)}%
-                  </span>
-                ))}
+              <div className="mt-4">
+                <div className="flex h-2 overflow-hidden bg-bg-2">
+                  {parts.map((p) => (
+                    <div
+                      key={p.c}
+                      style={{ width: `${p.v}%`, background: CLASS_META[p.c].color }}
+                      title={`${p.c}: ${p.v}%`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-1.5 flex justify-between font-mono text-[11px] tnum">
+                  {parts.map((p) => (
+                    <span key={p.c} style={{ color: CLASS_META[p.c].color }}>
+                      {p.v.toFixed(0)}%
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <p className="mt-4 flex-1 border-t border-line pt-3.5 text-xs leading-relaxed text-ink-2 sm:text-[13px]">
+              <p className="mt-4 border-t border-line pt-3.5 text-xs leading-relaxed text-ink-2 sm:text-[13px]">
                 {m.action}
               </p>
             </Card>

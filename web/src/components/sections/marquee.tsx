@@ -45,7 +45,7 @@ export function Marquee() {
           </span>
           <a
             href="#drivers"
-            className="font-mono text-[11px] tracking-[0.1em] text-ink-2 uppercase underline-offset-4 hover:text-ink hover:underline"
+            className="inline-flex min-h-6 items-center py-1 font-mono text-[11px] tracking-[0.1em] text-ink-2 uppercase underline-offset-4 hover:text-ink hover:underline"
           >
             Inspect all 41 signals →
           </a>
@@ -86,7 +86,7 @@ export function Marquee() {
                   {it.pct}%
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="h-3 w-3 text-ink-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                    className="reveal-on-fine-hover h-3 w-3 text-ink-3"
                   />
                 </span>
               </div>

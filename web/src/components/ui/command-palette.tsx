@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, BookOpen, Compass, Search, Sparkles, User, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   CLASS_META,
@@ -111,6 +111,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
+  const listboxId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
@@ -206,6 +207,9 @@ export function CommandPalette() {
     [grouped],
   );
   const safeCursor = Math.min(cursor, Math.max(0, flatOrdered.length - 1));
+  const activeOptionId = flatOrdered[safeCursor]
+    ? `${listboxId}-opt-${flatOrdered[safeCursor].id}`
+    : undefined;
 
   useEffect(() => {
     if (!open) return;
@@ -283,19 +287,17 @@ export function CommandPalette() {
           aria-modal="true"
           aria-label="Quick index"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.14 }}
-          className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-ink/40 px-4 pt-[10vh] backdrop-blur-[2px] sm:pt-[12vh]"
+          animate={{ opacity: 1, transition: { duration: 0.16 } }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
+          className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-ink/40 px-4 pt-[min(8dvh,2.5rem)] backdrop-blur-[2px] sm:pt-[min(12dvh,6rem)]"
           onClick={() => setOpen(false)}
           onKeyDown={handleDialogKeyDown}
         >
           <motion.div
             ref={dialogRef}
             initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -5, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl overflow-hidden rounded-sm border border-line-strong border-t-2 border-t-ink bg-surface shadow-modal"
           >
@@ -303,6 +305,14 @@ export function CommandPalette() {
               <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
               <input
                 ref={inputRef}
+                role="combobox"
+                aria-expanded={open}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={activeOptionId}
+                enterKeyHint="search"
+                autoComplete="off"
+                spellCheck={false}
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -317,14 +327,15 @@ export function CommandPalette() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close index"
-                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-sm border border-line text-ink-3 transition-colors hover:border-ink hover:bg-bg-2 hover:text-ink"
+                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-sm border border-line text-ink-3 transition-colors hover:border-ink hover:bg-bg-2 hover:text-ink sm:h-8 sm:w-8"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div
-              className="max-h-[55vh] overflow-y-auto p-2"
+              id={listboxId}
+              className="max-h-[min(55dvh,calc(100dvh-10rem))] overflow-y-auto overscroll-contain p-2"
               role="listbox"
               aria-label="Index results"
             >
@@ -368,6 +379,7 @@ export function CommandPalette() {
                           return (
                             <li key={item.id}>
                               <button
+                                id={`${listboxId}-opt-${item.id}`}
                                 ref={(el) => {
                                   if (el) itemRefs.current.set(index, el);
                                   else itemRefs.current.delete(index);
@@ -378,7 +390,7 @@ export function CommandPalette() {
                                 onPointerEnter={() => setCursor(index)}
                                 onClick={() => go(item)}
                                 className={cn(
-                                  "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-left transition-colors",
+                                  "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-start transition-colors",
                                   active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/60",
                                 )}
                               >
@@ -415,8 +427,8 @@ export function CommandPalette() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/60 px-4 py-2 font-mono text-[11px] text-ink-3">
-              <span>↑↓ navigate · Enter open · Esc close</span>
-              <span>⌘K / Ctrl+K · /</span>
+              <span>↑↓ navigate · Enter open · [ ] chapters · Esc close</span>
+              <span>⌘K · /</span>
             </div>
           </motion.div>
         </motion.div>

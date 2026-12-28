@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, FileText, Printer } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, FileText, Printer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -163,7 +163,7 @@ function ConfigPanel() {
             variant="ink-outline"
             size="sm"
             onClick={copyJson}
-            className="min-h-10 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
+            className="print-hide min-h-11 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-ink-accent-emerald" aria-hidden="true" />
@@ -177,9 +177,8 @@ function ConfigPanel() {
           <motion.pre
             key={m}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.14, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, transition: { duration: 0.15, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, transition: { duration: 0.09, ease: EASE_EDITORIAL } }}
             className="overflow-x-auto py-4 pr-5 pl-3 font-mono text-[12.5px] leading-6"
           >
             <div className="flex">
@@ -287,6 +286,25 @@ function PublicationPanel() {
     }
   };
 
+  const downloadBib = () => {
+    const blob = new Blob([`${PUBLICATION.citations.bibtex}\n`], {
+      type: "application/x-bibtex;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "djuanda2026comparison.bib";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showBeaconToast({
+      message: "Downloaded djuanda2026comparison.bib",
+      detail: "Ready for Zotero / Overleaf import",
+      tone: "success",
+    });
+  };
+
   return (
     <div id="publication" className="mt-14 scroll-mt-20">
       <FigurePlate
@@ -322,20 +340,22 @@ function PublicationPanel() {
             <a
               href={PUBLICATION.doiUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={buttonClasses({ variant: "primary", size: "sm" })}
             >
               Open DOI
+              <span className="sr-only"> (opens in new tab)</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <a
               href={PUBLICATION.pdfUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={buttonClasses({ variant: "secondary", size: "sm" })}
             >
               <FileText className="h-3.5 w-3.5 text-ink-2" aria-hidden="true" />
               Article PDF
+              <span className="sr-only"> (opens in new tab)</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <Button
@@ -414,23 +434,35 @@ function PublicationPanel() {
           </div>
 
           <div className="mt-3 overflow-hidden rounded-sm border border-ink-border bg-ink-surface text-ink-fg">
-            <div className="flex items-center justify-between border-b border-ink-border px-4 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-border px-4 py-2">
               <span className="font-mono text-[11px] text-ink-fg-muted">
                 {fmt === "bibtex" ? "djuanda2026comparison.bib" : `citation.${fmt}.txt`}
               </span>
-              <Button
-                variant="ink-outline"
-                size="sm"
-                onClick={copyCitation}
-                className="min-h-10 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
-              >
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 text-ink-accent-emerald" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                {copied ? "Copied" : "Copy citation"}
-              </Button>
+              <div className="print-hide flex items-center gap-1.5">
+                <Button
+                  variant="ink-outline"
+                  size="sm"
+                  onClick={downloadBib}
+                  aria-label="Download BibTeX citation file djuanda2026comparison.bib"
+                  className="min-h-11 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  .bib
+                </Button>
+                <Button
+                  variant="ink-outline"
+                  size="sm"
+                  onClick={copyCitation}
+                  className="min-h-11 px-2.5 py-1 font-mono text-[11px] sm:min-h-7"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-ink-accent-emerald" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {copied ? "Copied" : "Copy citation"}
+                </Button>
+              </div>
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink-fg-2">
               {citationText}
@@ -519,11 +551,11 @@ function LiteraturePanel() {
             onChange={setQuery}
             placeholder="Search author, title, year, DOI…"
             ariaLabel="Search references"
-            className="w-full sm:w-72"
+            className="print-hide w-full sm:w-72"
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="print-hide mt-4 flex flex-wrap items-center justify-between gap-3">
           <Segmented
             size="sm"
             ariaLabel="Reference category"
@@ -531,7 +563,9 @@ function LiteraturePanel() {
             onChange={setCat}
             options={REF_CATS}
           />
-          <span className="font-mono text-[11px] text-ink-3 tnum">{filtered.length} matching</span>
+          <span aria-live="polite" aria-atomic="true" className="font-mono text-[11px] text-ink-3 tnum">
+            {filtered.length} matching
+          </span>
         </div>
 
         {shown.length === 0 ? (
@@ -579,11 +613,12 @@ function LiteraturePanel() {
                       <a
                         href={`https://doi.org/${r.doi}`}
                         target="_blank"
-                        rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-catboost underline-offset-4 hover:underline"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 inline-flex min-h-6 items-center gap-1 py-1 font-mono text-[11px] text-catboost [overflow-wrap:anywhere] underline-offset-4 hover:underline"
                       >
                         doi:{r.doi}
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        <span className="sr-only"> (opens in new tab)</span>
+                        <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -594,7 +629,7 @@ function LiteraturePanel() {
         )}
 
         {!query.trim() && filtered.length > INITIAL_COUNT && (
-          <div className="mt-4 flex justify-center">
+          <div className="print-hide mt-4 flex justify-center">
             <Button variant="secondary" size="sm" onClick={() => setExpanded((v) => !v)}>
               {expanded ? "Collapse references" : `Show all ${filtered.length} references`}
             </Button>
@@ -632,7 +667,11 @@ export function Stack() {
       {/* Hairline-grid pipeline */}
       <div className="mt-10">
         <FigurePlate>
-          <FigureHeader label="Protocol" title="7-step leak-free experimental pipeline" />
+          <FigureHeader
+            anchorId="protocol"
+            label="Protocol"
+            title="7-step leak-free experimental pipeline"
+          />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <div
@@ -642,8 +681,8 @@ export function Stack() {
                   i < 6 && "border-b border-line",
                   i === 6 && "border-b border-line sm:border-b-0",
                   i >= 4 && "lg:border-b-0",
-                  i % 2 === 0 && "sm:border-r sm:border-line",
-                  i % 4 !== 3 && "lg:border-r lg:border-line",
+                  i % 2 === 0 && "sm:border-e sm:border-line",
+                  i % 4 !== 3 && "lg:border-e lg:border-line",
                 )}
               >
                 <div className="font-mono text-[11px] font-semibold text-ink-3 tnum">{s.n}</div>
@@ -678,6 +717,7 @@ export function Stack() {
       <div className="mt-10">
         <FigurePlate>
           <FigureHeader
+            anchorId="boundaries"
             label="Boundaries"
             title="Scope & known limitations"
             meta="4 empirical caveats"
@@ -690,7 +730,7 @@ export function Stack() {
                   "p-6",
                   i < 2 && "border-b border-line",
                   i === 2 && "border-b border-line sm:border-b-0",
-                  i % 2 === 0 && "sm:border-r sm:border-line",
+                  i % 2 === 0 && "sm:border-e sm:border-line",
                 )}
               >
                 <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-dropout uppercase">

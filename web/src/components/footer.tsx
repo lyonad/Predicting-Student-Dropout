@@ -24,19 +24,26 @@ export function Footer() {
           <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
             <a
               href="#radar"
-              className={buttonClasses({ variant: "ink-primary", size: "md" })}
+              className={buttonClasses({ variant: "ink-primary", size: "md", className: "group" })}
             >
               Return to Risk Radar
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
             <a
               href={PUBLICATION.doiUrl}
               target="_blank"
-              rel="noreferrer"
-              className={buttonClasses({ variant: "ink-outline", size: "md" })}
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: "ink-outline", size: "md", className: "group" })}
             >
               JISI DOI
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -48,15 +55,16 @@ export function Footer() {
             </div>
             <p className="leading-relaxed">
               {PUBLICATION.authorsShort} ({PUBLICATION.year}).{" "}
-              <em className="text-ink-fg-2">{PUBLICATION.journal}</em>, Vol. {PUBLICATION.volume},
-              No. {PUBLICATION.issue}, pp. {PUBLICATION.pages}.{" "}
+              <em className="text-ink-fg-2">{PUBLICATION.journal}</em>, Vol.&nbsp;
+              {PUBLICATION.volume}, No.&nbsp;{PUBLICATION.issue}, pp.&nbsp;{PUBLICATION.pages}.{" "}
               <a
                 className="text-ink-accent-blue underline underline-offset-2 hover:text-ink-fg"
                 href={PUBLICATION.doiUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 doi:{PUBLICATION.doi}
+                <span className="sr-only"> (opens in new tab)</span>
               </a>{" "}
               <span aria-hidden="true">·</span>{" "}
               <a
@@ -81,11 +89,12 @@ export function Footer() {
                 className="text-ink-accent-blue underline underline-offset-2 hover:text-ink-fg"
                 href="https://doi.org/10.24432/C5MC89"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 doi:10.24432/C5MC89
+                <span className="sr-only"> (opens in new tab)</span>
               </a>{" "}
-              (CC BY 4.0).
+              (CC&nbsp;BY&nbsp;4.0).
             </p>
           </div>
           <div>

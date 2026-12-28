@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Check, Copy, RotateCcw, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -173,6 +173,7 @@ export function Simulator() {
   const [state, setState] = useState<ProfileState>(PRESETS[2].state);
   const [activePreset, setActivePreset] = useState<string>("borderline");
   const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   useEffect(() => {
     return onBeaconAction((action) => {
@@ -271,6 +272,28 @@ export function Simulator() {
 
   const spectrumGradient = `linear-gradient(90deg, ${hexWithAlpha(CLASS_INK.Dropout, 0.22)}, ${hexWithAlpha(CLASS_INK.Enrolled, 0.18)} 58%, ${hexWithAlpha(CLASS_INK.Graduate, 0.22)})`;
 
+  const copySummary = async () => {
+    const md = [
+      `- **Beacon Counterfactual Sandbox Profile**`,
+      `- Inputs: S1 ${state.sem1Approved}/${state.sem1Enrolled} u (${state.sem1Grade.toFixed(1)}/20) · S2 ${state.sem2Approved}/${state.sem2Enrolled} u (${state.sem2Grade.toFixed(1)}/20) · Tuition: ${state.tuitionUpToDate ? "Up to date" : "Overdue"} · Scholarship: ${state.scholarship ? "Yes" : "No"}`,
+      `- Engineered ratios: AR₁ ${(ratios.ar1 * 100).toFixed(0)}% · AR₂ ${(ratios.ar2 * 100).toFixed(0)}% · Δ Grade ${ratios.gradeDelta >= 0 ? "+" : ""}${ratios.gradeDelta.toFixed(1)} · Total passed ${ratios.totalApproved} · Overall pass rate ${(ratios.overallPassRate * 100).toFixed(0)}%`,
+      `- Assigned tier: **${tierMeta.badge} — ${tierMeta.title}** (${tierData.dropoutRatePct.toFixed(1)}% holdout dropout rate, n = ${tierData.total})`,
+      `- Nearest holdout twin: Student ${twin.id} (${twinMatchPct}% similarity, actual outcome: ${twin.trueClass})`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(md);
+      setCopiedSummary(true);
+      showBeaconToast({
+        message: "Copied Counterfactual Sandbox summary (Markdown)",
+        detail: `${tierMeta.badge} · Twin ${twin.id}`,
+        tone: "success",
+      });
+      window.setTimeout(() => setCopiedSummary(false), 1800);
+    } catch {
+      showBeaconToast({ message: "Clipboard permission unavailable", tone: "error" });
+    }
+  };
+
   return (
     <SectionBand id="sandbox" tone="paper" aria-labelledby="sandbox-title">
       <SectionHeading
@@ -315,6 +338,26 @@ export function Simulator() {
             Reset
           </Button>
         )}
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={copySummary}
+          aria-label="Copy current Counterfactual Sandbox summary as Markdown"
+          className="print-hide font-mono text-[11px] sm:ml-auto"
+        >
+          {copiedSummary ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-graduate" aria-hidden="true" />
+              Copied
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              Copy summary
+            </>
+          )}
+        </Button>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-12">
@@ -400,7 +443,7 @@ export function Simulator() {
                     aria-pressed={state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: true })}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       state.tuitionUpToDate
                         ? "bg-graduate text-white"
                         : "text-ink-2 hover:text-ink",
@@ -413,7 +456,7 @@ export function Simulator() {
                     aria-pressed={!state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: false })}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.tuitionUpToDate
                         ? "bg-dropout text-white"
                         : "text-ink-2 hover:text-ink",
@@ -431,7 +474,7 @@ export function Simulator() {
                     aria-pressed={state.scholarship}
                     onClick={() => update({ scholarship: true })}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       state.scholarship ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
                     )}
                   >
@@ -442,7 +485,7 @@ export function Simulator() {
                     aria-pressed={!state.scholarship}
                     onClick={() => update({ scholarship: false })}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.scholarship
                         ? "border border-line bg-surface text-ink"
                         : "text-ink-2 hover:text-ink",
@@ -458,11 +501,11 @@ export function Simulator() {
 
         {/* Right: live derived outputs */}
         <div className="grid gap-4 lg:col-span-7">
-          <Card padding="lg">
+          <Card padding="lg" className="@container">
             <div className="mb-3 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
               Derived progression ratios (5 engineered features)
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2 @md:grid-cols-5">
               {[
                 { k: "AR₁", v: `${(ratios.ar1 * 100).toFixed(0)}%`, sub: "Sem-1" },
                 { k: "AR₂", v: `${(ratios.ar2 * 100).toFixed(0)}%`, sub: "Sem-2" },
@@ -659,36 +702,52 @@ export function Simulator() {
             </div>
 
             <table className="mt-3.5 w-full border-y border-line font-mono text-[11px] tnum">
+              <caption className="sr-only">
+                Signal comparison between your counterfactual inputs and nearest holdout student{" "}
+                {twin.id}
+              </caption>
               <thead>
                 <tr className="border-b border-line text-[11px] text-ink-3 uppercase">
-                  <th className="py-1.5 text-left font-medium">Signal</th>
-                  <th className="py-1.5 text-right font-medium">Your input</th>
-                  <th className="py-1.5 text-right font-medium">{twin.id}</th>
+                  <th scope="col" className="py-1.5 text-start font-medium">
+                    Signal
+                  </th>
+                  <th scope="col" className="py-1.5 text-end font-medium">
+                    Your input
+                  </th>
+                  <th scope="col" className="py-1.5 text-end font-medium">
+                    {twin.id}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line/65">
                 <tr>
-                  <td className="py-1.5 font-sans text-xs text-ink-2">Pass rate</td>
-                  <td className="py-1.5 text-right text-ink">
+                  <th scope="row" className="py-1.5 text-start font-sans text-xs font-normal text-ink-2">
+                    Pass rate
+                  </th>
+                  <td className="py-1.5 text-end text-ink">
                     {(ratios.overallPassRate * 100).toFixed(0)}%
                   </td>
-                  <td className="py-1.5 text-right text-ink-2">
+                  <td className="py-1.5 text-end text-ink-2">
                     {twin.profile.overallPassRatePct.toFixed(0)}%
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 font-sans text-xs text-ink-2">Sem-2 grade</td>
-                  <td className="py-1.5 text-right text-ink">{state.sem2Grade.toFixed(1)}</td>
-                  <td className="py-1.5 text-right text-ink-2">
+                  <th scope="row" className="py-1.5 text-start font-sans text-xs font-normal text-ink-2">
+                    Sem-2 grade
+                  </th>
+                  <td className="py-1.5 text-end text-ink">{state.sem2Grade.toFixed(1)}</td>
+                  <td className="py-1.5 text-end text-ink-2">
                     {twin.profile.sem2Grade.toFixed(1)}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 font-sans text-xs text-ink-2">Tuition</td>
-                  <td className="py-1.5 text-right text-ink">
+                  <th scope="row" className="py-1.5 text-start font-sans text-xs font-normal text-ink-2">
+                    Tuition
+                  </th>
+                  <td className="py-1.5 text-end text-ink">
                     {state.tuitionUpToDate ? "Up to date" : "Overdue"}
                   </td>
-                  <td className="py-1.5 text-right text-ink-2">
+                  <td className="py-1.5 text-end text-ink-2">
                     {twin.profile.tuitionUpToDate ? "Up to date" : "Overdue"}
                   </td>
                 </tr>

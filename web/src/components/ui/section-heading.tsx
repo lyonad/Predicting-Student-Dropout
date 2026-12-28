@@ -34,7 +34,7 @@ export function SectionHeading({
             aria-hidden="true"
           />
           <span className="shrink-0 font-semibold whitespace-nowrap text-ink tnum">§ {index}</span>
-          <span aria-hidden="true" className="shrink-0 text-line-strong">
+          <span aria-hidden="true" className="shrink-0 text-ink-3">
             /
           </span>
           <span id={id} className="min-w-0">
@@ -57,7 +57,7 @@ export function SectionHeading({
 
         {lead && (
           <div className="lg:col-span-5 lg:pt-1">
-            <p className="border-line text-[15px] leading-[1.65] text-pretty text-ink-2 sm:text-base lg:border-l lg:pl-6">
+            <p className="border-line text-[15px] leading-[1.65] text-pretty text-ink-2 sm:text-base lg:border-s lg:ps-6">
               {lead}
             </p>
           </div>

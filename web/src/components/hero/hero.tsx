@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { FlowCanvas } from "@/components/hero/flow-canvas";
 import { buttonClasses } from "@/components/ui/button";
-import { FigurePlate } from "@/components/ui/card";
+import { FigurePermalink, FigurePlate } from "@/components/ui/card";
 import { CLASS_META, MODEL_META, PUBLICATION, type OutcomeClass } from "@/lib/beacon";
 import { INK } from "@/lib/tokens";
 import { CLASS_DISTRIBUTION, COHORT_PROFILE, MASTER_METRICS } from "@/data/extractedData";
@@ -73,33 +73,38 @@ export function Hero() {
       <div className="double-rule flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line pt-3 pb-3 font-mono text-[11px] tracking-[0.11em] text-ink-3 uppercase">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-semibold text-ink">{PUBLICATION.journalShort}</span>
-          <span aria-hidden="true" className="text-line-strong">
+          <span aria-hidden="true" className="text-ink-3">
             ·
           </span>
           <span>
-            Vol. {PUBLICATION.volume}, No. {PUBLICATION.issue} ({PUBLICATION.month.slice(0, 3)}{" "}
-            {PUBLICATION.year}) · pp. {PUBLICATION.pages}
+            Vol.&nbsp;{PUBLICATION.volume}, No.&nbsp;{PUBLICATION.issue} (
+            {PUBLICATION.month.slice(0, 3)}&nbsp;{PUBLICATION.year}) · pp.&nbsp;{PUBLICATION.pages}
           </span>
-          <span aria-hidden="true" className="hidden text-line-strong sm:inline">
+          <span aria-hidden="true" className="hidden text-ink-3 sm:inline">
             ·
           </span>
           <a
             href={PUBLICATION.doiUrl}
             target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-0.5 tracking-[0.02em] text-catboost normal-case underline-offset-4 hover:underline"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-6 items-center gap-0.5 py-1 tracking-[0.02em] text-catboost normal-case underline-offset-4 hover:underline"
           >
             doi:{PUBLICATION.doi}
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            <span className="sr-only"> (opens in new tab)</span>
+            <ArrowUpRight
+              className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </span>
         <span className="hidden tnum md:inline">
-          Portalegre Cohort · N = {fullTotal.toLocaleString("en-US")} · {PUBLICATION.license}
+          Portalegre Cohort · N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")} ·{" "}
+          {PUBLICATION.license}
         </span>
       </div>
 
       {/* Asymmetric editorial front-page spread */}
-      <div className="grid items-start gap-9 pt-8 sm:pt-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid items-start gap-9 pt-8 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-6">
           <h1 className="font-display text-[clamp(2.45rem,4.5vw,4.05rem)] leading-[1.03] font-normal tracking-[-0.028em] text-balance text-ink">
             Predicting student dropout before{" "}
@@ -107,16 +112,16 @@ export function Hero() {
           </h1>
 
           {/* Author & institutional provenance */}
-          <div className="mt-4 border-l-2 border-ink pl-3.5 font-mono text-[11px] leading-relaxed text-ink-3">
+          <div className="mt-4 border-s-2 border-ink ps-3.5 font-mono text-[11px] leading-relaxed text-ink-3">
             <div className="font-medium text-ink">{PUBLICATION.authorsShort}</div>
             <div className="flex flex-wrap items-center gap-x-2">
               <span>{PUBLICATION.institution}</span>
-              <span aria-hidden="true" className="text-line-strong">
+              <span aria-hidden="true" className="text-ink-3">
                 ·
               </span>
               <a
                 href="#publication"
-                className="whitespace-nowrap text-catboost underline-offset-4 hover:underline"
+                className="inline-flex min-h-6 items-center py-0.5 whitespace-nowrap text-catboost underline-offset-4 hover:underline"
               >
                 Extended companion
               </a>
@@ -153,36 +158,43 @@ export function Hero() {
             <a
               href={PUBLICATION.pdfUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-1 px-1 text-[13px] font-medium whitespace-nowrap text-catboost underline-offset-4 hover:text-ink hover:underline sm:border-l sm:border-line sm:pl-3.5"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-11 items-center gap-1 px-1 text-[13px] font-medium whitespace-nowrap text-catboost underline-offset-4 hover:text-ink hover:underline sm:min-h-10 sm:border-s sm:border-line sm:ps-3.5"
             >
               Read PDF
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
 
         {/* Framed Figure 01: Direct-Labeled & Linked-Brushing Cohort Outcome Flow */}
         <figure className="lg:col-span-6">
-          <FigurePlate>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+          <FigurePlate id="fig-01">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
               <span className="font-semibold text-ink">Fig. 01 — First-year cohort flow</span>
-              <span className="tnum">
-                {activeCls ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPinnedCls(null);
-                      setHoverCls(null);
-                    }}
-                    className="cursor-pointer font-semibold text-ink underline underline-offset-2"
-                  >
-                    Showing {activeCls} · Reset
-                  </button>
-                ) : (
-                  `N = ${fullTotal.toLocaleString("en-US")} · Hover to isolate`
-                )}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="tnum">
+                  {activeCls ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPinnedCls(null);
+                        setHoverCls(null);
+                      }}
+                      className="cursor-pointer font-semibold text-ink underline underline-offset-2"
+                    >
+                      Showing {activeCls} · Reset
+                    </button>
+                  ) : (
+                    `N = ${fullTotal.toLocaleString("en-US")} · Hover to isolate`
+                  )}
+                </span>
+                <FigurePermalink anchorId="fig-01" label="Fig. 01" />
+              </div>
             </div>
 
             <div className="relative h-[258px] w-full bg-surface-canvas sm:h-[296px]">
@@ -208,12 +220,14 @@ export function Hero() {
                     key={l.key}
                     type="button"
                     aria-pressed={pinnedCls === l.key}
-                    onMouseEnter={() => setHoverCls(l.key)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "touch") setHoverCls(l.key);
+                    }}
                     onFocus={() => setHoverCls(l.key)}
                     onBlur={() => setHoverCls(null)}
                     onClick={() => togglePin(l.key)}
                     className={cn(
-                      "cursor-pointer px-3.5 py-2.5 text-left transition-colors duration-150 sm:px-4",
+                      "cursor-pointer px-3.5 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px] sm:px-4",
                       isSelected ? "bg-bg-2/85" : "hover:bg-bg-2/45",
                       isDimmed && "opacity-55",
                     )}
@@ -301,7 +315,7 @@ export function Hero() {
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-ink-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                  className="reveal-on-fine-hover h-3.5 w-3.5 text-ink-3"
                 />
               </dt>
               <dd className="font-display mt-1.5 text-3xl font-normal tracking-[-0.02em] text-ink tnum sm:text-[2.1rem]">

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
-import { FigureHeader, FigurePlate, SectionBand } from "@/components/ui/card";
+import { FigureHeader, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import {
@@ -80,12 +80,15 @@ export function Lab() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <FigurePlate className="flex h-full flex-col justify-between p-5 sm:p-7">
+          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between p-5 sm:p-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-                <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
-                  Fig. 07 — 36 raw vs. 41 engineered features
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
+                    Fig. 07 — 36 raw vs. 41 engineered features
+                  </span>
+                  <FigurePermalink anchorId="fig-07" label="Fig. 07" />
+                </div>
                 <Segmented
                   size="sm"
                   ariaLabel="Metric"
@@ -143,9 +146,9 @@ export function Lab() {
                       </div>
                       <div className="relative h-6 overflow-hidden border border-line bg-bg-2">
                         <div
-                          className="h-full transition-[width] duration-300 ease-out"
+                          className="h-full w-full origin-left transition-transform duration-300 ease-out"
                           style={{
-                            width: `${Math.max(2, w)}%`,
+                            transform: `scaleX(${Math.max(0.02, w / 100)})`,
                             background: MODEL_META[r.m].color,
                           }}
                         />
@@ -188,6 +191,7 @@ export function Lab() {
           <FigurePlate className="flex h-full flex-col justify-between">
             <div>
               <FigureHeader
+                anchorId="table-03"
                 label="Table 03"
                 title="Derived progression ratios"
                 meta="Click to inspect"
@@ -212,7 +216,7 @@ export function Lab() {
                           <span>{f.name}</span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 text-ink-3 opacity-0 transition-opacity group-hover:opacity-100"
+                            className="reveal-on-fine-hover h-3.5 w-3.5 text-ink-3"
                           />
                         </div>
                         <code className="mt-0.5 block truncate font-mono text-[11px] text-engineered">

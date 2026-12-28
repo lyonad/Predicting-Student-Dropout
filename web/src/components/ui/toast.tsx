@@ -86,9 +86,8 @@ export function ToastProvider() {
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
             initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -5, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             className="pointer-events-auto flex items-start gap-2.5 rounded-sm border border-ink-border-strong bg-ink-bg px-3.5 py-2.5 text-ink-fg shadow-md"
           >
             <span

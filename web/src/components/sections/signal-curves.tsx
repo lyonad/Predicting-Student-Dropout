@@ -5,7 +5,8 @@ import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { FigurePlate } from "@/components/ui/card";
+import { FilterChip } from "@/components/ui/button";
+import { FigurePermalink, FigurePlate } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/segmented";
 import {
   CLASSES,
@@ -32,6 +33,61 @@ const CLASS_TABS: { value: ClassFilter; label: string; color?: string }[] = [
   { value: "all", label: "All classes" },
   ...CLASSES.map((c) => ({ value: c, label: c, color: CLASS_META[c].color })),
 ];
+
+/** Non-color line-dash encoding so ROC and Calibration curves stay legible under deuteranopia / monochrome print. */
+const CLASS_DASH: Record<OutcomeClass, string | undefined> = {
+  Graduate: undefined,
+  Dropout: "7 3",
+  Enrolled: "2.5 2.5",
+};
+
+function ClassLineSwatch({
+  cls,
+  dashed = true,
+  withShape = false,
+}: {
+  cls: OutcomeClass;
+  dashed?: boolean;
+  withShape?: boolean;
+}) {
+  const color = CLASS_META[cls].color;
+  const dash = dashed ? CLASS_DASH[cls] : undefined;
+  return (
+    <svg width={18} height={10} viewBox="0 0 18 10" aria-hidden="true" className="shrink-0">
+      <line
+        x1={1}
+        y1={5}
+        x2={17}
+        y2={5}
+        stroke={color}
+        strokeWidth={2}
+        strokeDasharray={dash}
+      />
+      {withShape && cls === "Graduate" && (
+        <circle cx={9} cy={5} r={2.6} fill={color} stroke={SURFACE.card} strokeWidth={0.8} />
+      )}
+      {withShape && cls === "Dropout" && (
+        <rect
+          x={6.6}
+          y={2.6}
+          width={4.8}
+          height={4.8}
+          fill={color}
+          stroke={SURFACE.card}
+          strokeWidth={0.8}
+        />
+      )}
+      {withShape && cls === "Enrolled" && (
+        <polygon
+          points="9,1.8 12.2,5 9,8.2 5.8,5"
+          fill={color}
+          stroke={SURFACE.card}
+          strokeWidth={0.8}
+        />
+      )}
+    </svg>
+  );
+}
 
 type RocPt = { readonly fpr: number; readonly tpr: number };
 type CalBin = {
@@ -119,11 +175,12 @@ function RocView({ model }: { model: ModelName }) {
             <span
               key={c}
               className={cn(
-                "rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
+                "inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
                 clsFilter !== "all" && clsFilter !== c && "opacity-35",
               )}
               style={{ color: CLASS_META[c].color }}
             >
+              <ClassLineSwatch cls={c} dashed={clsFilter === "all"} />
               {c.slice(0, 4)} {activeData.classes[c].auc.toFixed(3)}
             </span>
           ))}
@@ -195,7 +252,7 @@ function RocView({ model }: { model: ModelName }) {
             y={y(0.71)}
             transform={`rotate(-25 ${x(0.76)} ${y(0.71)})`}
             fill={INK.muted}
-            className="font-mono text-[9px]"
+            className="font-mono text-[9.5px]"
           >
             Random chance
           </text>
@@ -221,6 +278,7 @@ function RocView({ model }: { model: ModelName }) {
               fill="none"
               stroke={CLASS_META[c].color}
               strokeWidth={2.4}
+              strokeDasharray={clsFilter === "all" ? CLASS_DASH[c] : undefined}
               strokeLinejoin="round"
             />
           ))}
@@ -289,9 +347,35 @@ function RocView({ model }: { model: ModelName }) {
             width={iw}
             height={ih}
             fill="transparent"
+            tabIndex={0}
+            role="slider"
+            aria-label={`Inspect ${model} ROC true positive rate by false positive rate. Use left and right arrow keys.`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round((hoverFpr ?? 0) * 100)}
             className="cursor-crosshair"
             onPointerMove={handleMove}
             onPointerLeave={() => setHoverFpr(null)}
+            onFocus={() => setHoverFpr((cur) => cur ?? 0.2)}
+            onBlur={() => setHoverFpr(null)}
+            onKeyDown={(e) => {
+              const step = e.shiftKey ? 0.01 : 0.05;
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                setHoverFpr((cur) => Math.min(1, +((cur ?? 0) + step).toFixed(2)));
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                setHoverFpr((cur) => Math.max(0, +((cur ?? 0) - step).toFixed(2)));
+              } else if (e.key === "Home") {
+                e.preventDefault();
+                setHoverFpr(0);
+              } else if (e.key === "End") {
+                e.preventDefault();
+                setHoverFpr(1);
+              } else if (e.key === "Escape") {
+                setHoverFpr(null);
+              }
+            }}
           />
         </svg>
       </div>
@@ -411,11 +495,12 @@ function CalibrationView({ model }: { model: ModelName }) {
             <span
               key={c}
               className={cn(
-                "rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
+                "inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
                 clsFilter !== "all" && clsFilter !== c && "opacity-35",
               )}
               style={{ color: CLASS_META[c].color }}
             >
+              <ClassLineSwatch cls={c} dashed={clsFilter === "all"} withShape />
               {c.slice(0, 4)} {activeData.classes[c].brier.toFixed(4)}
             </span>
           ))}
@@ -443,7 +528,7 @@ function CalibrationView({ model }: { model: ModelName }) {
                 y={pad.top + 12}
                 textAnchor="middle"
                 fill={CLASS_INK.Enrolled}
-                className="font-mono text-[9px] font-semibold"
+                className="font-mono text-[9.5px] font-semibold"
               >
                 Enrolled over-confidence (0.30–0.60)
               </text>
@@ -527,32 +612,70 @@ function CalibrationView({ model }: { model: ModelName }) {
                   fill="none"
                   stroke={CLASS_META[c].color}
                   strokeWidth={1.9}
+                  strokeDasharray={clsFilter === "all" ? CLASS_DASH[c] : undefined}
                   strokeOpacity={0.88}
                 />
                 {bins.map((b) => {
                   const isActive = active?.cls === c && active.bin.bin === b.bin;
-                  return (
-                    <circle
-                      key={b.bin}
-                      cx={x(b.meanPredicted)}
-                      cy={y(b.fractionPositive)}
-                      r={rScale(b.count) + (isActive ? 2 : 0)}
-                      fill={CLASS_META[c].color}
-                      fillOpacity={isActive ? 1 : 0.78}
-                      stroke={isActive ? INK.primary : SURFACE.card}
-                      strokeWidth={isActive ? 2 : 1.2}
-                      className="cursor-pointer transition-all"
-                      onPointerEnter={(e) => {
-                        if (e.pointerType !== "touch") setHovered({ cls: c, bin: b });
-                      }}
-                      onPointerLeave={() => setHovered(null)}
-                      onClick={() =>
+                  const cx = x(b.meanPredicted);
+                  const cy = y(b.fractionPositive);
+                  const r = rScale(b.count) + (isActive ? 2 : 0);
+                  const commonProps = {
+                    fill: CLASS_META[c].color,
+                    fillOpacity: isActive ? 1 : 0.8,
+                    stroke: isActive ? INK.primary : SURFACE.card,
+                    strokeWidth: isActive ? 2 : 1.2,
+                    tabIndex: 0,
+                    role: "button" as const,
+                    "aria-label": `${c} bin ${b.bin}: predicted ${(b.meanPredicted * 100).toFixed(1)}%, observed ${(b.fractionPositive * 100).toFixed(1)}%, n=${b.count}`,
+                    className: "cursor-pointer transition-all",
+                    onPointerEnter: (e: React.PointerEvent<SVGElement>) => {
+                      if (e.pointerType !== "touch") setHovered({ cls: c, bin: b });
+                    },
+                    onPointerLeave: () => setHovered(null),
+                    onFocus: () => setHovered({ cls: c, bin: b }),
+                    onBlur: () => setHovered(null),
+                    onClick: () =>
+                      setPinned((cur) =>
+                        cur?.cls === c && cur.bin.bin === b.bin ? null : { cls: c, bin: b },
+                      ),
+                    onKeyDown: (e: React.KeyboardEvent<SVGElement>) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
                         setPinned((cur) =>
                           cur?.cls === c && cur.bin.bin === b.bin ? null : { cls: c, bin: b },
-                        )
+                        );
+                      } else if (e.key === "Escape") {
+                        setPinned(null);
                       }
-                    />
-                  );
+                    },
+                  };
+
+                  if (c === "Dropout") {
+                    const half = r * 0.86;
+                    return (
+                      <rect
+                        key={b.bin}
+                        x={cx - half}
+                        y={cy - half}
+                        width={half * 2}
+                        height={half * 2}
+                        rx={1}
+                        {...commonProps}
+                      />
+                    );
+                  }
+                  if (c === "Enrolled") {
+                    const d = r * 1.16;
+                    return (
+                      <polygon
+                        key={b.bin}
+                        points={`${cx},${cy - d} ${cx + d},${cy} ${cx},${cy + d} ${cx - d},${cy}`}
+                        {...commonProps}
+                      />
+                    );
+                  }
+                  return <circle key={b.bin} cx={cx} cy={cy} r={r} {...commonProps} />;
                 })}
               </g>
             );
@@ -644,24 +767,18 @@ function StabilityView({
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-[11px] text-ink-3">Fold:</span>
           {[0, 1, 2, 3, 4].map((fi) => (
-            <button
+            <FilterChip
               key={fi}
-              type="button"
-              aria-pressed={hoverFold === fi}
+              active={hoverFold === fi}
               onPointerEnter={(e) => {
                 if (e.pointerType !== "touch") setHoverFold(fi);
               }}
               onPointerLeave={() => setHoverFold(null)}
               onClick={() => setHoverFold((cur) => (cur === fi ? null : fi))}
-              className={cn(
-                "min-h-10 min-w-10 cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] tnum transition-colors sm:min-h-8 sm:min-w-0",
-                hoverFold === fi
-                  ? "border-ink bg-ink text-bg"
-                  : "border-line bg-surface text-ink-3 hover:border-line-strong hover:text-ink",
-              )}
+              className="min-w-10 tnum sm:min-w-0"
             >
               F{fi + 1}
-            </button>
+            </FilterChip>
           ))}
         </div>
         <div className="font-mono text-[11px] text-ink-3">
@@ -837,11 +954,12 @@ export function SignalCurves({
   const [view, setView] = useState<ViewMode>("roc");
 
   return (
-    <FigurePlate className="p-5 sm:p-7">
+    <FigurePlate id="fig-04" className="p-5 sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
-            Fig. 04 — Ranking, calibration &amp; fold stability ({model})
+          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.13em] text-ink-3 uppercase">
+            <span>Fig. 04 — Ranking, calibration &amp; fold stability ({model})</span>
+            <FigurePermalink anchorId="fig-04" label="Fig. 04" />
           </div>
           <h3 className="font-display mt-1 text-2xl font-normal tracking-[-0.015em] text-ink">
             Signal diagnostics across thresholds and folds
@@ -870,9 +988,8 @@ export function SignalCurves({
           <motion.div
             key={view}
             initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
           >
             {view === "roc" && <RocView model={model} />}
             {view === "calibration" && <CalibrationView model={model} />}

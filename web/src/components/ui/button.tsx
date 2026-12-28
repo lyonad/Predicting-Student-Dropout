@@ -27,13 +27,13 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-3 py-2 text-xs gap-1.5 sm:min-h-8 sm:py-1.5",
+  sm: "min-h-11 px-3 py-2 text-xs gap-1.5 sm:min-h-8 sm:py-1.5",
   md: "min-h-11 px-4 py-2 text-[13px] gap-2 sm:min-h-10",
   touch: "h-11 min-w-11 px-3 text-xs gap-1.5",
 };
 
 const ICON_SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "h-10 w-10 p-0 sm:h-8 sm:w-8",
+  sm: "h-11 w-11 p-0 sm:h-8 sm:w-8",
   md: "h-11 w-11 p-0 sm:h-10 sm:w-10",
   touch: "h-11 w-11 p-0",
 };
@@ -73,5 +73,54 @@ export function Button({
       className={buttonClasses({ variant, size, className })}
       {...rest}
     />
+  );
+}
+
+export type FilterChipProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  active?: boolean;
+  tone?: "ink" | "catboost";
+  dotColor?: string;
+};
+
+/** Standardized toggle chip shared across Drivers domains, Radar presets, and Fold selectors. */
+export function FilterChip({
+  active = false,
+  tone = "ink",
+  dotColor,
+  type = "button",
+  className,
+  children,
+  ...rest
+}: FilterChipProps) {
+  return (
+    <button
+      type={type}
+      aria-pressed={active}
+      className={cn(
+        "tactile-press inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap transition-colors sm:min-h-8",
+        active
+          ? tone === "catboost"
+            ? "border-catboost bg-catboost text-white"
+            : "border-ink bg-ink text-bg"
+          : tone === "catboost"
+            ? "border-catboost/40 bg-catboost/[0.06] text-catboost hover:border-catboost"
+            : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
+        className,
+      )}
+      {...rest}
+    >
+      {dotColor && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center rounded-xs",
+            active && "bg-surface p-[1.5px]",
+          )}
+        >
+          <span className="block h-1.5 w-1.5 rounded-xs" style={{ background: dotColor }} />
+        </span>
+      )}
+      {children}
+    </button>
   );
 }

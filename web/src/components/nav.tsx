@@ -26,7 +26,6 @@ export function Nav() {
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafPending = false;
@@ -35,12 +34,6 @@ export function Nav() {
     const update = () => {
       rafPending = false;
       const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const bar = barRef.current;
-      if (bar) {
-        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-        bar.style.transform = `scaleX(${ratio})`;
-      }
 
       const nextScrolled = window.scrollY > 12;
       if (nextScrolled !== currentScrolled) {
@@ -80,6 +73,43 @@ export function Nav() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  // Keyboard chapter stepping: `[` previous chapter, `]` next chapter
+  useEffect(() => {
+    const onChapterKey = (e: KeyboardEvent) => {
+      if (e.key !== "[" && e.key !== "]") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const t = e.target as HTMLElement | null;
+      if (
+        t?.tagName === "INPUT" ||
+        t?.tagName === "TEXTAREA" ||
+        t?.tagName === "SELECT" ||
+        t?.isContentEditable
+      ) {
+        return;
+      }
+      e.preventDefault();
+      const idx = LINKS.findIndex((l) => l.id === active);
+      const nextIdx =
+        e.key === "]"
+          ? idx < 0
+            ? 0
+            : Math.min(LINKS.length - 1, idx + 1)
+          : idx <= 0
+            ? -1
+            : idx - 1;
+
+      if (nextIdx < 0) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const el = document.getElementById(LINKS[nextIdx].id);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    window.addEventListener("keydown", onChapterKey);
+    return () => window.removeEventListener("keydown", onChapterKey);
+  }, [active]);
 
   useEffect(() => {
     if (!open) return;
@@ -124,7 +154,7 @@ export function Nav() {
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-[var(--z-nav)] border-b bg-bg/95 backdrop-blur-xs transition-[border-color,box-shadow] duration-200",
+        "print-hide sticky top-0 z-[var(--z-nav)] border-b bg-bg/95 backdrop-blur-xs transition-[border-color,box-shadow] duration-200",
         scrolled ? "border-line-strong/80 shadow-xs" : "border-line",
       )}
     >
@@ -234,25 +264,15 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* Hairline reading-progress rule */}
-      <div className="relative h-[2px] w-full bg-line/45" aria-hidden="true">
-        <div
-          ref={barRef}
-          style={{ transform: "scaleX(0)" }}
-          className="h-full origin-left bg-ink will-change-transform"
-        />
-      </div>
-
       <AnimatePresence>
         {open && (
           <motion.div
             ref={drawerRef}
             id="mobile-nav"
             initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
-            className="border-t border-line bg-surface shadow-md xl:hidden"
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
+            className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto overscroll-contain border-t border-line bg-surface shadow-md xl:hidden"
           >
             <ul className="mx-auto grid max-w-[1280px] grid-cols-2 gap-px bg-line sm:grid-cols-3">
               {LINKS.map((l, idx) => (

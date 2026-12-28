@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
-import { Card, FigurePlate, SectionBand } from "@/components/ui/card";
+import { Card, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import { SignalCurves } from "@/components/sections/signal-curves";
@@ -40,7 +40,7 @@ function ModelPillSwitcher({
             aria-pressed={active}
             onClick={() => onSelect(m)}
             className={cn(
-              "inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-medium transition-colors sm:min-h-7 sm:px-2",
+              "inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-medium transition-colors sm:min-h-7 sm:px-2",
               active ? "bg-ink text-bg" : "text-ink-3 hover:text-ink",
             )}
           >
@@ -114,7 +114,7 @@ function MetricExplorer({
             role="switch"
             aria-checked={zoom}
             onClick={() => setZoom((z) => !z)}
-            className="flex min-h-10 cursor-pointer items-center gap-2 text-xs font-medium text-ink-2 select-none hover:text-ink sm:min-h-8"
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-xs font-medium text-ink-2 select-none hover:text-ink sm:min-h-8"
           >
             <span>Zoom axis</span>
             <span
@@ -324,7 +324,7 @@ function OperationalFrontier({
               x={pad.left + 8}
               y={pad.top + ih - 8}
               fill={CLASS_INK.Graduate}
-              className="font-mono text-[9px] font-medium"
+              className="font-mono text-[9.5px] font-medium"
             >
               ↙ Faster overall
             </text>
@@ -344,7 +344,7 @@ function OperationalFrontier({
               y={(y(lgb.infer) + y(cb.infer)) / 2 + 21}
               textAnchor="middle"
               fill={CLASS_INK.Graduate}
-              className="font-mono text-[8.5px] font-semibold uppercase"
+              className="font-mono text-[9.5px] font-semibold uppercase"
             >
               Pareto optimal
             </text>
@@ -423,7 +423,7 @@ function OperationalFrontier({
                     y={cy + lo.dy + 11}
                     textAnchor={lo.anchor}
                     fill={INK.muted}
-                    className="font-mono text-[8.8px]"
+                    className="font-mono text-[9.5px]"
                   >
                     {lo.tag}
                   </text>
@@ -435,39 +435,53 @@ function OperationalFrontier({
       </div>
 
       <table className="mt-4 w-full border-y border-line font-mono text-[11px] tnum">
+        <caption className="sr-only">
+          Model training fit time in seconds and batch inference latency in milliseconds per student across 10 timed runs
+        </caption>
         <thead>
           <tr className="border-b border-line text-[11px] text-ink-3 uppercase">
-            <th className="py-1.5 text-left font-medium">Model</th>
-            <th className="py-1.5 text-right font-medium">Fit (s)</th>
-            <th className="py-1.5 text-right font-medium">Batch (ms/smp)</th>
+            <th scope="col" className="py-1.5 text-start font-medium">
+              Model
+            </th>
+            <th scope="col" className="py-1.5 text-end font-medium">
+              Fit (s)
+            </th>
+            <th scope="col" className="py-1.5 text-end font-medium">
+              Batch (ms/smp)
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line/70">
           {points.map((pt) => {
             const fastestFit = pt.m === "LightGBM";
             const fastestInfer = pt.m === "CatBoost";
+            const isSelected = selected === pt.m;
             return (
               <tr
                 key={pt.m}
-                onClick={() => onSelect(pt.m)}
                 className={cn(
-                  "cursor-pointer transition-colors",
-                  selected === pt.m ? "bg-bg-2/75" : "hover:bg-bg-2/40",
+                  "transition-colors",
+                  isSelected ? "bg-bg-2/75" : "hover:bg-bg-2/40",
                 )}
               >
-                <td className="py-2 font-sans text-xs font-medium text-ink">
-                  <span className="inline-flex items-center gap-1.5">
+                <th scope="row" className="py-1 text-start font-sans text-xs font-medium text-ink">
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => onSelect(pt.m)}
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center gap-1.5 rounded-xs text-start hover:underline sm:min-h-8"
+                  >
                     <span
                       aria-hidden="true"
-                      className="h-2 w-2 rounded-xs"
+                      className="h-2 w-2 shrink-0 rounded-xs"
                       style={{ background: pt.color }}
                     />
                     {pt.m}
-                  </span>
-                </td>
+                  </button>
+                </th>
                 <td
                   className={cn(
-                    "py-2 text-right",
+                    "py-2 text-end",
                     fastestFit ? "font-semibold text-graduate" : "text-ink-2",
                   )}
                 >
@@ -475,7 +489,7 @@ function OperationalFrontier({
                 </td>
                 <td
                   className={cn(
-                    "py-2 text-right",
+                    "py-2 text-end",
                     fastestInfer ? "font-semibold text-graduate" : "text-ink-2",
                   )}
                 >
@@ -555,12 +569,15 @@ function Confusion({
   const info = activeCell ? describeCell(activeCell[0], activeCell[1]) : null;
 
   return (
-    <FigurePlate className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2.5 sm:px-5">
+    <FigurePlate id="fig-03" className="h-full">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
         <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
           Fig. 03 — Confusion matrix ({model})
         </span>
-        <ModelPillSwitcher model={model} onSelect={onSelect} />
+        <div className="flex items-center gap-1.5">
+          <ModelPillSwitcher model={model} onSelect={onSelect} />
+          <FigurePermalink anchorId="fig-03" label="Fig. 03" />
+        </div>
       </div>
 
       <div className="p-5 sm:p-6">
@@ -693,12 +710,15 @@ function PerClass({
 }) {
   const pc = MASTER_METRICS[model].perClass;
   return (
-    <FigurePlate className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2.5 sm:px-5">
+    <FigurePlate id="table-02" className="h-full">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/40 px-4 py-2 sm:px-5">
         <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ink uppercase">
           Table 02 — Per-class holdout performance ({model})
         </span>
-        <ModelPillSwitcher model={model} onSelect={onSelect} />
+        <div className="flex items-center gap-1.5">
+          <ModelPillSwitcher model={model} onSelect={onSelect} />
+          <FigurePermalink anchorId="table-02" label="Table 02" />
+        </div>
       </div>
 
       <div className="p-6 sm:p-7">
@@ -942,6 +962,7 @@ function EquivalenceForestSvg({
           Δ [95% CI] · p
         </text>
 
+        <g role="list" aria-label="Pairwise bootstrap accuracy contrasts">
         {rows.map((r, i) => {
           const cy = rowY(i);
           const color = MODEL_META[r.modelA as ModelName].color;
@@ -954,9 +975,14 @@ function EquivalenceForestSvg({
           return (
             <g
               key={r.id}
+              role="listitem"
+              tabIndex={0}
+              aria-label={`${r.modelA} versus ${r.modelB}: difference ${r.diff >= 0 ? "+" : ""}${(r.diff * 100).toFixed(2)} percentage points, 95% CI ${(r.ciLower * 100).toFixed(2)}% to +${(r.ciUpper * 100).toFixed(2)}%, McNemar p equals ${r.p.toFixed(3)}`}
               onPointerEnter={() => setHoverRow(r.id)}
               onPointerLeave={() => setHoverRow(null)}
-              className="cursor-default"
+              onFocus={() => setHoverRow(r.id)}
+              onBlur={() => setHoverRow(null)}
+              className="cursor-default focus:outline-none"
             >
               <rect
                 x={4}
@@ -965,6 +991,8 @@ function EquivalenceForestSvg({
                 height={40}
                 rx={2}
                 fill={isHover ? INK.gridSoft : "transparent"}
+                stroke={isHover ? INK.guide : "transparent"}
+                strokeWidth={isHover ? 1 : 0}
               />
 
               <text
@@ -1016,7 +1044,7 @@ function EquivalenceForestSvg({
                     x={xHi + 9}
                     y={cy - 11}
                     fill={CLASS_INK.Enrolled}
-                    className="font-mono text-[9px] font-semibold"
+                    className="font-mono text-[9.5px] font-semibold"
                   >
                     +0.21 pp
                   </text>
@@ -1045,13 +1073,14 @@ function EquivalenceForestSvg({
                 y={cy + 10}
                 textAnchor="end"
                 fill={INK.muted}
-                className="font-mono text-[9px]"
+                className="font-mono text-[9.5px]"
               >
                 [{(r.ciLower * 100).toFixed(2)}%, +{(r.ciUpper * 100).toFixed(2)}%]
               </text>
             </g>
           );
         })}
+        </g>
       </svg>
     </div>
   );
@@ -1073,11 +1102,12 @@ function Verdict() {
   );
 
   return (
-    <FigurePlate className="p-6 sm:p-8">
+    <FigurePlate id="verdict" className="p-6 sm:p-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
-            Statistical verdict · N = 885 · B = 10,000 resamples
+          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">
+            <span>Statistical verdict · N = 885 · B = 10,000 resamples</span>
+            <FigurePermalink anchorId="verdict" label="Statistical Verdict" />
           </div>
           <h3 className="font-display mt-1.5 text-2xl font-normal tracking-[-0.02em] text-ink sm:text-3xl">
             No statistically detectable winner across architectures.
@@ -1097,9 +1127,8 @@ function Verdict() {
           <motion.div
             key="ci"
             initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             className="grid gap-8 lg:grid-cols-[0.78fr_1.45fr] lg:items-center"
           >
             <div className="space-y-3">
@@ -1122,9 +1151,8 @@ function Verdict() {
           <motion.div
             key="mcnemar"
             initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
           >
             <p className="mb-5 max-w-2xl text-sm text-ink-2">
               Edwards continuity-corrected McNemar paired tests on N = 885 holdout predictions (α =
@@ -1198,28 +1226,38 @@ function Verdict() {
           <motion.div
             key="baseline"
             initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+            exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
           >
             <p className="mb-5 max-w-2xl text-sm text-ink-2">
               Head-to-head against <strong className="font-medium text-ink">Vo et al. (2026)</strong>{" "}
               on the identical 4,424-student, 3-class Portalegre cohort (80/20 split, 5-fold CV).
             </p>
-            <div className="overflow-x-auto border-t-2 border-b border-t-ink border-b-line bg-surface">
-              <table className="w-full min-w-[640px] text-left text-sm">
+            <div className="scroll-hint-x overflow-x-auto border-t-2 border-b border-t-ink border-b-line bg-surface">
+              <table className="w-full min-w-[640px] text-start text-sm">
+                <caption className="sr-only">
+                  Head-to-head accuracy, macro F1, and ROC-AUC comparison against Vo et al. (2026) on the Portalegre cohort
+                </caption>
                 <thead className="border-b border-line bg-bg-2/50 font-mono text-[11px] tracking-wider text-ink-3 uppercase">
                   <tr>
-                    <th className="px-4 py-2.5 font-medium">Architecture</th>
-                    <th className="px-4 py-2.5 font-medium">Accuracy (vs. Vo)</th>
-                    <th className="px-4 py-2.5 font-medium">Macro F1 (vs. Vo)</th>
-                    <th className="px-4 py-2.5 font-medium">ROC-AUC (vs. Vo)</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                      Architecture
+                    </th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                      Accuracy (vs. Vo)
+                    </th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                      Macro F1 (vs. Vo)
+                    </th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                      ROC-AUC (vs. Vo)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line font-mono text-xs tnum">
                   {VO_BASELINE.map((row) => (
                     <tr key={row.model} className="hover:bg-bg-2/35">
-                      <td className="px-4 py-3.5 font-sans text-sm font-medium text-ink">
+                      <th scope="row" className="px-4 py-3.5 text-start font-sans text-sm font-medium text-ink">
                         <span className="inline-flex items-center gap-2">
                           <span
                             aria-hidden="true"
@@ -1228,13 +1266,13 @@ function Verdict() {
                           />
                           {row.model}
                         </span>
-                      </td>
+                      </th>
                       <td className="px-4 py-3.5">
                         <span className="font-semibold text-ink">
                           {(row.acc * 100).toFixed(2)}%
                         </span>
-                        <span className="ml-2 text-ink-3">({(row.voAcc * 100).toFixed(2)}%)</span>
-                        <span className="ml-2 font-semibold text-graduate">
+                        <span className="ms-2 text-ink-3">({(row.voAcc * 100).toFixed(2)}%)</span>
+                        <span className="ms-2 font-semibold text-graduate">
                           +{((row.acc - row.voAcc) * 100).toFixed(2)} pts
                         </span>
                       </td>
@@ -1242,15 +1280,15 @@ function Verdict() {
                         <span className="font-semibold text-ink">
                           {(row.f1 * 100).toFixed(2)}%
                         </span>
-                        <span className="ml-2 text-ink-3">({(row.voF1 * 100).toFixed(2)}%)</span>
-                        <span className="ml-2 font-semibold text-graduate">
+                        <span className="ms-2 text-ink-3">({(row.voF1 * 100).toFixed(2)}%)</span>
+                        <span className="ms-2 font-semibold text-graduate">
                           +{((row.f1 - row.voF1) * 100).toFixed(2)} pts
                         </span>
                       </td>
                       <td className="px-4 py-3.5">
                         <span className="font-semibold text-ink">{row.auc.toFixed(4)}</span>
-                        <span className="ml-2 text-ink-3">({row.voAuc.toFixed(4)})</span>
-                        <span className="ml-2 font-semibold text-graduate">
+                        <span className="ms-2 text-ink-3">({row.voAuc.toFixed(4)})</span>
+                        <span className="ms-2 font-semibold text-graduate">
                           +{(row.auc - row.voAuc).toFixed(4)}
                         </span>
                       </td>
@@ -1285,7 +1323,7 @@ export function Arena() {
         lead="50 Bayesian optimization trials per architecture over 5-fold stratified CV, evaluated once on the sealed 885-student holdout split."
       />
 
-      {/* Single-column through 768px tablet, 3-column from 1024px+ with locked baseline alignment */}
+      {/* Single-column through 768px tablet, 3-column CSS Subgrid from 1024px+ with locked baselines */}
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {MODELS.map((m) => {
           const meta = MODEL_META[m];
@@ -1297,7 +1335,7 @@ export function Arena() {
               onClick={() => setSelected(m)}
               aria-pressed={active}
               className={cn(
-                "tactile-press card flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left sm:p-6",
+                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] p-5 text-start sm:p-6 lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
                 active
                   ? "border-ink bg-surface ring-1 ring-ink/15"
                   : "hover:border-line-strong hover:bg-surface/85",
@@ -1324,7 +1362,7 @@ export function Arena() {
                     {(MASTER_METRICS[m].accuracy * 100).toFixed(2)}%
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <div className="font-mono text-[11px] text-ink-3 uppercase">Macro AUC</div>
                   <div className="font-mono text-base font-medium text-ink tnum">
                     {MASTER_METRICS[m].rocAuc.toFixed(4)}

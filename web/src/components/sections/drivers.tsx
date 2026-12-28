@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, FigurePlate, SectionBand } from "@/components/ui/card";
+import { Button, FilterChip } from "@/components/ui/button";
+import { Card, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
 import { CountUp } from "@/components/ui/count-up";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchInput } from "@/components/ui/input";
@@ -54,17 +54,29 @@ function CorrelationHeatmap() {
   const { features, matrix } = CORRELATION_MATRIX;
   const [hovered, setHovered] = useState<{ r: number; c: number } | null>(null);
   const [pinned, setPinned] = useState<{ r: number; c: number } | null>(null);
+  const cellRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const active = hovered ?? pinned;
+  const N = features.length;
+
+  const focusCell = (r: number, c: number) => {
+    const nr = Math.max(0, Math.min(N - 1, r));
+    const nc = Math.max(0, Math.min(nr, c));
+    setHovered({ r: nr, c: nc });
+    cellRefs.current.get(`${nr}-${nc}`)?.focus();
+  };
 
   const scaleBarGradient = `linear-gradient(90deg, ${CLASS_INK.Dropout}, ${SURFACE.chart} 50%, ${CLASS_INK.Graduate})`;
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-sm border border-line bg-surface-chart p-4">
+      <div className="scroll-hint-x print-compact-matrix overflow-x-auto rounded-sm border border-line bg-surface-chart p-4">
         <table className="min-w-[660px] border-separate border-spacing-1 text-xs">
+          <caption className="sr-only">
+            Lower-triangular Pearson correlation matrix among the top 12 predictive signals ordered by absolute correlation with outcome
+          </caption>
           <thead>
             <tr>
-              <th className="w-[152px] text-left font-mono text-[11px] font-normal text-ink-3">
+              <th scope="col" className="w-[152px] text-start font-mono text-[11px] font-normal text-ink-3">
                 Feature
               </th>
               {features.map((f, ci) => {
@@ -72,6 +84,7 @@ function CorrelationHeatmap() {
                 return (
                   <th
                     key={f.name}
+                    scope="col"
                     className="h-24 w-10 align-bottom font-normal"
                     title={prettyFeature(f.name)}
                   >
@@ -94,8 +107,9 @@ function CorrelationHeatmap() {
               return (
                 <tr key={rowF.name}>
                   <th
+                    scope="row"
                     className={cn(
-                      "pr-2 text-left font-sans text-xs whitespace-nowrap transition-colors",
+                      "pe-2 text-start font-sans text-xs whitespace-nowrap transition-colors",
                       rowHit ? "font-semibold text-ink" : "font-medium text-ink-2",
                     )}
                     title={`${prettyFeature(rowF.name)} (r with Target: ${rowF.targetCorr >= 0 ? "+" : ""}${rowF.targetCorr.toFixed(3)})`}
@@ -116,14 +130,45 @@ function CorrelationHeatmap() {
                     return (
                       <td key={colF.name} className="p-0">
                         <button
+                          ref={(el) => {
+                            const key = `${r}-${c}`;
+                            if (el) cellRefs.current.set(key, el);
+                            else cellRefs.current.delete(key);
+                          }}
                           type="button"
                           onPointerEnter={(e) => {
                             if (e.pointerType !== "touch") setHovered({ r, c });
                           }}
                           onPointerLeave={() => setHovered(null)}
+                          onFocus={() => setHovered({ r, c })}
+                          onBlur={() => setHovered(null)}
                           onClick={() =>
                             setPinned((cur) => (cur?.r === r && cur.c === c ? null : { r, c }))
                           }
+                          onKeyDown={(e) => {
+                            if (e.key === "ArrowDown") {
+                              e.preventDefault();
+                              focusCell(r + 1, c);
+                            } else if (e.key === "ArrowUp") {
+                              e.preventDefault();
+                              if (r > c) focusCell(r - 1, c);
+                              else if (r > 0) focusCell(r - 1, r - 1);
+                            } else if (e.key === "ArrowRight") {
+                              e.preventDefault();
+                              if (c < r) focusCell(r, c + 1);
+                            } else if (e.key === "ArrowLeft") {
+                              e.preventDefault();
+                              if (c > 0) focusCell(r, c - 1);
+                            } else if (e.key === "Home") {
+                              e.preventDefault();
+                              focusCell(r, 0);
+                            } else if (e.key === "End") {
+                              e.preventDefault();
+                              focusCell(r, r);
+                            } else if (e.key === "Escape") {
+                              setPinned(null);
+                            }
+                          }}
                           aria-label={`${prettyFeature(rowF.name)} vs ${prettyFeature(colF.name)}: r = ${val.toFixed(3)}`}
                           className={cn(
                             "grid h-8 w-10 cursor-pointer place-items-center rounded-xs font-mono text-[11px] tnum transition-[opacity,transform] duration-120",
@@ -187,7 +232,7 @@ function CorrelationHeatmap() {
           </div>
         ) : (
           <span className="font-mono text-[11px] text-ink-3">
-            Top 12 features by |r| with Target · Hover or click any cell for crosshair readout
+            Top 12 features by |r| with Target · Hover, click, or use arrow keys
           </span>
         )}
         <div className="flex items-center gap-2 font-mono text-[11px] text-ink-3">
@@ -288,15 +333,18 @@ export function Drivers() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <FigurePlate className="p-5 sm:p-7">
+          <FigurePlate id="fig-06" className="p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
               <div>
-                <div className="font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
-                  {panelTab === "importance"
-                    ? domainFilter
-                      ? `Fig. 06 — ${domainFilter} (${rows.length}/${totalMatching})`
-                      : `Fig. 06 — Showing ${rows.length} of ${totalMatching} signals`
-                    : "Fig. 06 — Top 12 Pearson r matrix"}
+                <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase">
+                  <span aria-live="polite" aria-atomic="true">
+                    {panelTab === "importance"
+                      ? domainFilter
+                        ? `Fig. 06 — ${domainFilter} (${rows.length}/${totalMatching})`
+                        : `Fig. 06 — Showing ${rows.length} of ${totalMatching} signals`
+                      : "Fig. 06 — Top 12 Pearson r matrix"}
+                  </span>
+                  <FigurePermalink anchorId="fig-06" label="Fig. 06" />
                 </div>
                 <h3 className="font-display mt-1 text-2xl font-normal text-ink">
                   {panelTab === "importance"
@@ -321,9 +369,8 @@ export function Drivers() {
                 <motion.div
                   key="importance"
                   initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+                  exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
                   className="mt-5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
@@ -465,9 +512,9 @@ export function Drivers() {
 
                               <div className="h-4 overflow-hidden bg-bg-2">
                                 <div
-                                  className="h-full transition-[width] duration-300 ease-out"
+                                  className="h-full w-full origin-left transition-transform duration-300 ease-out"
                                   style={{
-                                    width: `${Math.max(2, (r.v / max) * 100)}%`,
+                                    transform: `scaleX(${Math.max(0.02, r.v / max)})`,
                                     background: DOMAIN_COLORS[r.domain],
                                   }}
                                 />
@@ -551,59 +598,30 @@ export function Drivers() {
                   )}
 
                   <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4 text-[11px]">
-                    <button
-                      type="button"
-                      aria-pressed={domainFilter === null}
+                    <FilterChip
+                      active={domainFilter === null}
                       onClick={() => setDomainFilter(null)}
-                      className={cn(
-                        "tactile-press min-h-10 cursor-pointer rounded-sm border px-2.5 py-1 transition-colors sm:min-h-8",
-                        domainFilter === null
-                          ? "border-ink bg-ink text-bg"
-                          : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
-                      )}
                     >
                       All domains
-                    </button>
-                    {Object.entries(DOMAIN_COLORS).map(([d, c]) => {
-                      const active = domainFilter === d;
-                      return (
-                        <button
-                          key={d}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setDomainFilter((cur) => (cur === d ? null : d))}
-                          className={cn(
-                            "tactile-press flex min-h-10 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors sm:min-h-8",
-                            active
-                              ? "border-ink bg-ink text-bg"
-                              : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
-                          )}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              "inline-flex shrink-0 items-center justify-center rounded-xs",
-                              active && "bg-surface p-[1.5px]",
-                            )}
-                          >
-                            <span
-                              className="block h-1.5 w-1.5 rounded-xs"
-                              style={{ background: c }}
-                            />
-                          </span>
-                          {d === "Engineered Velocity" ? "Engineered" : d}
-                        </button>
-                      );
-                    })}
+                    </FilterChip>
+                    {Object.entries(DOMAIN_COLORS).map(([d, c]) => (
+                      <FilterChip
+                        key={d}
+                        active={domainFilter === d}
+                        dotColor={c}
+                        onClick={() => setDomainFilter((cur) => (cur === d ? null : d))}
+                      >
+                        {d === "Engineered Velocity" ? "Engineered" : d}
+                      </FilterChip>
+                    ))}
                   </div>
                 </motion.div>
               ) : (
                 <motion.div
                   key="correlation"
                   initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+                  exit={{ opacity: 0, y: -3, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
                   className="mt-5"
                 >
                   <CorrelationHeatmap />

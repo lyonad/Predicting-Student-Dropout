@@ -71,6 +71,7 @@ export function FlowCanvas({
   onSelectClass?: (cls: OutcomeClass) => void;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const redrawRef = useRef<(() => void) | null>(null);
   const activeRef = useRef<0 | 1 | 2 | null>(activeClass ? CLS_MAP[activeClass] : null);
   const onHoverRef = useRef(onHoverClass);
   const onSelectRef = useRef(onSelectClass);
@@ -358,6 +359,7 @@ export function FlowCanvas({
     };
 
     resize();
+    redrawRef.current = () => draw(0);
     if (reduced) {
       draw(0);
     } else {
@@ -442,6 +444,7 @@ export function FlowCanvas({
 
     return () => {
       disposed = true;
+      redrawRef.current = null;
       stopLoop();
       ro.disconnect();
       io.disconnect();
@@ -455,7 +458,7 @@ export function FlowCanvas({
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced) return;
-    window.dispatchEvent(new Event("resize"));
+    redrawRef.current?.();
   }, [activeClass]);
 
   return (

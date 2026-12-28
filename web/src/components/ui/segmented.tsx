@@ -71,7 +71,7 @@ export function Segmented<T extends string>({
             className={cn(
               "tactile-press relative inline-flex min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm font-medium whitespace-nowrap transition-colors duration-150 sm:min-w-0",
               size === "sm"
-                ? "min-h-10 px-2.5 py-1.5 text-xs sm:min-h-8 sm:py-1"
+                ? "min-h-11 px-2.5 py-1.5 text-xs sm:min-h-8 sm:py-1"
                 : "min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5",
               active ? "text-bg" : "text-ink-2 hover:text-ink",
             )}
