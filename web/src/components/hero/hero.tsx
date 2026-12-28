@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FlowCanvas } from "@/components/hero/flow-canvas";
 import { buttonClasses } from "@/components/ui/button";
 import { FigurePermalink, FigurePlate } from "@/components/ui/card";
@@ -13,6 +13,13 @@ import { cn } from "@/lib/utils";
 export function Hero() {
   const [hoverCls, setHoverCls] = useState<OutcomeClass | null>(null);
   const [pinnedCls, setPinnedCls] = useState<OutcomeClass | null>(null);
+  const [replayNonce, setReplayNonce] = useState(0);
+  const [indicatorState, setIndicatorState] = useState<{ idx: number; glide: boolean }>({
+    idx: 0,
+    glide: false,
+  });
+  const [liveStatus, setLiveStatus] = useState("");
+  const legendBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeCls = hoverCls ?? pinnedCls;
 
   const full = CLASS_DISTRIBUTION.full.classes;
@@ -27,10 +34,83 @@ export function Hero() {
     { key: "Dropout" as const, data: full.find((c) => c.cls === "Dropout")! },
   ];
 
+  const laneIdxFor = (cls: OutcomeClass) => lanes.findIndex((l) => l.key === cls);
   const activeProfile = activeCls ? COHORT_PROFILE.find((c) => c.cls === activeCls) : null;
 
+  const syncIndicator = (cls: OutcomeClass | null) => {
+    if (!cls) return;
+    const nextIdx = laneIdxFor(cls);
+    if (nextIdx < 0) return;
+    setIndicatorState({ idx: nextIdx, glide: activeCls !== null });
+  };
+
+  const handleHover = (cls: OutcomeClass | null) => {
+    if (cls) {
+      syncIndicator(cls);
+    } else if (pinnedCls) {
+      const pinIdx = laneIdxFor(pinnedCls);
+      if (pinIdx >= 0) setIndicatorState({ idx: pinIdx, glide: true });
+    }
+    setHoverCls(cls);
+  };
+
   const togglePin = (cls: OutcomeClass) => {
-    setPinnedCls((cur) => (cur === cls ? null : cls));
+    syncIndicator(cls);
+    setPinnedCls((cur) => {
+      const next = cur === cls ? null : cls;
+      if (next) {
+        const lane = lanes.find((l) => l.key === next);
+        const prof = COHORT_PROFILE.find((p) => p.cls === next);
+        setLiveStatus(
+          `Isolated ${CLASS_META[next].label} cohort: ${lane?.data.pct.toFixed(1)}%, ${lane?.data.count.toLocaleString("en-US")} students, ${prof?.overallPassRatePct}% overall pass rate.`,
+        );
+      } else {
+        setLiveStatus(`Reset cohort flow to all ${fullTotal.toLocaleString("en-US")} students.`);
+      }
+      return next;
+    });
+  };
+
+  const clearIsolation = () => {
+    setPinnedCls(null);
+    setHoverCls(null);
+    setLiveStatus(`Reset cohort flow to all ${fullTotal.toLocaleString("en-US")} students.`);
+  };
+
+  const triggerReplay = () => {
+    setReplayNonce((n) => n + 1);
+  };
+
+  useEffect(() => {
+    if (!pinnedCls) return;
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPinnedCls(null);
+        setHoverCls(null);
+        setLiveStatus(`Reset cohort flow to all ${fullTotal.toLocaleString("en-US")} students.`);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pinnedCls, fullTotal]);
+
+  const handleLegendKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      legendBtnRefs.current[(idx + 1) % lanes.length]?.focus();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      legendBtnRefs.current[(idx + lanes.length - 1) % lanes.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      legendBtnRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      legendBtnRefs.current[lanes.length - 1]?.focus();
+    } else if (e.key === "Escape" && pinnedCls) {
+      e.preventDefault();
+      clearIsolation();
+    }
   };
 
   const ledger = [
@@ -181,23 +261,44 @@ export function Hero() {
           <FigurePlate id="fig-01" className="plate-ticks">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
               <span className="font-semibold text-ink">Fig. 01 | First-year cohort flow</span>
-              <div className="flex items-center gap-1.5">
-                <span className="tnum">
+              <div className="flex items-center gap-1">
+                <span className="me-0.5 tnum">
                   {activeCls ? (
                     <button
                       type="button"
-                      onClick={() => {
-                        setPinnedCls(null);
-                        setHoverCls(null);
-                      }}
-                      className="cursor-pointer font-semibold text-ink underline underline-offset-2"
+                      onClick={clearIsolation}
+                      className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-ink"
                     >
-                      Showing {activeCls} · Reset
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-xs"
+                        style={{ backgroundColor: CLASS_META[activeCls].color }}
+                      />
+                      <span>{CLASS_META[activeCls].label}</span>
+                      <span aria-hidden="true" className="text-ink-3">
+                        ·
+                      </span>
+                      <span className="underline decoration-line-strong underline-offset-2 hover:decoration-ink">
+                        Reset
+                      </span>
                     </button>
                   ) : (
                     <>N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")}</>
                   )}
                 </span>
+                <button
+                  type="button"
+                  onClick={triggerReplay}
+                  aria-label="Replay cohort flow animation"
+                  title="Replay animation"
+                  className="print-hide tactile-press inline-grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-3 transition-colors hover:bg-bg-2 hover:text-ink sm:h-7 sm:w-7"
+                >
+                  <RotateCw
+                    key={replayNonce}
+                    className={cn("h-3.5 w-3.5", replayNonce > 0 && "fig01-replay-spin")}
+                    aria-hidden="true"
+                  />
+                </button>
                 <FigurePermalink anchorId="fig-01" label="Fig. 01" />
               </div>
             </div>
@@ -206,17 +307,34 @@ export function Hero() {
               <FlowCanvas
                 className="block h-full w-full"
                 activeClass={activeCls}
-                onHoverClass={setHoverCls}
+                pinnedClass={pinnedCls}
+                replayNonce={replayNonce}
+                onHoverClass={handleHover}
                 onSelectClass={togglePin}
+                onClearPin={clearIsolation}
               />
             </div>
 
-            {/* Interactive linked-brushing legend bar */}
+            {/* Interactive linked-brushing legend bar with gliding architectural ink rule */}
             <figcaption
-              className="grid grid-cols-3 divide-x divide-line border-t border-line bg-surface"
-              onMouseLeave={() => setHoverCls(null)}
+              className="relative grid grid-cols-3 divide-x divide-line border-t border-line bg-surface"
+              onMouseLeave={() => handleHover(null)}
             >
-              {lanes.map((l) => {
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 z-10 h-[2px] w-1/3"
+                style={{
+                  backgroundColor: activeCls ? CLASS_META[activeCls].color : "transparent",
+                  opacity: activeCls ? 1 : 0,
+                  transform: `translateX(${indicatorState.idx * 100}%)`,
+                  transitionProperty: indicatorState.glide
+                    ? "transform, opacity, background-color"
+                    : "opacity, background-color",
+                  transitionDuration: "320ms, 180ms, 200ms",
+                  transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1), ease, ease",
+                }}
+              />
+              {lanes.map((l, idx) => {
                 const meta = CLASS_META[l.key];
                 const isSelected = activeCls === l.key;
                 const isDimmed = activeCls !== null && !isSelected;
@@ -224,21 +342,25 @@ export function Hero() {
                   /* exception: EX-06 | Inset focus ring on edge-flush legend cell */
                   <button
                     key={l.key}
+                    ref={(el) => {
+                      legendBtnRefs.current[idx] = el;
+                    }}
                     type="button"
                     aria-pressed={pinnedCls === l.key}
                     onPointerEnter={(e) => {
-                      if (e.pointerType !== "touch") setHoverCls(l.key);
+                      if (e.pointerType !== "touch") handleHover(l.key);
                     }}
-                    onFocus={() => setHoverCls(l.key)}
-                    onBlur={() => setHoverCls(null)}
+                    onFocus={() => handleHover(l.key)}
+                    onBlur={() => handleHover(null)}
                     onClick={() => togglePin(l.key)}
+                    onKeyDown={(e) => handleLegendKeyDown(idx, e)}
                     className={cn(
-                      "cursor-pointer px-3.5 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px] sm:px-4",
+                      "cursor-pointer px-2.5 py-2.5 text-start transition-[background-color,opacity] duration-150 focus-visible:outline-offset-[-2px] sm:px-4",
                       isSelected ? "bg-bg-2/80" : "hover:bg-bg-2/45",
-                      isDimmed && "opacity-55",
+                      isDimmed && "opacity-65",
                     )}
                   >
-                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-ink-2">
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-ink-2 sm:gap-1.5">
                       <span
                         aria-hidden="true"
                         className="h-2 w-2 shrink-0 rounded-xs"
@@ -264,24 +386,40 @@ export function Hero() {
 
             {/* Context-sensitive empirical readout ribbon */}
             <div className="flex min-h-[36px] items-center border-t border-line bg-bg/70 px-4 py-1.5 font-mono text-[11px] text-ink-2 tnum">
+              <span className="sr-only" aria-live="polite" aria-atomic="true">
+                {liveStatus}
+              </span>
               {activeProfile ? (
-                <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <div
+                  key={activeProfile.cls}
+                  className="fig01-readout-enter flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5"
+                >
                   <span
                     className="font-semibold"
                     style={{ color: CLASS_META[activeProfile.cls].color }}
                   >
                     {CLASS_META[activeProfile.cls].label}
                   </span>
-                  <span>
-                    Pass <b className="text-ink">{activeProfile.overallPassRatePct}%</b>{" "}
-                    <span aria-hidden="true">·</span> Sem-2{" "}
-                    <b className="text-ink">{activeProfile.sem2ApprovedMean}</b> units{" "}
-                    <span aria-hidden="true">·</span> Arrears{" "}
-                    <b className="text-ink">{activeProfile.tuitionArrearsPct}%</b>
+                  <span className="flex flex-wrap items-center gap-x-1.5">
+                    <span>
+                      Pass <b className="text-ink">{activeProfile.overallPassRatePct}%</b>{" "}
+                      <span aria-hidden="true">·</span> Sem-2{" "}
+                      <b className="text-ink">{activeProfile.sem2ApprovedMean}</b> units{" "}
+                      <span aria-hidden="true">·</span> Arrears{" "}
+                      <b className="text-ink">{activeProfile.tuitionArrearsPct}%</b>
+                    </span>
+                    {pinnedCls && (
+                      <span className="hidden text-ink-3 sm:inline">
+                        <span aria-hidden="true">·</span> Esc to reset
+                      </span>
+                    )}
                   </span>
                 </div>
               ) : (
-                <div className="flex w-full flex-wrap items-center justify-between gap-2 text-ink-3">
+                <div
+                  key="resting"
+                  className="fig01-readout-enter flex w-full flex-wrap items-center justify-between gap-2 text-ink-3"
+                >
                   <span>Select any stream to isolate its cohort profile.</span>
                   <span className="hidden sm:inline">41 predictors · 0 missing</span>
                 </div>

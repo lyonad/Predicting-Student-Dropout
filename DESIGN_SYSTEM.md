@@ -185,5 +185,21 @@ Single source of truth: CSS variables in `web/src/app/globals.css` (hex fallback
 - **Sloppy-Editor & Growth Resilience:** `SectionBand` sets `data-tone={tone}` paired with a CSS sibling rule (`section[data-tone="X"] + section[data-tone="X"] { border-top: 1px solid var(--line) }`) so reordering/deleting chapters never merges adjacent bands; optional fields (`folio`, `lead`, `title`, `meta`, `doi`, `digest`, `note`) collapse cleanly with zero stray `· ·` separators.
 - **1-Page Contributor Summary:** See [`DESIGN_GUARDRAILS.md`](./DESIGN_GUARDRAILS.md).
 
+---
+
+## 10. `FIG. 01` Kinetic Architecture Spec (Pass 11+)
+
+- **Winning Concept:** **Refracted Laminar Instrument** (`web/src/components/hero/flow-engine.ts` + `flow-canvas.tsx` + `hero.tsx`), strictly scoped to `#fig-01` with zero visual drift from Beacon's archival monograph identity.
+- **Hybrid Rendering Stack:**
+  1. *DPR-Capped `<canvas>` (`<= 2×`, `aria-hidden="true"`):* Renders mass-conserving $C^1$-continuous two-segment cubic Bezier ribbons, copperplate engraving strands, single-stroke silk-gradient filaments, right-edge outcome gauge bars, `SEM 2 GATE` aperture ticks & diamond fulcrum, and the fine-pointer geometric hairline caliper with pinpoint spline intersections. Always repaints synchronously inside `ResizeObserver` (`drawFrame(0)`) to eliminate 1-frame resize flicker and blank print captures.
+  2. *Native DOM Instrument Overlay (`Geist` subpixel text):* Renders stage headers (`ENTRY · YEAR 1`, `SEM 2 GATE`, `OUTCOME`) and keyboard-accessible right-edge outcome buttons plumb-aligned to `tx + 13px`, guaranteeing infinite print DPI, zero SSR blank flash, and `0px` CLS (`430px` constant plate height across resting, hover, and locked states).
+- **Mathematical & Physics Spine (`FLOW_PHYSICS`):**
+  - *Mass-Conserving Strata:* The unified entering cohort (`N = 4,424`) partitions continuously without overlap by exact UCI `#697` shares (`49.93%` Graduate, `17.95%` Enrolled, `32.12%` Dropout) from `ENTRY` through the calibrated `SEM 2 GATE` aperture into right-edge gauges.
+  - *Arc-Length LUT (`N = 84` ribbons / `64` filaments):* Precomputed on resize for `O(1)` constant-velocity sampling and `O(log N)` curvilinear ribbon-band hit-testing (`16px` cushion + `9px` magnetic hysteresis) and caliper intersection.
+  - *Gate Physics & Optical Refraction:* Filaments slow by `-34%` (Gaussian trough `σ = 0.058`) crossing `sGate`, pulse a critically damped escapement micro-echo (`rate = 6.8/s`) on the gate diamond, and refract live along their own chord gradient from warm archival graphite (`rgb(88, 83, 74)`) into exact calibrated pine green (`#196b4d`), muted ochre (`#945c07`), or brick crimson (`#b83227`).
+  - *Zero-Bounce Critically Damped Easing:* Act I arrival spans `1.38s` (`grid 0.00–0.28s`, `entry 0.12–0.76s`, `refraction 0.48–1.15s`, `gauge settle 0.72–1.38s`, instant interruption on interaction); focus damping uses asymmetric exit (`in = 10.5/s`, `out = 14.2/s`), `dt <= 0.05s`, and zero per-frame object allocations in the `rAF` hot path.
+- **Interactive Controls & Reduced-Motion Parity:** Header Replay button (`RotateCw`, `520ms` single-axis turn), `2px` gliding architectural ink indicator rule across the 3-column summary strip (`cubic-bezier(0.19, 1, 0.22, 1)`), `Escape` / neutral-canvas click reset, arrow-key navigation on both outcome buttons and summary strip, polite `aria-live` status announcements, `IntersectionObserver` + `visibilitychange` loop throttling, and instant static copperplate rendering under `prefers-reduced-motion: reduce`.
+
+
 
 

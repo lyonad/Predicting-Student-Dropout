@@ -1,336 +1,726 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { CLASS_DISTRIBUTION, type OutcomeClass } from "@/data/extractedData";
-import { CLASS_INK, CLASS_RGB, INK, SURFACE } from "@/lib/tokens";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { type OutcomeClass } from "@/data/extractedData";
+import { INK, SURFACE } from "@/lib/tokens";
+import { cn } from "@/lib/utils";
+import {
+  blendInkRgb,
+  buildFilaments,
+  buildRibbons,
+  CLASS_DISPLAY_LABELS,
+  CLASS_HEX,
+  CLASS_RGB_TUPLES,
+  CLASS_SHORT_LABELS,
+  CLS_TO_IDX,
+  COHORT_PCT_LABEL,
+  computeFlowGeometry,
+  dampFactor,
+  easeArchitectural,
+  easePlotter,
+  FLOW_PHYSICS,
+  gateVelocityFactor,
+  GRAPHITE_RGB,
+  hitTestCohort,
+  IDX_TO_CLS,
+  refractionBlend,
+  sampleLUT,
+  sampleLUTAtX,
+  smoothstep,
+  stageForX,
+  TARGET_Y_FRAC,
+  VISUAL_ORDER,
+  type ClassIndex,
+  type Filament,
+  type FlowGeometry,
+  type RibbonGeometry,
+  type SplineLUT,
+  type StageZone,
+} from "./flow-engine";
 
 /**
- * Editorial flow diagram on warm archival paper:
- * Students enter as a unified matriculation cohort (N = 4,424) on the left,
- * pass through the Year-1 progression gate, and branch along proportional
- * Bezier ribbons into Graduate (49.9%), Still enrolled (17.9%), and Dropout (32.1%).
+ * Fig. 01 | First-Year Cohort Flow | Hybrid Kinetic Engine ("Refracted Laminar Instrument").
  *
- * Supports linked brushing: hovering or pinning an outcome class either in the
- * figure legend or directly on the canvas isolates that stream smoothly.
+ * Layer 1 (DPR-capped <canvas>, aria-hidden):
+ * - Mass-conserving C1-continuous two-segment cubic Bezier ribbons & copperplate strands
+ * - Continuous single-stroke gradient filaments (zero joint beading) with Gaussian gate
+ *   deceleration (-34%) and live per-filament graphite-to-pigment optical refraction
+ * - 4-Act choreography (Plotter Arrival -> Living Steady-State -> Surgical Isolation -> Off-screen Silence)
+ * - Whisper-quiet geometric hairline caliper with pinpoint spline intersections (fine pointers)
+ *
+ * Layer 2 (Crisp Native DOM Instrument Overlay):
+ * - Subpixel Geist stage headings (ENTRY · YEAR 1 / SEM 2 GATE / OUTCOME)
+ * - Accessible right-edge outcome buttons aligned on an exact vertical plumb line
  */
 
-type Particle = {
-  t: number;
-  speed: number;
-  lane: number;
-  cls: 0 | 1 | 2;
-  size: number;
-  phase: number;
-  ox: number;
-  oy: number;
+type FlowCanvasProps = {
+  className?: string;
+  activeClass?: OutcomeClass | null;
+  pinnedClass?: OutcomeClass | null;
+  replayNonce?: number;
+  onHoverClass?: (cls: OutcomeClass | null) => void;
+  onSelectClass?: (cls: OutcomeClass) => void;
+  onClearPin?: () => void;
 };
 
-const CLS_MAP: Record<OutcomeClass, 0 | 1 | 2> = {
-  Dropout: 0,
-  Enrolled: 1,
-  Graduate: 2,
-};
-const IDX_TO_CLS: readonly OutcomeClass[] = ["Dropout", "Enrolled", "Graduate"];
+function traceSplineSubrange(
+  ctx: CanvasRenderingContext2D,
+  lut: SplineLUT,
+  sMax: number,
+): void {
+  const { xs, ys, steps } = lut;
+  if (sMax <= 0.001) return;
+  const fMax = Math.min(1, sMax) * steps;
+  const full = Math.floor(fMax);
+  const rem = fMax - full;
 
-const COLORS = [CLASS_RGB.Dropout, CLASS_RGB.Enrolled, CLASS_RGB.Graduate];
-const HEX = [CLASS_INK.Dropout, CLASS_INK.Enrolled, CLASS_INK.Graduate];
-const SHORT_LABELS = ["DROPOUT", "ENROLLED", "GRADUATE"];
+  ctx.moveTo(xs[0], ys[0]);
+  for (let i = 1; i <= full; i++) {
+    ctx.lineTo(xs[i], ys[i]);
+  }
+  if (rem > 0.0001 && full < steps) {
+    ctx.lineTo(
+      xs[full] + (xs[full + 1] - xs[full]) * rem,
+      ys[full] + (ys[full + 1] - ys[full]) * rem,
+    );
+  }
+}
 
-const fullClasses = CLASS_DISTRIBUTION.full.classes;
-const SHARE = [
-  (fullClasses.find((c) => c.cls === "Dropout")?.pct ?? 32.12) / 100,
-  (fullClasses.find((c) => c.cls === "Enrolled")?.pct ?? 17.95) / 100,
-  (fullClasses.find((c) => c.cls === "Graduate")?.pct ?? 49.93) / 100,
-];
-const PCT_STR = [
-  `${(SHARE[0] * 100).toFixed(1)}%`,
-  `${(SHARE[1] * 100).toFixed(1)}%`,
-  `${(SHARE[2] * 100).toFixed(1)}%`,
-];
-const TARGET_Y = [0.77, 0.52, 0.24];
+function traceRibbonPolygon(
+  ctx: CanvasRenderingContext2D,
+  upper: SplineLUT,
+  lower: SplineLUT,
+  sMax: number,
+): void {
+  const steps = upper.steps;
+  if (sMax <= 0.002) return;
+  const fMax = Math.min(1, sMax) * steps;
+  const full = Math.floor(fMax);
+  const rem = fMax - full;
 
-const smooth = (a: number, b: number, x: number) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-
-function bez(p0: number, p1: number, p2: number, p3: number, u: number) {
-  const k = 1 - u;
-  return k * k * k * p0 + 3 * k * k * u * p1 + 3 * k * u * u * p2 + u * u * u * p3;
+  ctx.moveTo(upper.xs[0], upper.ys[0]);
+  for (let i = 1; i <= full; i++) {
+    ctx.lineTo(upper.xs[i], upper.ys[i]);
+  }
+  if (rem > 0.0001 && full < steps) {
+    ctx.lineTo(
+      upper.xs[full] + (upper.xs[full + 1] - upper.xs[full]) * rem,
+      upper.ys[full] + (upper.ys[full + 1] - upper.ys[full]) * rem,
+    );
+    ctx.lineTo(
+      lower.xs[full] + (lower.xs[full + 1] - lower.xs[full]) * rem,
+      lower.ys[full] + (lower.ys[full + 1] - lower.ys[full]) * rem,
+    );
+  } else {
+    ctx.lineTo(lower.xs[full], lower.ys[full]);
+  }
+  for (let i = full; i >= 0; i--) {
+    ctx.lineTo(lower.xs[i], lower.ys[i]);
+  }
+  ctx.closePath();
 }
 
 export function FlowCanvas({
   className,
   activeClass = null,
+  pinnedClass = null,
+  replayNonce = 0,
   onHoverClass,
   onSelectClass,
-}: {
-  className?: string;
-  activeClass?: OutcomeClass | null;
-  onHoverClass?: (cls: OutcomeClass | null) => void;
-  onSelectClass?: (cls: OutcomeClass) => void;
-}) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const redrawRef = useRef<(() => void) | null>(null);
-  const activeRef = useRef<0 | 1 | 2 | null>(activeClass ? CLS_MAP[activeClass] : null);
+  onClearPin,
+}: FlowCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Direct DOM refs for zero-re-render stage highlight & Act I opacity settle
+  const entryLabelRef = useRef<HTMLSpanElement>(null);
+  const gateLabelRef = useRef<HTMLSpanElement>(null);
+  const outcomeLabelRef = useRef<HTMLSpanElement>(null);
+  const pctSpanRefs = useRef<(HTMLSpanElement | null)[]>([null, null, null]);
+  const outcomeBtnRefs = useRef<(HTMLButtonElement | null)[]>([null, null, null]);
+
+  const [layout, setLayout] = useState<FlowGeometry | null>(null);
+
+  const activeRef = useRef<ClassIndex | null>(activeClass ? CLS_TO_IDX[activeClass] : null);
+  const pinnedRef = useRef<ClassIndex | null>(pinnedClass ? CLS_TO_IDX[pinnedClass] : null);
   const onHoverRef = useRef(onHoverClass);
   const onSelectRef = useRef(onSelectClass);
+  const onClearPinRef = useRef(onClearPin);
+  const triggerReplayRef = useRef<(() => void) | null>(null);
+  const forceStaticRedrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    activeRef.current = activeClass ? CLS_MAP[activeClass] : null;
-  }, [activeClass]);
+    activeRef.current = activeClass ? CLS_TO_IDX[activeClass] : null;
+    pinnedRef.current = pinnedClass ? CLS_TO_IDX[pinnedClass] : null;
+    forceStaticRedrawRef.current?.();
+  }, [activeClass, pinnedClass]);
 
   useEffect(() => {
     onHoverRef.current = onHoverClass;
     onSelectRef.current = onSelectClass;
-  }, [onHoverClass, onSelectClass]);
+    onClearPinRef.current = onClearPin;
+  }, [onHoverClass, onSelectClass, onClearPin]);
 
   useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
+    if (replayNonce > 0) {
+      triggerReplayRef.current?.();
+    }
+  }, [replayNonce]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0;
-    let h = 0;
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = reducedMq.matches;
+    let disposed = false;
+
+    let geo: FlowGeometry = computeFlowGeometry(480, 278);
+    let ribbons: readonly [RibbonGeometry, RibbonGeometry, RibbonGeometry] = buildRibbons(geo);
+    let filaments: Filament[] = buildFilaments(geo);
     let dpr = 1;
+
     let raf = 0;
     let visible = true;
     let docVisible = !document.hidden;
-    let last = performance.now();
-    const mouse = { x: -9999, y: -9999 };
-    let particles: Particle[] = [];
-    const weights = [1, 1, 1];
-    let hoveredBranch: 0 | 1 | 2 | null = null;
+    let lastNow = performance.now();
 
-    const pick = (): 0 | 1 | 2 => {
-      const r = Math.random();
-      if (r < SHARE[0]) return 0;
-      if (r < SHARE[0] + SHARE[1]) return 1;
-      return 2;
+    // 4-Act clocks & critically damped state scalars
+    let act1Clock = reduced ? FLOW_PHYSICS.act1Duration : 0;
+    let act1Complete = reduced;
+    let hasPlayedVisibleEntrance = false;
+    let gateEnergy = 0;
+
+    const weights: [number, number, number] = [1, 1, 1];
+    const lockWeights: [number, number, number] = [0, 0, 0];
+
+    let pointerInside = false;
+    let targetCaliperX = 0;
+    let caliperX = 0;
+    let caliperAlpha = 0;
+    let hoveredBranch: ClassIndex | null = null;
+    let lastStageZone: StageZone = null;
+    let lastReadoutOpacity = -1;
+
+    // Zero-allocation reusable scratch structures inside rAF hot path
+    const pCur = { x: 0, y: 0 };
+    const pTail = { x: 0, y: 0 };
+    const pHead = { x: 0, y: 0 };
+    const rgbTail: [number, number, number] = [0, 0, 0];
+    const rgbMid: [number, number, number] = [0, 0, 0];
+    const rgbHead: [number, number, number] = [0, 0, 0];
+
+    const applyStageHighlight = (zone: StageZone) => {
+      if (zone === lastStageZone) return;
+      lastStageZone = zone;
+      if (entryLabelRef.current) {
+        entryLabelRef.current.dataset.active = zone === "entry" ? "true" : "false";
+      }
+      if (gateLabelRef.current) {
+        gateLabelRef.current.dataset.active = zone === "gate" ? "true" : "false";
+      }
+      if (outcomeLabelRef.current) {
+        outcomeLabelRef.current.dataset.active = zone === "outcome" ? "true" : "false";
+      }
     };
 
-    const spawn = (initial: boolean): Particle => ({
-      t: initial ? Math.random() : 0,
-      speed: 0.00145 + Math.random() * 0.00165,
-      lane: Math.random() * 2 - 1,
-      cls: pick(),
-      size: 1.05 + Math.random() * 1.05,
-      phase: Math.random() * Math.PI * 2,
-      ox: 0,
-      oy: 0,
-    });
+    /**
+     * Gentle opacity lock-in for right-edge percentages during Act I gauge settle
+     * (never contradicts the real 49.9% / 17.9% / 32.1% figures in the bottom strip).
+     */
+    const syncPctSettleOpacity = (barProgress: number) => {
+      const targetOp = barProgress >= 0.995 ? 1 : Number((0.28 + 0.72 * barProgress).toFixed(2));
+      if (targetOp === lastReadoutOpacity) return;
+      lastReadoutOpacity = targetOp;
+      for (let c = 0 as ClassIndex; c < 3; c++) {
+        const el = pctSpanRefs.current[c];
+        if (el) el.style.opacity = String(targetOp);
+      }
+    };
+
+    const makeRefractedGradient = (
+      cls: ClassIndex,
+      preAlpha: number,
+      postAlpha: number,
+      focusTint: number,
+    ): CanvasGradient => {
+      const grad = ctx.createLinearGradient(geo.sx, 0, geo.tx, 0);
+      const span = Math.max(1, geo.tx - geo.sx);
+      const gateFrac = (geo.fx - geo.sx) / span;
+      const s0 = Math.max(0.02, gateFrac - 0.04);
+      const s1 = Math.min(0.98, gateFrac + 0.075);
+
+      const target = CLASS_RGB_TUPLES[cls];
+      const preR = Math.round(GRAPHITE_RGB[0] + (target[0] - GRAPHITE_RGB[0]) * focusTint);
+      const preG = Math.round(GRAPHITE_RGB[1] + (target[1] - GRAPHITE_RGB[1]) * focusTint);
+      const preB = Math.round(GRAPHITE_RGB[2] + (target[2] - GRAPHITE_RGB[2]) * focusTint);
+
+      grad.addColorStop(0, `rgba(${preR},${preG},${preB},${preAlpha.toFixed(3)})`);
+      grad.addColorStop(s0, `rgba(${preR},${preG},${preB},${preAlpha.toFixed(3)})`);
+      grad.addColorStop(s1, `rgba(${target[0]},${target[1]},${target[2]},${postAlpha.toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${target[0]},${target[1]},${target[2]},${postAlpha.toFixed(3)})`);
+      return grad;
+    };
 
     const resize = () => {
+      const rect = container.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      const nextGeo = computeFlowGeometry(rect.width, rect.height);
+      const pixelW = Math.round(nextGeo.w * dpr);
+      const pixelH = Math.round(nextGeo.h * dpr);
+      const sizeChanged =
+        Math.abs(nextGeo.w - geo.w) > 0.5 ||
+        Math.abs(nextGeo.h - geo.h) > 0.5 ||
+        canvas.width !== pixelW ||
+        canvas.height !== pixelH;
+
+      geo = nextGeo;
+      if (canvas.width !== pixelW || canvas.height !== pixelH) {
+        canvas.width = pixelW;
+        canvas.height = pixelH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(250, Math.max(120, (w * h) / 820)));
-      particles = Array.from({ length: count }, () => spawn(true));
-    };
 
-    const getGeometry = () => {
-      const compact = w < 440;
-      const sx = compact ? 0.04 * w : 0.035 * w;
-      const fx = compact ? 0.44 * w : 0.42 * w;
-      const tx = compact ? 0.88 * w : 0.78 * w;
-      return { compact, sx, fx, tx };
-    };
-
-    const pos = (p: Particle, t: number) => {
-      const { sx, fx, tx } = getGeometry();
-      const sy = h * (0.52 + p.lane * 0.21);
-      const fy = h * (0.52 + p.lane * 0.038);
-      const ty = h * TARGET_Y[p.cls] + p.lane * h * (0.018 + SHARE[p.cls] * 0.055);
-      let x: number;
-      let y: number;
-      if (t < 0.5) {
-        const u = t * 2;
-        x = bez(sx, sx + 0.16 * w, fx - 0.15 * w, fx, u);
-        y = bez(sy, sy, fy, fy, u);
-      } else {
-        const u = (t - 0.5) * 2;
-        x = bez(fx, fx + (tx - fx) * 0.48, tx - (tx - fx) * 0.45, tx, u);
-        y = bez(fy, fy, ty, ty, u);
+      if (sizeChanged || filaments.length === 0) {
+        ribbons = buildRibbons(geo);
+        filaments = buildFilaments(geo);
+        caliperX = geo.fx;
+        targetCaliperX = geo.fx;
       }
-      const amp = (1 - t) * 2.1 + 0.65;
-      y += Math.sin(t * 9 + p.phase) * amp;
-      return [x, y] as const;
+
+      setLayout(nextGeo);
     };
 
-    const getEditorialFont = () =>
-      getComputedStyle(document.body).fontFamily || "ui-sans-serif, system-ui, sans-serif";
-    let fontSans = getEditorialFont();
+    const drawFrame = (dt: number) => {
+      if (geo.w < 10 || geo.h < 10) return;
 
-    const setCanvasTracking = (value: string) => {
-      if ("letterSpacing" in ctx) {
-        (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = value;
-      }
-    };
-
-    const drawGuidesAndLabels = () => {
-      const { compact, sx, fx, tx } = getGeometry();
       const focus = activeRef.current;
+      const pinned = pinnedRef.current;
 
-      ctx.strokeStyle = INK.gridSoft;
-      ctx.lineWidth = 1;
-      for (const frac of [0.24, 0.52, 0.77]) {
-        ctx.beginPath();
-        ctx.moveTo(sx, h * frac);
-        ctx.lineTo(tx, h * frac);
-        ctx.stroke();
-      }
-
-      for (let c = 0; c < 3; c++) {
-        const ty = h * TARGET_Y[c];
-        const wWeight = weights[c];
-        const ribbonW = Math.max(5, h * SHARE[c] * 0.22);
-        const ribbonAlpha = focus === null ? 0.065 : focus === c ? 0.14 : 0.02;
-
-        ctx.strokeStyle = `rgba(${COLORS[c]},${ribbonAlpha.toFixed(3)})`;
-        ctx.lineWidth = ribbonW;
-        ctx.lineCap = "butt";
-        ctx.beginPath();
-        ctx.moveTo(fx, h * 0.52);
-        ctx.bezierCurveTo(
-          fx + (tx - fx) * 0.48,
-          h * 0.52,
-          tx - (tx - fx) * 0.45,
-          ty,
-          tx,
-          ty,
-        );
-        ctx.stroke();
-
-        ctx.strokeStyle = `rgba(${COLORS[c]},${(0.14 * wWeight + 0.05).toFixed(3)})`;
-        ctx.lineWidth = focus === c ? 1.4 : 0.9;
-        ctx.beginPath();
-        ctx.moveTo(sx, h * 0.52);
-        ctx.bezierCurveTo(sx + 0.16 * w, h * 0.52, fx - 0.15 * w, h * 0.52, fx, h * 0.52);
-        ctx.bezierCurveTo(
-          fx + (tx - fx) * 0.48,
-          h * 0.52,
-          tx - (tx - fx) * 0.45,
-          ty,
-          tx,
-          ty,
-        );
-        ctx.stroke();
-
-        const barH = Math.max(14, h * SHARE[c] * 0.34);
-        const barW = focus === c ? 6 : 4.5;
-        ctx.fillStyle = `rgba(${COLORS[c]},${(0.24 + 0.74 * wWeight).toFixed(2)})`;
-        ctx.fillRect(tx, ty - barH / 2, barW, barH);
-
-        if (!compact) {
-          const lx = tx + 13;
-          ctx.globalAlpha = 0.28 + 0.72 * wWeight;
-          ctx.fillStyle = HEX[c];
-          setCanvasTracking("0.07em");
-          ctx.font = `600 10px ${fontSans}`;
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.fillText(SHORT_LABELS[c], lx, ty - 7);
-
-          setCanvasTracking("0px");
-          ctx.fillStyle = INK.primary;
-          ctx.font = `600 12.5px ${fontSans}`;
-          ctx.fillText(PCT_STR[c], lx, ty + 7.5);
-          ctx.globalAlpha = 1;
+      if (reduced) {
+        act1Clock = FLOW_PHYSICS.act1Duration;
+        act1Complete = true;
+      } else if (!act1Complete) {
+        act1Clock += dt;
+        if (act1Clock >= FLOW_PHYSICS.act1Duration) {
+          act1Clock = FLOW_PHYSICS.act1Duration;
+          act1Complete = true;
         }
       }
 
-      ctx.strokeStyle = INK.axis;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([2.5, 3.5]);
-      ctx.beginPath();
-      ctx.moveTo(fx, 28);
-      ctx.lineTo(fx, h - 18);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      const gridProg = easePlotter(
+        smoothstep(FLOW_PHYSICS.gridStart, FLOW_PHYSICS.gridEnd, act1Clock),
+      );
+      const barProg = easeArchitectural(
+        smoothstep(FLOW_PHYSICS.settleStart, FLOW_PHYSICS.settleEnd, act1Clock),
+      );
+      const filamentAct1Fade = smoothstep(0.36, 1.24, act1Clock);
 
-      ctx.fillStyle = INK.primary;
-      ctx.beginPath();
-      ctx.moveTo(fx, h * 0.52 - 3.5);
-      ctx.lineTo(fx + 3.5, h * 0.52);
-      ctx.lineTo(fx, h * 0.52 + 3.5);
-      ctx.lineTo(fx - 3.5, h * 0.52);
-      ctx.closePath();
-      ctx.fill();
+      syncPctSettleOpacity(focus !== null || reduced ? 1 : barProg);
 
-      setCanvasTracking("0.09em");
-      ctx.font = `600 9.5px ${fontSans}`;
-      ctx.textBaseline = "top";
-      ctx.fillStyle = INK.muted;
+      // Critically damped focus & lock interpolation (brisker exit than entry)
+      for (let c = 0 as ClassIndex; c < 3; c++) {
+        const targetW = focus === null ? 1 : focus === c ? 1.16 : 0.14;
+        const rate = targetW > weights[c] ? FLOW_PHYSICS.dampFocusIn : FLOW_PHYSICS.dampFocusOut;
+        const f = reduced ? 1 : dampFactor(rate, dt);
+        weights[c] += (targetW - weights[c]) * f;
 
-      ctx.textAlign = "left";
-      ctx.fillText("ENTRY · YEAR 1", sx, 11);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = INK.primary;
-      ctx.fillText("SEM 2 GATE", fx, 11);
-
-      if (!compact) {
-        ctx.textAlign = "left";
-        ctx.fillStyle = INK.muted;
-        ctx.fillText("OUTCOME", tx + 13, 11);
-      }
-      setCanvasTracking("0px");
-    };
-
-    const draw = (dt: number) => {
-      const focus = activeRef.current;
-      const lerp = reduced ? 1 : Math.min(1, 0.16 * dt);
-      for (let c = 0; c < 3; c++) {
-        const target = focus === null ? 1 : focus === c ? 1.15 : 0.14;
-        weights[c] += (target - weights[c]) * lerp;
+        const targetLock = pinned === c ? 1 : 0;
+        const fLock = reduced ? 1 : dampFactor(FLOW_PHYSICS.dampLock, dt);
+        lockWeights[c] += (targetLock - lockWeights[c]) * fLock;
       }
 
-      ctx.clearRect(0, 0, w, h);
+      // Geometric hairline caliper damping (fine pointers only)
+      const targetCaliperAlpha = pointerInside && !reduced ? 1 : 0;
+      const fCalAlpha = reduced ? 1 : dampFactor(FLOW_PHYSICS.dampFocusOut, dt);
+      caliperAlpha += (targetCaliperAlpha - caliperAlpha) * fCalAlpha;
+      if (caliperAlpha > 0.005) {
+        const fCalX = dampFactor(FLOW_PHYSICS.dampCaliper, dt);
+        caliperX += (targetCaliperX - caliperX) * fCalX;
+        applyStageHighlight(pointerInside ? stageForX(caliperX, geo) : null);
+      } else {
+        applyStageHighlight(null);
+      }
+
+      gateEnergy *= Math.exp(-FLOW_PHYSICS.dampGateEcho * dt);
+      if (gateEnergy < 0.002) gateEnergy = 0;
+
+      // ── 0. Archival canvas ground ────────────────────────────────
+      ctx.clearRect(0, 0, geo.w, geo.h);
       ctx.fillStyle = SURFACE.canvas;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, geo.w, geo.h);
 
-      drawGuidesAndLabels();
+      // ── 1. Horizontal target baselines & entry aperture rule ─────
+      if (gridProg > 0.01) {
+        ctx.save();
+        ctx.strokeStyle = INK.gridSoft;
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = gridProg;
+        for (let c = 0; c < 3; c++) {
+          const y = Math.round(geo.targetY[c]) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(geo.sx, y);
+          ctx.lineTo(geo.tx, y);
+          ctx.stroke();
+        }
+        // Crisp architectural entry span hairline + 3px serif ticks framing N = 4,424
+        const sxLine = Math.round(geo.sx) - 0.5;
+        ctx.strokeStyle = INK.axis;
+        ctx.beginPath();
+        ctx.moveTo(sxLine, geo.entryTop);
+        ctx.lineTo(sxLine, geo.entryBottom);
+        ctx.moveTo(sxLine - 2.5, geo.entryTop);
+        ctx.lineTo(sxLine + 2.5, geo.entryTop);
+        ctx.moveTo(sxLine - 2.5, geo.entryBottom);
+        ctx.lineTo(sxLine + 2.5, geo.entryBottom);
+        ctx.stroke();
+        ctx.restore();
+      }
 
-      ctx.globalCompositeOperation = "source-over";
-      ctx.lineCap = "round";
+      // ── 2. SEM 2 GATE dashed meridian + aperture caliper ticks ───
+      if (gridProg > 0.01) {
+        const mTop = geo.topPad;
+        const mBot = geo.h - geo.bottomPad;
+        const mCur = mTop + (mBot - mTop) * gridProg;
+        const gx = Math.round(geo.fx) + 0.5;
 
-      for (const p of particles) {
-        if (!reduced) {
-          p.t += p.speed * dt;
-          if (p.t >= 1) {
-            Object.assign(p, spawn(false));
+        ctx.save();
+        ctx.strokeStyle = INK.axis;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2.5, 3.5]);
+        ctx.beginPath();
+        ctx.moveTo(gx, mTop);
+        ctx.lineTo(gx, mCur);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Calibrated 3.5px horizontal aperture ticks marking gate constriction bounds
+        if (gridProg > 0.45) {
+          const tickAlpha = smoothstep(0.45, 0.9, gridProg);
+          ctx.strokeStyle = `rgba(23,22,20,${(0.32 * tickAlpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(gx - 3.5, geo.gateTop);
+          ctx.lineTo(gx + 3.5, geo.gateTop);
+          ctx.moveTo(gx - 3.5, geo.gateBottom);
+          ctx.lineTo(gx + 3.5, geo.gateBottom);
+          ctx.stroke();
+        }
+
+        // Whisper-quiet hairline sheen inside the gate aperture on filament passage
+        if (gateEnergy > 0.02 && !reduced) {
+          ctx.strokeStyle = `rgba(23,22,20,${(0.20 * gateEnergy).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(gx, geo.gateTop);
+          ctx.lineTo(gx, geo.gateBottom);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Render non-focused strata first so focused/locked stratum sits crisply on top
+      const drawOrder: ClassIndex[] =
+        focus === null
+          ? [0, 1, 2]
+          : ([0, 1, 2].filter((c) => c !== focus).concat(focus) as ClassIndex[]);
+
+      // ── 3. Layer 1 & 2: Mass-conserving ribbons + Copperplate splines ─
+      for (const c of drawOrder) {
+        const ribbon = ribbons[c];
+        const wCur = weights[c];
+        const lCur = lockWeights[c];
+        const isFocused = focus === c;
+        const focusNorm = clampWeightFocus(wCur);
+
+        const cohortDelay = c === 2 ? 0 : c === 1 ? 0.045 : 0.085;
+        const preSeg = easePlotter(
+          smoothstep(
+            FLOW_PHYSICS.entryStart + cohortDelay,
+            FLOW_PHYSICS.entryEnd + cohortDelay,
+            act1Clock,
+          ),
+        );
+        const postSeg = easeArchitectural(
+          smoothstep(
+            FLOW_PHYSICS.refractStart + cohortDelay,
+            FLOW_PHYSICS.refractEnd + cohortDelay,
+            act1Clock,
+          ),
+        );
+        const sGate = ribbon.center.sGate;
+        const sDraw = preSeg * sGate + postSeg * (1 - sGate);
+
+        if (sDraw <= 0.004) continue;
+
+        // When isolated, softly warm the cohort's own pre-gate stratum (40% tint)
+        const focusTint = Math.min(0.46, Math.max(0, (wCur - 1) * 2.4) + lCur * 0.24);
+
+        // 3a. Mass-conserving filled ribbon wash (zero inter-cohort overlap!)
+        const postWash = focus === null ? 0.075 : isFocused ? 0.145 : 0.018;
+        const preWash = postWash * (focus === null ? 0.88 : isFocused ? 0.85 : 0.68);
+        ctx.fillStyle = makeRefractedGradient(c, preWash, postWash, focusTint);
+        ctx.beginPath();
+        traceRibbonPolygon(ctx, ribbon.upper, ribbon.lower, sDraw);
+        ctx.fill();
+
+        // 3b. Subtle internal copperplate engraving strands
+        const strandPost = (reduced ? 0.24 : 0.145) * wCur;
+        const strandPre = strandPost * (0.72 + 0.22 * focusTint);
+        ctx.strokeStyle = makeRefractedGradient(c, strandPre, strandPost, focusTint);
+        ctx.lineWidth = isFocused ? 0.9 : 0.7;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (const st of ribbon.strands) {
+          traceSplineSubrange(ctx, st, sDraw);
+        }
+        ctx.stroke();
+
+        // 3c. Primary cohort centerline spline
+        const centerPost = Math.min(0.86, (reduced ? 0.56 : 0.30) * wCur + 0.05);
+        const centerPre = centerPost * (0.70 + 0.24 * focusTint);
+        ctx.strokeStyle = makeRefractedGradient(c, centerPre, centerPost, focusTint);
+        ctx.lineWidth = 0.95 + 0.52 * focusNorm + 0.22 * lCur;
+        ctx.beginPath();
+        traceSplineSubrange(ctx, ribbon.center, sDraw);
+        ctx.stroke();
+
+        // 3d. Act III Locked Articulation Reveal: dual hairline boundary contours + gate pin
+        if (lCur > 0.02 && sDraw > 0.1) {
+          const edgeAlpha = 0.46 * lCur;
+          ctx.strokeStyle = makeRefractedGradient(c, edgeAlpha * 0.62, edgeAlpha, 0.48);
+          ctx.lineWidth = 0.82;
+          ctx.beginPath();
+          traceSplineSubrange(ctx, ribbon.upper, sDraw);
+          traceSplineSubrange(ctx, ribbon.lower, sDraw);
+          ctx.stroke();
+
+          if (sDraw >= sGate) {
+            const { y: gateCrossY } = sampleLUTAtX(ribbon.center, geo.fx);
+            ctx.fillStyle = SURFACE.canvas;
+            ctx.strokeStyle = CLASS_HEX[c];
+            ctx.lineWidth = 1.45;
+            ctx.beginPath();
+            ctx.arc(geo.fx, gateCrossY, 3.1 * lCur, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
           }
         }
-        const [x0, y0] = pos(p, p.t);
-        const [x1, y1] = pos(p, Math.max(0, p.t - 0.032));
+      }
 
-        const dx = x0 - mouse.x;
-        const dy = y0 - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 80 * 80 && d2 > 0.01) {
-          const d = Math.sqrt(d2);
-          const f = ((80 - d) / 80) ** 2 * 2.1;
-          p.ox += (dx / d) * f;
-          p.oy += (dy / d) * f;
+      // ── 4. Layer 3: Continuous silk-gradient calligraphic filaments ─
+      if (!reduced && filamentAct1Fade > 0.01) {
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        const nPts = FLOW_PHYSICS.filamentCurvePts;
+
+        for (const f of filaments) {
+          const wCur = weights[f.cls];
+          const lCur = lockWeights[f.cls];
+          const isFocused = focus === f.cls;
+
+          const focusPace = focus === null ? 1 : isFocused ? 0.94 : 0.66;
+          const vGate = gateVelocityFactor(f.s, f.lut.sGate);
+          f.s += f.speed * vGate * focusPace * dt;
+
+          if (!f.crossedGate && f.s >= f.lut.sGate) {
+            f.crossedGate = true;
+            if (act1Complete) {
+              gateEnergy = Math.min(1, gateEnergy + 0.13 * Math.min(1, wCur));
+            }
+          }
+
+          if (f.s - f.tailLen > 1.02) {
+            f.s = 0;
+            f.crossedGate = false;
+          }
+
+          // Respect Act I drafting front so filaments never outrun the pen
+          const cohortDelay = f.cls === 2 ? 0 : f.cls === 1 ? 0.045 : 0.085;
+          const preSeg = easePlotter(
+            smoothstep(
+              FLOW_PHYSICS.entryStart + cohortDelay,
+              FLOW_PHYSICS.entryEnd + cohortDelay,
+              act1Clock,
+            ),
+          );
+          const postSeg = easeArchitectural(
+            smoothstep(
+              FLOW_PHYSICS.refractStart + cohortDelay,
+              FLOW_PHYSICS.refractEnd + cohortDelay,
+              act1Clock,
+            ),
+          );
+          const sCap = preSeg * f.lut.sGate + postSeg * (1 - f.lut.sGate);
+
+          const sHead = Math.min(sCap, Math.min(1, f.s));
+          const sTail = Math.max(0, f.s - f.tailLen);
+          const visibleSpan = sHead - sTail;
+          if (visibleSpan <= 0.008) continue;
+
+          const sMid = (sTail + sHead) * 0.5;
+          const edgeFeather =
+            smoothstep(0.0, 0.06, sMid) * (1 - smoothstep(0.94, 1.0, sMid));
+          const peakAlpha = Math.min(
+            0.90,
+            f.alpha *
+              filamentAct1Fade *
+              edgeFeather *
+              (focus === null ? 0.64 : isFocused ? 0.88 : 0.10),
+          );
+          if (peakAlpha < 0.014) continue;
+
+          sampleLUT(f.lut, sTail, pTail);
+          sampleLUT(f.lut, sHead, pHead);
+          const chordDist = Math.hypot(pHead.x - pTail.x, pHead.y - pTail.y);
+          if (chordDist < 1.5) continue;
+
+          // Per-filament live optical refraction along its own length (tail -> mid -> head)
+          const focusTint = Math.min(0.46, Math.max(0, (wCur - 1) * 2.4) + lCur * 0.24);
+          blendInkRgb(f.cls, refractionBlend(sTail, f.lut.sGate, focusTint), rgbTail);
+          blendInkRgb(f.cls, refractionBlend(sMid, f.lut.sGate, focusTint), rgbMid);
+          blendInkRgb(f.cls, refractionBlend(sHead, f.lut.sGate, focusTint), rgbHead);
+
+          // Single continuous calligraphy stroke: zero joint beads, gentle directional comet profile
+          const grad = ctx.createLinearGradient(pTail.x, pTail.y, pHead.x, pHead.y);
+          grad.addColorStop(0, `rgba(${rgbTail[0]},${rgbTail[1]},${rgbTail[2]},0)`);
+          grad.addColorStop(
+            0.24,
+            `rgba(${rgbTail[0]},${rgbTail[1]},${rgbTail[2]},${(peakAlpha * 0.46).toFixed(3)})`,
+          );
+          grad.addColorStop(
+            0.62,
+            `rgba(${rgbMid[0]},${rgbMid[1]},${rgbMid[2]},${peakAlpha.toFixed(3)})`,
+          );
+          grad.addColorStop(
+            0.88,
+            `rgba(${rgbHead[0]},${rgbHead[1]},${rgbHead[2]},${(peakAlpha * 0.54).toFixed(3)})`,
+          );
+          grad.addColorStop(1, `rgba(${rgbHead[0]},${rgbHead[1]},${rgbHead[2]},0)`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = f.width * (isFocused ? 1.18 + 0.1 * lCur : 1);
+          ctx.beginPath();
+          ctx.moveTo(pTail.x, pTail.y);
+          for (let k = 1; k < nPts; k++) {
+            sampleLUT(f.lut, sTail + (visibleSpan * k) / nPts, pCur);
+            ctx.lineTo(pCur.x, pCur.y);
+          }
+          ctx.lineTo(pHead.x, pHead.y);
+          ctx.stroke();
         }
-        p.ox *= 0.88;
-        p.oy *= 0.88;
+      }
 
-        const wWeight = weights[p.cls];
-        const baseAlpha = 0.24 + 0.64 * smooth(0.08, 0.54, p.t);
-        const alpha = Math.min(0.96, baseAlpha * wWeight);
-        ctx.strokeStyle = `rgba(${COLORS[p.cls]},${alpha.toFixed(2)})`;
-        ctx.lineWidth = p.size * (focus === p.cls ? 1.28 : 1);
+      // ── 5. Layer 4: Right-edge calibrated outcome gauge bars ─────
+      for (let c = 0 as ClassIndex; c < 3; c++) {
+        const wCur = weights[c];
+        const lCur = lockWeights[c];
+        const isFocused = focus === c;
+        const focusNorm = clampWeightFocus(wCur);
+
+        const hFull = geo.barH[c];
+        const hCur = hFull * (focus !== null || reduced ? 1 : barProg);
+        if (hCur < 0.5) continue;
+
+        const barW = 4.2 + 1.8 * focusNorm + 0.5 * lCur;
+        const barAlpha = Math.min(1, 0.22 + 0.76 * Math.min(1.02, wCur));
+        const rgb = CLASS_RGB_TUPLES[c];
+        const ty = geo.targetY[c];
+
+        // Quiet faint slot behind bar during Act I growth
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.10)`;
+        ctx.fillRect(geo.tx, ty - hFull * 0.5, 4.2, hFull);
+
+        // Live calibrated outcome gauge growing symmetrically from centroid
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${barAlpha.toFixed(3)})`;
+        ctx.fillRect(geo.tx, ty - hCur * 0.5, barW, hCur);
+
+        // Delicate vernier registration bracket framing focused/locked outcome bar
+        if (isFocused || lCur > 0.05) {
+          const tickAlpha = Math.max(focusNorm * 0.55, lCur * 0.75);
+          ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${tickAlpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          const xTick = geo.tx - 3.5;
+          ctx.beginPath();
+          ctx.moveTo(xTick, ty - hCur * 0.5);
+          ctx.lineTo(xTick, ty + hCur * 0.5);
+          ctx.stroke();
+        }
+      }
+
+      // ── 6. SEM 2 GATE Fulcrum Diamond + Whisper Escapement Echo ──
+      if (gridProg > 0.35) {
+        const nodeScale = easeArchitectural(smoothstep(0.35, 0.85, gridProg));
+        const r = 3.4 * nodeScale;
+        const gx = geo.fx;
+        const gy = geo.gateY;
+
+        if (gateEnergy > 0.03 && !reduced) {
+          const rEcho = r + 2.6 * gateEnergy;
+          ctx.strokeStyle = `rgba(23,22,20,${(0.24 * gateEnergy).toFixed(3)})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - rEcho);
+          ctx.lineTo(gx + rEcho, gy);
+          ctx.lineTo(gx, gy + rEcho);
+          ctx.lineTo(gx - rEcho, gy);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = INK.primary;
         ctx.beginPath();
-        ctx.moveTo(x1 + p.ox, y1 + p.oy);
-        ctx.lineTo(x0 + p.ox, y0 + p.oy);
+        ctx.moveTo(gx, gy - r);
+        ctx.lineTo(gx + r, gy);
+        ctx.lineTo(gx, gy + r);
+        ctx.lineTo(gx - r, gy);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // ── 7. Layer 5: Precision Geometric Hairline Caliper ─────────
+      if (caliperAlpha > 0.015 && !reduced) {
+        const cx = Math.max(geo.sx, Math.min(geo.tx, caliperX));
+        const xSnap = Math.round(cx) + 0.5;
+
+        ctx.save();
+        ctx.strokeStyle = `rgba(23,22,20,${(0.16 * caliperAlpha).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(xSnap, geo.topPad - 3);
+        ctx.lineTo(xSnap, geo.h - geo.bottomPad + 3);
         ctx.stroke();
+
+        ctx.strokeStyle = `rgba(23,22,20,${(0.32 * caliperAlpha).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(xSnap - 3, geo.topPad - 3);
+        ctx.lineTo(xSnap + 3, geo.topPad - 3);
+        ctx.moveTo(xSnap - 3, geo.h - geo.bottomPad + 3);
+        ctx.lineTo(xSnap + 3, geo.h - geo.bottomPad + 3);
+        ctx.stroke();
+
+        // Exact mathematical spline intersection pinpoint rings (zero invented text)
+        for (const c of drawOrder) {
+          const wCur = weights[c];
+          if (wCur < 0.22) continue;
+          const { y: iy, s: is } = sampleLUTAtX(ribbons[c].center, cx);
+          const focusTint = Math.min(0.46, Math.max(0, (wCur - 1) * 2.4));
+          const refract = refractionBlend(is, ribbons[c].center.sGate, focusTint);
+          blendInkRgb(c, refract, rgbMid);
+
+          const pinAlpha = Math.min(0.92, caliperAlpha * (0.45 + 0.52 * Math.min(1, wCur)));
+          ctx.fillStyle = SURFACE.canvas;
+          ctx.strokeStyle = `rgba(${rgbMid[0]},${rgbMid[1]},${rgbMid[2]},${pinAlpha.toFixed(3)})`;
+          ctx.lineWidth = focus === c ? 1.5 : 1.15;
+          ctx.beginPath();
+          ctx.arc(cx, iy, focus === c ? 2.7 : 2.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
       }
     };
 
@@ -341,132 +731,301 @@ export function FlowCanvas({
       }
     };
 
-    const loop = (now: number) => {
-      if (!visible || !docVisible) {
+    const tick = (now: number) => {
+      if (disposed || !visible || !docVisible || reduced) {
         raf = 0;
         return;
       }
-      const dt = Math.min(48, now - last) / 16.667;
-      last = now;
-      draw(dt);
-      raf = requestAnimationFrame(loop);
+      const dt = Math.min(FLOW_PHYSICS.dtMax, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+      drawFrame(dt);
+      raf = requestAnimationFrame(tick);
     };
 
     const startLoop = () => {
-      if (reduced || raf || !visible || !docVisible) return;
-      last = performance.now();
-      raf = requestAnimationFrame(loop);
+      if (disposed || reduced || raf || !visible || !docVisible) return;
+      lastNow = performance.now();
+      raf = requestAnimationFrame(tick);
     };
 
-    resize();
-    redrawRef.current = () => draw(0);
-    if (reduced) {
-      draw(0);
-    } else {
-      startLoop();
-    }
+    forceStaticRedrawRef.current = () => {
+      if (reduced) drawFrame(0);
+    };
 
-    let disposed = false;
-    document.fonts?.ready.then(() => {
-      if (disposed) return;
-      fontSans = getEditorialFont();
-      if (reduced) draw(0);
-    });
+    triggerReplayRef.current = () => {
+      if (reduced) {
+        drawFrame(0);
+        return;
+      }
+      act1Clock = 0;
+      act1Complete = false;
+      gateEnergy = 0;
+      lastReadoutOpacity = -1;
+      for (let i = 0; i < filaments.length; i++) {
+        filaments[i].crossedGate = filaments[i].s >= filaments[i].lut.sGate;
+      }
+      if (!raf && visible && docVisible) {
+        startLoop();
+      }
+    };
 
     const ro = new ResizeObserver(() => {
+      if (disposed) return;
       resize();
-      if (reduced) draw(0);
-    });
-    ro.observe(canvas);
-
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && docVisible) {
+      // Paint immediately after any canvas backing-store resize to prevent 1-frame flicker or blank print captures
+      drawFrame(0);
+      if (!reduced && !raf && visible && docVisible) {
         startLoop();
-      } else {
-        stopLoop();
-        mouse.x = -9999;
-        mouse.y = -9999;
       }
     });
-    io.observe(canvas);
+    ro.observe(container);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && docVisible) {
+          if (!hasPlayedVisibleEntrance && !reduced) {
+            hasPlayedVisibleEntrance = true;
+            act1Clock = 0;
+            act1Complete = false;
+            lastReadoutOpacity = -1;
+          }
+          if (reduced) drawFrame(0);
+          else startLoop();
+        } else {
+          stopLoop();
+          pointerInside = false;
+          caliperAlpha = 0;
+          applyStageHighlight(null);
+        }
+      },
+      { threshold: 0.08 },
+    );
+    io.observe(container);
 
     const onVisibility = () => {
       docVisible = !document.hidden;
-      if (docVisible && visible) startLoop();
-      else stopLoop();
+      if (docVisible && visible && !reduced) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
     };
     document.addEventListener("visibilitychange", onVisibility);
 
-    const detectBranch = (x: number, y: number): 0 | 1 | 2 | null => {
-      const { fx } = getGeometry();
-      if (x < fx + 10) return null;
-      let best: 0 | 1 | 2 | null = null;
-      let bestDist = Infinity;
-      for (let c = 0 as 0 | 1 | 2; c < 3; c++) {
-        const d = Math.abs(y - h * TARGET_Y[c]);
-        if (d < bestDist && d < h * 0.16) {
-          bestDist = d;
-          best = c as 0 | 1 | 2;
-        }
+    const onReducedChange = (e: MediaQueryListEvent) => {
+      reduced = e.matches;
+      if (reduced) {
+        stopLoop();
+        act1Clock = FLOW_PHYSICS.act1Duration;
+        act1Complete = true;
+        drawFrame(0);
+      } else {
+        startLoop();
       }
-      return best;
+    };
+    reducedMq.addEventListener("change", onReducedChange);
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!visible || e.pointerType === "touch") return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const insidePlot =
+        x >= geo.sx - 6 && x <= geo.tx + 6 && y >= geo.topPad - 8 && y <= geo.h - 4;
+      pointerInside = insidePlot;
+      if (insidePlot) {
+        if (caliperAlpha < 0.05) {
+          caliperX = x;
+        }
+        targetCaliperX = x;
+      }
+
+      const hit = hitTestCohort(x, y, geo, ribbons, hoveredBranch);
+      if (hit !== hoveredBranch) {
+        hoveredBranch = hit;
+        canvas.style.cursor = hit !== null ? "pointer" : "default";
+        onHoverRef.current?.(hit !== null ? IDX_TO_CLS[hit] : null);
+      }
     };
 
-    const onMove = (e: PointerEvent) => {
-      if (!visible || e.pointerType === "touch") return;
-      mouse.x = e.offsetX;
-      mouse.y = e.offsetY;
-      const b = detectBranch(e.offsetX, e.offsetY);
-      if (b !== hoveredBranch) {
-        hoveredBranch = b;
-        canvas.style.cursor = b !== null ? "pointer" : "default";
-        onHoverRef.current?.(b !== null ? IDX_TO_CLS[b] : null);
-      }
-    };
-    const onLeave = () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
+    const onPointerLeave = () => {
+      pointerInside = false;
       if (hoveredBranch !== null) {
         hoveredBranch = null;
         canvas.style.cursor = "default";
         onHoverRef.current?.(null);
       }
     };
+
     const onClick = (e: MouseEvent) => {
-      const b = detectBranch(e.offsetX, e.offsetY);
-      if (b !== null) onSelectRef.current?.(IDX_TO_CLS[b]);
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const hit = hitTestCohort(x, y, geo, ribbons, hoveredBranch);
+      if (hit !== null) {
+        onSelectRef.current?.(IDX_TO_CLS[hit]);
+      } else if (pinnedRef.current !== null) {
+        onClearPinRef.current?.();
+      }
     };
 
-    canvas.addEventListener("pointermove", onMove, { passive: true });
-    canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointerleave", onPointerLeave);
     canvas.addEventListener("click", onClick);
 
     return () => {
       disposed = true;
-      redrawRef.current = null;
+      triggerReplayRef.current = null;
+      forceStaticRedrawRef.current = null;
       stopLoop();
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerleave", onLeave);
+      reducedMq.removeEventListener("change", onReducedChange);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("click", onClick);
     };
   }, []);
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) return;
-    redrawRef.current?.();
-  }, [activeClass]);
+  const handleOutcomeKeyDown = (visualIdx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      outcomeBtnRefs.current[(visualIdx + 1) % 3]?.focus();
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      outcomeBtnRefs.current[(visualIdx + 2) % 3]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      outcomeBtnRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      outcomeBtnRefs.current[2]?.focus();
+    } else if (e.key === "Escape" && pinnedClass) {
+      e.preventDefault();
+      onClearPin?.();
+    }
+  };
+
+  // Exact subpixel plumb line: OUTCOME header at tx+13px, button at tx+7px with px-1.5 (6px) => text at tx+13px
+  const sxStyle = layout ? `${layout.sx}px` : "4%";
+  const fxStyle = layout ? `${layout.fx}px` : "43.5%";
+  const txHeaderLeft = layout ? `${layout.tx + 13}px` : "calc(78.5% + 13px)";
+  const txButtonLeft = layout ? `${layout.tx + 7}px` : "calc(78.5% + 7px)";
+  const isCompact = layout ? layout.compact : false;
 
   return (
-    <canvas
-      ref={ref}
-      className={className}
-      role="img"
-      aria-label="Cohort outcome flow from 4,424 entrants through Year-1 Semester 2 gate into 49.9% Graduate, 17.9% Still enrolled, and 32.1% Dropout."
-    />
+    <div
+      ref={containerRef}
+      className={cn("relative h-full w-full select-none", className)}
+      role="region"
+      aria-label="First-year cohort flow from 4,424 entrants through Semester 2 gate into 49.9% Graduate, 17.9% Still enrolled, and 32.1% Dropout"
+    >
+      {/* Layer 1: DPR-capped mathematical ink & refraction canvas */}
+      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
+
+      {/* Layer 2a: Crisp native Geist stage axis headers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[9px] font-mono text-[9.5px] leading-none font-semibold tracking-[0.09em] uppercase"
+      >
+        <span
+          ref={entryLabelRef}
+          data-active="false"
+          style={{ left: sxStyle }}
+          className="absolute text-ink-3 transition-colors duration-150 data-[active=true]:text-ink"
+        >
+          Entry · Year 1
+        </span>
+        <span
+          ref={gateLabelRef}
+          data-active="false"
+          style={{ left: fxStyle }}
+          className="absolute -translate-x-1/2 whitespace-nowrap text-ink transition-colors duration-150"
+        >
+          Sem 2 Gate
+        </span>
+        {isCompact ? (
+          <span
+            ref={outcomeLabelRef}
+            data-active="false"
+            className="absolute right-3 text-ink-3 transition-colors duration-150 data-[active=true]:text-ink"
+          >
+            Outcome
+          </span>
+        ) : (
+          <span
+            ref={outcomeLabelRef}
+            data-active="false"
+            style={{ left: txHeaderLeft }}
+            className="absolute text-ink-3 transition-colors duration-150 data-[active=true]:text-ink"
+          >
+            Outcome
+          </span>
+        )}
+      </div>
+
+      {/* Layer 2b: Accessible right-edge outcome anchor buttons (plumb-aligned with OUTCOME) */}
+      {!isCompact && (
+        <div className="pointer-events-none absolute inset-0">
+          {VISUAL_ORDER.map((c, visualIdx) => {
+            const cls = IDX_TO_CLS[c];
+            const isSelected = activeClass === cls;
+            const isDimmed = activeClass !== null && !isSelected;
+            const topPos = layout ? `${layout.targetY[c]}px` : `${TARGET_Y_FRAC[c] * 100}%`;
+
+            return (
+              <button
+                key={cls}
+                ref={(el) => {
+                  outcomeBtnRefs.current[visualIdx] = el;
+                }}
+                type="button"
+                aria-pressed={pinnedClass === cls}
+                aria-label={`${CLASS_DISPLAY_LABELS[c]}: ${COHORT_PCT_LABEL[c]}. Select to isolate cohort profile.`}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") onHoverClass?.(cls);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== "touch") onHoverClass?.(null);
+                }}
+                onFocus={() => onHoverClass?.(cls)}
+                onBlur={() => onHoverClass?.(null)}
+                onClick={() => onSelectClass?.(cls)}
+                onKeyDown={(e) => handleOutcomeKeyDown(visualIdx, e)}
+                style={{ left: txButtonLeft, top: topPos }}
+                className={cn(
+                  "pointer-events-auto absolute -translate-y-1/2 cursor-pointer rounded-xs px-1.5 py-1 text-start transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                  isDimmed ? "opacity-35" : "opacity-100",
+                )}
+              >
+                <span
+                  className="block font-mono text-[10px] leading-tight font-semibold tracking-[0.07em] uppercase"
+                  style={{ color: CLASS_HEX[c] }}
+                >
+                  {CLASS_SHORT_LABELS[c]}
+                </span>
+                <span
+                  ref={(el) => {
+                    pctSpanRefs.current[c] = el;
+                  }}
+                  className="block min-w-[44px] font-mono text-[12.5px] leading-tight font-semibold text-ink tnum"
+                >
+                  {COHORT_PCT_LABEL[c]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
+}
+
+/** Normalize damped focus weight [0.14..1.16] into [0..1] highlight strength. */
+function clampWeightFocus(weight: number): number {
+  if (weight <= 1) return 0;
+  return Math.min(1, (weight - 1) / 0.16);
 }
