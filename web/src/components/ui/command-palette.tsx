@@ -1,0 +1,416 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, BookOpen, Compass, Search, Sparkles, User, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { EmptyState } from "@/components/ui/empty-state";
+import {
+  CLASS_META,
+  DOMAIN_COLORS,
+  dispatchBeaconAction,
+  prettyFeature,
+  showBeaconToast,
+  type OutcomeClass,
+  type SpecimenCategory,
+} from "@/lib/beacon";
+import { EASE_EDITORIAL, INK } from "@/lib/tokens";
+import { FEATURE_IMPORTANCES, HOLDOUT_SPECIMENS } from "@/data/extractedData";
+import { FULL_REFERENCES } from "@/data/referencesData";
+import { cn } from "@/lib/utils";
+
+type PaletteGroup = "Sections" | "Holdout cases" | "Predictive signals" | "References";
+
+type PaletteItem = {
+  id: string;
+  group: PaletteGroup;
+  label: string;
+  meta: string;
+  href: string;
+  color?: string;
+  rawId?: string;
+  category?: SpecimenCategory;
+  rawFeature?: string;
+  refQuery?: string;
+};
+
+const GROUP_ORDER: PaletteGroup[] = [
+  "Sections",
+  "Holdout cases",
+  "Predictive signals",
+  "References",
+];
+
+const SECTIONS: PaletteItem[] = [
+  { id: "sec-cohort", group: "Sections", label: "01 · The cohort", meta: "4,424 students & waffle chart", href: "#cohort" },
+  { id: "sec-students", group: "Sections", label: "02 · Holdout cases", meta: "16 case studies (15 unique students)", href: "#students" },
+  { id: "sec-arena", group: "Sections", label: "03 · Model benchmark", meta: "Metrics, ROC, McNemar & Vo et al. (2026)", href: "#arena" },
+  { id: "sec-radar", group: "Sections", label: "04 · Risk radar", meta: "Threshold simulator & tradeoff curve", href: "#radar" },
+  { id: "sec-sandbox", group: "Sections", label: "05 · Counterfactual sandbox", meta: "Test a custom student trajectory", href: "#sandbox" },
+  { id: "sec-drivers", group: "Sections", label: "06 · Feature drivers", meta: "41 signals & Pearson r heatmap", href: "#drivers" },
+  { id: "sec-lab", group: "Sections", label: "07 · Feature ablation", meta: "36 vs. 41 feature comparison", href: "#lab" },
+  { id: "sec-playbook", group: "Sections", label: "08 · Intervention playbook", meta: "3-tier empirical outreach rules", href: "#playbook" },
+  { id: "sec-stack", group: "Sections", label: "09 · Methods & sources", meta: "Pipeline, configs & limitations", href: "#stack" },
+  {
+    id: "sec-publication",
+    group: "Sections",
+    label: "09a · Published paper & citation",
+    meta: "JISI Vol. 8 No. 6 · Djuanda & Arifudin (2026) · DOI, PDF, APA/IEEE/BibTeX",
+    href: "#publication",
+  },
+  {
+    id: "sec-references",
+    group: "Sections",
+    label: "09b · Literature & citations",
+    meta: "40 peer-reviewed references & DOIs",
+    href: "#references",
+  },
+];
+
+const STUDENT_ITEMS: PaletteItem[] = HOLDOUT_SPECIMENS.map((s) => ({
+  id: `stu-${s.category}-${s.id}`,
+  group: "Holdout cases",
+  label: `Student ${s.id}`,
+  meta: `${s.category} · Actual: ${s.trueClass}`,
+  href: "#students",
+  color: CLASS_META[s.trueClass as OutcomeClass].color,
+  rawId: s.id,
+  category: s.category,
+}));
+
+const FEATURE_ITEMS: PaletteItem[] = [...FEATURE_IMPORTANCES]
+  .sort((a, b) => b.consensusGain - a.consensusGain)
+  .map((f, idx) => ({
+    id: `feat-${f.feature}`,
+    group: "Predictive signals",
+    label: prettyFeature(f.feature),
+    meta: `#${idx + 1} · ${(f.consensusGain * 100).toFixed(1)}% consensus gain`,
+    href: "#drivers",
+    color: DOMAIN_COLORS[f.domain] ?? INK.muted,
+    rawFeature: f.feature,
+  }));
+
+const REFERENCE_ITEMS: PaletteItem[] = FULL_REFERENCES.map((r) => ({
+  id: `ref-${r.num}`,
+  group: "References",
+  label: `${r.tag} ${r.text.slice(0, 74)}${r.text.length > 74 ? "…" : ""}`,
+  meta: `${r.year || "ref"} · ${r.category.toUpperCase()}${r.doi ? ` · doi:${r.doi}` : ""}`,
+  href: "#references",
+  refQuery: r.tag,
+}));
+
+const ALL_ITEMS: PaletteItem[] = [
+  ...SECTIONS,
+  ...STUDENT_ITEMS,
+  ...FEATURE_ITEMS,
+  ...REFERENCE_ITEMS,
+];
+
+const SUGGESTED_QUERIES = ["H-0808", "tuition", "McNemar", "Vo", "radar"];
+
+export function CommandPalette() {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [cursor, setCursor] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+  const jumpedRef = useRef(false);
+
+  const openPalette = () => {
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    jumpedRef.current = false;
+    setQuery("");
+    setCursor(0);
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((v) => {
+          if (!v) {
+            prevFocusRef.current =
+              document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            jumpedRef.current = false;
+            setQuery("");
+            setCursor(0);
+          }
+          return !v;
+        });
+      } else if (e.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const onOpenEvent = () => openPalette();
+
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("beacon:open-palette", onOpenEvent);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("beacon:open-palette", onOpenEvent);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const id = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => {
+      window.clearTimeout(id);
+      document.body.style.overflow = prevOverflow;
+      if (!jumpedRef.current) {
+        prevFocusRef.current?.focus();
+      }
+      jumpedRef.current = false;
+    };
+  }, [open]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [...SECTIONS, ...STUDENT_ITEMS.slice(0, 4), ...FEATURE_ITEMS.slice(0, 5)];
+    return ALL_ITEMS.filter(
+      (it) =>
+        it.label.toLowerCase().includes(q) ||
+        it.meta.toLowerCase().includes(q) ||
+        it.group.toLowerCase().includes(q) ||
+        (it.rawFeature?.toLowerCase().includes(q) ?? false),
+    );
+  }, [query]);
+
+  const grouped = useMemo(() => {
+    let flatIndex = 0;
+    return GROUP_ORDER.map((group) => {
+      const items = filtered
+        .filter((it) => it.group === group)
+        .map((item) => ({ item, index: flatIndex++ }));
+      return { group, items };
+    }).filter((g) => g.items.length > 0);
+  }, [filtered]);
+
+  const flatOrdered = useMemo(
+    () => grouped.flatMap((g) => g.items.map((x) => x.item)),
+    [grouped],
+  );
+  const safeCursor = Math.min(cursor, Math.max(0, flatOrdered.length - 1));
+
+  useEffect(() => {
+    if (!open) return;
+    const el = itemRefs.current.get(safeCursor);
+    el?.scrollIntoView({ block: "nearest" });
+  }, [open, safeCursor]);
+
+  const go = (item: PaletteItem) => {
+    jumpedRef.current = true;
+    setOpen(false);
+    if (item.group === "Holdout cases" && item.rawId) {
+      dispatchBeaconAction({ type: "select-student", id: item.rawId, category: item.category });
+      showBeaconToast({ message: `Jumped to Student ${item.rawId}`, detail: item.meta });
+      return;
+    }
+    if (item.group === "Predictive signals" && item.rawFeature) {
+      dispatchBeaconAction({ type: "select-feature", feature: item.rawFeature });
+      showBeaconToast({ message: `Selected signal: ${item.label}`, detail: item.meta });
+      return;
+    }
+    if (item.group === "References") {
+      dispatchBeaconAction({ type: "open-references", query: item.refQuery });
+      showBeaconToast({ message: `Filtered bibliography for ${item.refQuery ?? "references"}` });
+      return;
+    }
+    if (item.href === "#publication") {
+      dispatchBeaconAction({ type: "open-publication" });
+      return;
+    }
+    if (item.href === "#references") {
+      dispatchBeaconAction({ type: "open-references" });
+      return;
+    }
+    const target = document.querySelector(item.href);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab" || !dialogRef.current) return;
+    const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+      'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const handleInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCursor((c) => (flatOrdered.length ? (c + 1) % flatOrdered.length : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCursor((c) =>
+        flatOrdered.length ? (c - 1 + flatOrdered.length) % flatOrdered.length : 0,
+      );
+    } else if (e.key === "Enter" && flatOrdered[safeCursor]) {
+      e.preventDefault();
+      go(flatOrdered[safeCursor]);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick index"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.14 }}
+          className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-ink/40 px-4 pt-[10vh] backdrop-blur-[2px] sm:pt-[12vh]"
+          onClick={() => setOpen(false)}
+          onKeyDown={handleDialogKeyDown}
+        >
+          <motion.div
+            ref={dialogRef}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl overflow-hidden rounded-sm border border-line-strong border-t-2 border-t-ink bg-surface shadow-modal"
+          >
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3 transition-colors focus-within:border-ink">
+              <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
+              <input
+                ref={inputRef}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setCursor(0);
+                }}
+                onKeyDown={handleInputKey}
+                placeholder="Jump to section, case (H-0808), signal, or citation…"
+                aria-label="Search sections, holdout cases, features, or references"
+                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-3 focus:outline-none focus-visible:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close index"
+                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-sm border border-line text-ink-3 transition-colors hover:border-ink hover:bg-bg-2 hover:text-ink"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div
+              className="max-h-[55vh] overflow-y-auto p-2"
+              role="listbox"
+              aria-label="Index results"
+            >
+              {grouped.length === 0 ? (
+                <div className="p-2">
+                  <EmptyState
+                    title={`No matches for “${query}”`}
+                    description="Search across 9 sections, 16 holdout cases, 41 predictive signals, and 40 peer-reviewed citations."
+                    suggestions={SUGGESTED_QUERIES}
+                    onSelectSuggestion={(s) => {
+                      setQuery(s);
+                      setCursor(0);
+                      inputRef.current?.focus();
+                    }}
+                    onReset={() => {
+                      setQuery("");
+                      setCursor(0);
+                      inputRef.current?.focus();
+                    }}
+                    resetLabel="Clear search"
+                  />
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {grouped.map(({ group, items }) => (
+                    <div key={group} role="group" aria-label={group}>
+                      <div className="px-3 pt-1 pb-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-3 uppercase">
+                        {group}
+                      </div>
+                      <ul className="space-y-0.5">
+                        {items.map(({ item, index }) => {
+                          const active = index === safeCursor;
+                          const Icon =
+                            item.href === "#references" || item.href === "#publication"
+                              ? BookOpen
+                              : item.group === "Sections"
+                                ? Compass
+                                : item.group === "Holdout cases"
+                                  ? User
+                                  : Sparkles;
+                          return (
+                            <li key={item.id}>
+                              <button
+                                ref={(el) => {
+                                  if (el) itemRefs.current.set(index, el);
+                                  else itemRefs.current.delete(index);
+                                }}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onPointerEnter={() => setCursor(index)}
+                                onClick={() => go(item)}
+                                className={cn(
+                                  "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-left transition-colors",
+                                  active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/60",
+                                )}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-line bg-bg"
+                                  style={item.color ? { color: item.color } : undefined}
+                                >
+                                  <Icon className="h-3.5 w-3.5" />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block truncate text-sm font-medium text-ink">
+                                    {item.label}
+                                  </span>
+                                  <span className="block truncate text-xs text-ink-3">
+                                    {item.meta}
+                                  </span>
+                                </span>
+                                {active && (
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 shrink-0 text-ink"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/60 px-4 py-2 font-mono text-[11px] text-ink-3">
+              <span>↑↓ navigate · Enter open · Esc close</span>
+              <span>⌘K / Ctrl+K</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

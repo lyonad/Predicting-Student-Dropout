@@ -1,0 +1,105 @@
+import { ArrowUpRight } from "lucide-react";
+import { buttonClasses } from "@/components/ui/button";
+import { PUBLICATION } from "@/lib/beacon";
+
+export function Footer() {
+  return (
+    <footer className="bg-ink-bg text-ink-fg">
+      <div className="mx-auto max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
+        <div className="grid gap-8 border-b border-ink-border pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-ink-fg-muted uppercase">
+              <span className="h-1.5 w-1.5 bg-ink-accent-emerald" aria-hidden="true" />
+              Colophon · Beacon Research Companion
+            </div>
+            <h2 className="font-display text-[2.1rem] leading-[1.08] font-normal tracking-[-0.022em] text-balance text-ink-fg sm:text-[3rem]">
+              Scores flag risk; <span className="italic text-ink-fg-2">advisors</span> change
+              outcomes.
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-fg-2 sm:text-[15px]">
+              Statistical rankings tell institutions where to open a conversation first. Retention
+              decisions belong with faculty advisors, counsellors, and students.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
+            <a
+              href="#radar"
+              className={buttonClasses({ variant: "ink-primary", size: "md" })}
+            >
+              Return to Risk Radar
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={PUBLICATION.doiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses({ variant: "ink-outline", size: "md" })}
+            >
+              JISI DOI
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-8 text-[13px] text-ink-fg-muted md:grid-cols-3">
+          <div>
+            <div className="mb-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-fg uppercase">
+              Published article
+            </div>
+            <p className="leading-relaxed">
+              {PUBLICATION.authorsShort} ({PUBLICATION.year}).{" "}
+              <em className="text-ink-fg-2">{PUBLICATION.journal}</em>, Vol. {PUBLICATION.volume},
+              No. {PUBLICATION.issue}, pp. {PUBLICATION.pages}.{" "}
+              <a
+                className="text-ink-accent-blue underline underline-offset-2 hover:text-ink-fg"
+                href={PUBLICATION.doiUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                doi:{PUBLICATION.doi}
+              </a>{" "}
+              <span aria-hidden="true">·</span>{" "}
+              <a
+                className="text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+                href="#publication"
+              >
+                Cite
+              </a>
+            </p>
+          </div>
+          <div>
+            <div className="mb-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-fg uppercase">
+              Primary dataset
+            </div>
+            <p className="leading-relaxed">
+              Realinho, V., Vieira Martins, M., Machado, J., &amp; Baptista, L. (2021).{" "}
+              <em className="text-ink-fg-2">
+                Predict Students&apos; Dropout and Academic Success
+              </em>
+              . UCI Machine Learning Repository.{" "}
+              <a
+                className="text-ink-accent-blue underline underline-offset-2 hover:text-ink-fg"
+                href="https://doi.org/10.24432/C5MC89"
+                target="_blank"
+                rel="noreferrer"
+              >
+                doi:10.24432/C5MC89
+              </a>{" "}
+              (CC BY 4.0).
+            </p>
+          </div>
+          <div>
+            <div className="mb-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-fg uppercase">
+              Provenance &amp; stack
+            </div>
+            <p className="leading-relaxed">
+              Static interactive research monograph built with Next.js 16, React 19, TypeScript,
+              Tailwind CSS v4, Motion, and D3. All metrics, curves, and 885 holdout probabilities
+              are verified directly against trained artifacts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,276 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { buttonClasses } from "@/components/ui/button";
+import { EASE_EDITORIAL } from "@/lib/tokens";
+import { cn } from "@/lib/utils";
+
+const LINKS = [
+  { id: "cohort", num: "01", label: "Cohort" },
+  { id: "students", num: "02", label: "Cases" },
+  { id: "arena", num: "03", label: "Models" },
+  { id: "radar", num: "04", label: "Radar" },
+  { id: "sandbox", num: "05", label: "Sandbox" },
+  { id: "drivers", num: "06", label: "Drivers" },
+  { id: "lab", num: "07", label: "Ablation" },
+  { id: "playbook", num: "08", label: "Playbook" },
+  { id: "stack", num: "09", label: "Methods" },
+];
+
+export function Nav() {
+  const [active, setActive] = useState<string>("");
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafPending = false;
+    let currentActive = "";
+    const update = () => {
+      rafPending = false;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const bar = barRef.current;
+      if (bar) {
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        bar.style.transform = `scaleX(${ratio})`;
+      }
+
+      let next = "";
+      if (window.scrollY < 160) {
+        next = "";
+      } else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
+        next = LINKS[LINKS.length - 1].id;
+      } else {
+        for (const l of LINKS) {
+          const el = document.getElementById(l.id);
+          if (el && el.getBoundingClientRect().top <= 140) {
+            next = l.id;
+          }
+        }
+      }
+      if (next !== currentActive) {
+        currentActive = next;
+        setActive(next);
+      }
+    };
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      } else if (e.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button");
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  const openPalette = () => {
+    window.dispatchEvent(new Event("beacon:open-palette"));
+  };
+
+  const activeLink = LINKS.find((l) => l.id === active);
+
+  return (
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-[var(--z-nav)] border-b border-line bg-bg/95 backdrop-blur-xs"
+    >
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <a
+            href="#top"
+            className="group flex shrink-0 items-baseline gap-2.5"
+            aria-label="Beacon — home"
+          >
+            <span className="font-display text-[1.32rem] font-medium tracking-[-0.025em] text-ink">
+              Beacon
+            </span>
+            <span
+              className="hidden h-3 w-px bg-line-strong sm:inline-block"
+              aria-hidden="true"
+            />
+            <span className="hidden font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase sm:inline">
+              JISI 2026 · Portalegre
+            </span>
+          </a>
+
+          {/* Live chapter indicator on mobile & tablet */}
+          {activeLink && (
+            <span className="inline-flex items-center gap-1.5 truncate rounded-sm border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-2 xl:hidden">
+              <span className="font-semibold text-ink tnum">§{activeLink.num}</span>
+              <span className="truncate">{activeLink.label}</span>
+            </span>
+          )}
+        </div>
+
+        <ul className="hidden items-center gap-0.5 xl:flex">
+          {LINKS.map((l) => {
+            const isActive = active === l.id;
+            return (
+              <li key={l.id} className="relative">
+                <a
+                  href={`#${l.id}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={cn(
+                    "relative inline-flex h-14 items-center gap-1 px-2.5 text-xs whitespace-nowrap transition-colors duration-150",
+                    isActive ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "font-mono text-[11px] tnum transition-colors",
+                      isActive ? "text-ink" : "text-ink-3/80",
+                    )}
+                  >
+                    {l.num}
+                  </span>
+                  <span>{l.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="beacon-nav-active"
+                      aria-hidden="true"
+                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                      className="absolute right-2 bottom-0 left-2 h-[2px] bg-ink"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open quick index"
+            className={buttonClasses({
+              variant: "secondary",
+              size: "touch",
+              className: "h-10 min-w-10 px-2.5 sm:h-9 sm:px-3",
+            })}
+          >
+            <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Index</span>
+            <kbd className="hidden rounded-xs border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-3 sm:inline">
+              ⌘K
+            </kbd>
+          </button>
+          <button
+            ref={menuBtnRef}
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className={buttonClasses({
+              variant: "icon",
+              size: "touch",
+              className: "h-10 w-10 text-ink xl:hidden",
+            })}
+          >
+            {open ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* Hairline reading-progress rule */}
+      <div className="relative h-[2px] w-full bg-line/45" aria-hidden="true">
+        <div
+          ref={barRef}
+          style={{ transform: "scaleX(0)" }}
+          className="h-full origin-left bg-ink will-change-transform"
+        />
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            ref={drawerRef}
+            id="mobile-nav"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+            className="border-t border-line bg-surface shadow-md xl:hidden"
+          >
+            <ul className="mx-auto grid max-w-[1280px] grid-cols-2 gap-px bg-line sm:grid-cols-3">
+              {LINKS.map((l, idx) => (
+                <li
+                  key={l.id}
+                  className={cn(
+                    "bg-surface",
+                    idx === LINKS.length - 1 && LINKS.length % 2 === 1 && "col-span-2 sm:col-span-1",
+                  )}
+                >
+                  <a
+                    href={`#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 px-4 py-3 text-sm transition-colors sm:px-5",
+                      active === l.id
+                        ? "bg-bg-2 font-medium text-ink"
+                        : "text-ink-2 hover:bg-bg-2/50 hover:text-ink",
+                    )}
+                  >
+                    <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
+                    <span>{l.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

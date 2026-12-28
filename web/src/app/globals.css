@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@source "../";
+
+/* ================================================================== */
+/*  BEACON DESIGN SYSTEM — Archival Paper & Lithographic Print Tokens  */
+/* ================================================================== */
+:root {
+  /* ── Light Paper Surface Scale ──────────────────────────────────── */
+  --bg: #f5f2eb;
+  --bg-band: #ede8dc;
+  --bg-2: #e7e1d3;
+  --surface: #fbf9f4;
+  --surface-chart: #f7f4ec;
+  --surface-canvas: #f2ede3;
+  --surface-2: #efeae0;
+
+  /* ── Borders ────────────────────────────────────────────────────── */
+  --line: #d6cebe;
+  --line-strong: #b0a693;
+  --line-ink: #171614;
+
+  /* ── Light-Surface Ink Hierarchy (WCAG AA/AAA on #f5f2eb & #ede8dc) */
+  --ink: #171614;
+  --ink-2: #44413b;
+  --ink-3: #5d584f;
+
+  /* ── Inverted Dark Archival Surfaces (Climax Plates, Code, Footer)  */
+  --ink-bg: #171614;
+  --ink-surface: #1f1e1a;
+  --ink-surface-2: #2a2823;
+  --ink-border: #33302a;
+  --ink-border-strong: #4e4a41;
+  --ink-fg: #f5f2eb;
+  --ink-fg-2: #dbd5c9;
+  --ink-fg-muted: #aca598;
+  --ink-accent-emerald: #6cd3a8;
+  --ink-accent-blue: #90baf7;
+  --ink-accent-amber: #f2c679;
+  --ink-accent-crimson: #e46c60;
+  --ink-accent-orange: #e6895b;
+  --ink-accent-muted: #5d584f;
+
+  /* ── Semantic Outcome Classes ───────────────────────────────────── */
+  --dropout: #b83227;
+  --enrolled: #945c07;
+  --graduate: #196b4d;
+
+  /* ── Model Architecture Inks ────────────────────────────────────── */
+  --catboost: #224a8a;
+  --xgboost: #b5471a;
+  --lightgbm: #116f75;
+
+  /* ── Engineered Velocity Accent ─────────────────────────────────── */
+  --engineered: #6b3465;
+
+  /* ── Compatibility Aliases for Auto-Generated extractedData.ts ─── */
+  --model-catboost: var(--catboost);
+  --model-xgboost: var(--xgboost);
+  --model-lightgbm: var(--lightgbm);
+  --signal-alarm: var(--dropout);
+  --class-enrolled: var(--enrolled);
+
+  /* ── Border Radius Scale ────────────────────────────────────────── */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* ── Elevation / Shadow Scale ───────────────────────────────────── */
+  --shadow-xs: 0 1px 0 rgba(23, 22, 20, 0.04);
+  --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.14);
+  --shadow-md: 0 6px 18px rgba(23, 22, 20, 0.14);
+  --shadow-modal: 0 24px 64px rgba(23, 22, 20, 0.2);
+
+  /* ── Z-Index Layers ─────────────────────────────────────────────── */
+  --z-base: 10;
+  --z-sticky: 40;
+  --z-nav: 50;
+  --z-grain: 60;
+  --z-toast: 85;
+  --z-modal: 90;
+  --z-skip: 100;
+
+  /* ── Motion Curve (crisp deceleration, zero rubbery spring) ─────── */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* Light surfaces */
+  --color-bg: var(--bg);
+  --color-bg-band: var(--bg-band);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-chart: var(--surface-chart);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-2: var(--surface-2);
+
+  /* Borders */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-ink: var(--line-ink);
+
+  /* Light-surface inks */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  /* Inverted dark archival surfaces & text */
+  --color-ink-bg: var(--ink-bg);
+  --color-ink-surface: var(--ink-surface);
+  --color-ink-surface-2: var(--ink-surface-2);
+  --color-ink-border: var(--ink-border);
+  --color-ink-border-strong: var(--ink-border-strong);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-fg-2: var(--ink-fg-2);
+  --color-ink-fg-muted: var(--ink-fg-muted);
+  --color-ink-accent-emerald: var(--ink-accent-emerald);
+  --color-ink-accent-blue: var(--ink-accent-blue);
+  --color-ink-accent-amber: var(--ink-accent-amber);
+  --color-ink-accent-crimson: var(--ink-accent-crimson);
+  --color-ink-accent-orange: var(--ink-accent-orange);
+  --color-ink-accent-muted: var(--ink-accent-muted);
+
+  /* Legacy alias preserved */
+  --color-code-bg: var(--ink-surface);
+
+  /* Semantic & model colors */
+  --color-dropout: var(--dropout);
+  --color-enrolled: var(--enrolled);
+  --color-graduate: var(--graduate);
+  --color-catboost: var(--catboost);
+  --color-lightgbm: var(--lightgbm);
+  --color-xgboost: var(--xgboost);
+  --color-engineered: var(--engineered);
+
+  /* Radius scale */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+
+  /* Shadow scale */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-modal: var(--shadow-modal);
+
+  /* Typography — Editorial Serif (Newsreader) + Swiss Neo-Grotesque Sans (Geist) */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ================================================================== */
+/*  Base & Print Materiality                                           */
+/* ================================================================== */
+html {
+  background: var(--bg);
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Ultra-subtle cotton archival paper fiber grain (inline SVG, zero assets) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 0;
+}
+
+/* Data / label typography uses clean tabular neo-grotesque figures without monospace clutter */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+}
+
+::selection {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-band);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--bg-band);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-3);
+}
+
+/* ================================================================== */
+/*  Editorial Structural Utilities                                     */
+/* ================================================================== */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility double-rule {
+  border-top: 2px solid var(--line-ink);
+  box-shadow: inset 0 3px 0 0 var(--band-bg, var(--bg)), inset 0 4px 0 0 var(--line-strong);
+}
+
+@utility card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+@utility figure-frame {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+@utility section-frame {
+  contain: layout style;
+}
+
+/* Tactile press micro-interaction (crisp, zero bounce) */
+.tactile-press {
+  transition:
+    transform 120ms var(--ease-editorial),
+    background-color 150ms var(--ease-editorial),
+    border-color 150ms var(--ease-editorial),
+    color 150ms var(--ease-editorial);
+}
+.tactile-press:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.988);
+}
+
+/* Tactile architectural range slider */
+input[type="range"].beacon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].beacon-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: var(--radius-xs);
+  background: var(--line-strong);
+}
+input[type="range"].beacon-range::-moz-range-track {
+  height: 3px;
+  border-radius: var(--radius-xs);
+  background: var(--line-strong);
+}
+input[type="range"].beacon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  margin-top: -7.5px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms var(--ease-editorial), background-color 120ms ease;
+}
+input[type="range"].beacon-range:hover:not(:disabled)::-webkit-slider-thumb {
+  background: var(--slider-accent, var(--ink));
+}
+input[type="range"].beacon-range:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+input[type="range"].beacon-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+input[type="range"].beacon-range:focus-visible {
+  outline: 2px solid var(--catboost);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--catboost);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ================================================================== */
+/*  Archival Monograph Print Stylesheet (A4 / Ctrl+P)                  */
+/* ================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body::before,
+  header,
+  .print-hide {
+    display: none !important;
+  }
+
+  .figure-frame,
+  .card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  footer,
+  .ink-climax {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #999999 !important;
+  }
+
+  section {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
