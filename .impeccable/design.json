@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T11:48:00+07:00",
+  "title": "Design System: Archival Scientific Monograph",
+  "extensions": {
+    "colorMeta": {
+      "obs-ground": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "#f7f8fa",
+        "tonalRamp": ["#ffffff", "#f7f8fa", "#eff2f6", "#e2e8f0", "#cbd5e1", "#94a3b8", "#475569", "#0f172a"]
+      },
+      "obs-rail": {
+        "role": "neutral",
+        "displayName": "Index Rail",
+        "canonical": "#eff2f6",
+        "tonalRamp": ["#ffffff", "#f8fafc", "#eff2f6", "#e2e8f0", "#cbd5e1", "#94a3b8", "#475569", "#0f172a"]
+      },
+      "obs-plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#ffffff", "#f8fafc", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8", "#475569", "#0f172a"]
+      },
+      "model-lightgbm": {
+        "role": "primary",
+        "displayName": "Observatory Cobalt",
+        "canonical": "#0369a1",
+        "tonalRamp": ["#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#0284c7", "#0369a1", "#075985", "#0c4a6e"]
+      },
+      "model-catboost": {
+        "role": "secondary",
+        "displayName": "Spectral Emerald",
+        "canonical": "#047857",
+        "tonalRamp": ["#d1fae5", "#a7f3d0", "#6ee7b7", "#34d399", "#10b981", "#059669", "#047857", "#065f46"]
+      },
+      "model-xgboost": {
+        "role": "secondary",
+        "displayName": "Ochre Amber",
+        "canonical": "#b45309",
+        "tonalRamp": ["#fef3c7", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b", "#d97706", "#b45309", "#92400e"]
+      },
+      "signal-alarm": {
+        "role": "tertiary",
+        "displayName": "Attrition Crimson",
+        "canonical": "#be123c",
+        "tonalRamp": ["#ffe4e6", "#fecdd3", "#fda4af", "#fb7185", "#f43f5e", "#e11d48", "#be123c", "#9f1239"]
+      },
+      "class-enrolled": {
+        "role": "tertiary",
+        "displayName": "Enrolled Violet",
+        "canonical": "#6d28d9",
+        "tonalRamp": ["#f5f3ff", "#ede9fe", "#ddd6fe", "#c4b5fd", "#a78bfa", "#8b5cf6", "#7c3aed", "#6d28d9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Chapter 01 primary thesis heading in Newsreader 500 (zero eyebrow above)." },
+      "headline": { "displayName": "Chapter Headline", "purpose": "Section headings 02–07 in Newsreader 500 with inline monospace chapter number." },
+      "title": { "displayName": "Plate Title", "purpose": "Figure plate and benchmark table titles in IBM Plex Sans 600." },
+      "body": { "displayName": "Body Prose", "purpose": "Editorial narrative in IBM Plex Sans constrained to 66ch reading measure." },
+      "label": { "displayName": "Tabular Label", "purpose": "Numeric readouts, axis ticks, p-values, equations, and figure IDs in IBM Plex Mono." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "state-transition", "value": "150ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Crisp color and active-border swaps on tabs, rail progress, and disclosures." },
+      { "name": "bar-resize", "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Smooth metric bar and ablation width updates honoring prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Segmented Toggle",
+      "kind": "button",
+      "refersTo": "toggle-primary-active",
+      "description": "Primary model and chart view selector tabs.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn ds-seg-btn--active\" type=\"button\">CatBoost</button><button class=\"ds-seg-btn\" type=\"button\">XGBoost</button><button class=\"ds-seg-btn\" type=\"button\">LightGBM</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid var(--obs-rule, #cbd5e1); background: var(--obs-ground, #f7f8fa); padding: 2px; gap: 2px; } .ds-seg-btn { border: none; background: transparent; color: var(--ink-secondary, #475569); padding: 6px 10px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color 150ms ease, background 150ms ease; } .ds-seg-btn:hover { color: var(--ink-bright, #0f172a); } .ds-seg-btn:focus-visible { outline: 2px solid var(--model-lightgbm, #0369a1); outline-offset: 2px; } .ds-seg-btn--active { background: var(--model-lightgbm, #0369a1); color: #ffffff; font-weight: 600; }"
+    },
+    {
+      "name": "Figure Plate",
+      "kind": "card",
+      "refersTo": "figure-plate",
+      "description": "Flat white archival container for all 13 native scientific data visualizations with permalink anchors.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-plate-head\"><span class=\"ds-fig-id\">FIG. 01</span><span class=\"ds-fig-title\">Pairwise Accuracy Differentials &amp; 95% Bootstrap CIs</span></div><div class=\"ds-plate-body\">Native SVG / interactive data viewport</div><figcaption class=\"ds-plate-cap\">B = 10,000 stratified holdout resamples against the ±2.5% operational margin.</figcaption></figure>",
+      "css": ".ds-plate { margin: 0; background: var(--obs-plate, #ffffff); border: 1px solid var(--obs-rule, #cbd5e1); color: var(--ink-primary, #1e293b); font-family: 'IBM Plex Sans', sans-serif; } .ds-plate-head { padding: 14px 20px; border-bottom: 1px solid var(--obs-rule, #cbd5e1); display: flex; align-items: baseline; gap: 10px; } .ds-fig-id { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--model-lightgbm, #0369a1); letter-spacing: 0.06em; } .ds-fig-title { font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink-bright, #0f172a); } .ds-plate-body { padding: 20px; font-size: 13px; color: var(--ink-secondary, #475569); } .ds-plate-cap { padding: 12px 20px; border-top: 1px solid var(--obs-rule, #cbd5e1); background: #f3f5f9; font-size: 12px; color: var(--ink-secondary, #475569); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Archival Scientific Monograph",
+    "overview": "Archival Scientific Monograph is a calm, light-only, English-only scientific publication system engineered for daytime lecture halls, desktop peer review, and archival PDF printing. Every surface is crisp flat paper bounded by 1px hairline rules, paired with Newsreader editorial display type, IBM Plex Sans prose, and IBM Plex Mono tabular numerals.",
+    "keyCharacteristics": [
+      "Light-only archival paper surface hierarchy with zero shadows or blur chrome.",
+      "Deep print-calibrated spectral algorithm inks mapped one-to-one across all 13 native figure plates.",
+      "Exclusive crimson alarm ink reserved solely for critical student attrition blind spots.",
+      "Simultaneous ghost reference curves and tick markers for in-place model comparison.",
+      "Option-free chrome focused directly on data inspection, Ctrl+K quick jump, permalinks, and presentation mode."
+    ],
+    "rules": [
+      {
+        "name": "The Exclusive Crimson Rule",
+        "body": "Attrition Crimson (#be123c) is never used for generic buttons, active tabs, or neutral UI highlights; its appearance always signals an acute dropout or false-negative risk.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Meaning Ink Rule",
+        "body": "Every spectral hue encodes a fixed semantic actor within its visual context—CatBoost is always Emerald, LightGBM is always Cobalt, XGBoost is always Amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Headings carry their own weight without uppercase kicker or eyebrow lines perched above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every metric, table column, axis tick, and confidence interval uses IBM Plex Mono with font-variant-numeric: tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Plate Rule",
+        "body": "Surfaces remain flat matte planes at rest and on hover; never introduce glowing halos, glassmorphism blur, or offset block shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve Attrition Crimson (#be123c) strictly for dropout risk signals and severe false-negative callouts.",
+      "Do rebuild every research visualization natively in SVG or semantic HTML directly from verified extracted data.",
+      "Do keep FigurePlate titles unbroken on their own header row above whitespace-nowrap segmented controls.",
+      "Do keep the interface light-only, English-only, and free of preference switches.",
+      "Do constrain running body copy to 66ch measure and format all numeric readouts in IBM Plex Mono with tabular-nums."
+    ],
+    "donts": [
+      "Don't place uppercase eyebrow or kicker labels above headings.",
+      "Don't add theme toggles, language switches, or global reading-depth/overview toggles.",
+      "Don't add drop shadows, neon glow borders, backdrop-filter glassmorphism, or decorative 3D canvases behind scientific text.",
+      "Don't paste static Python-exported PNG charts or fabricate smoothed curves disconnected from model outputs.",
+      "Don't add thick (> 1px) colored border-left stripes to cards, disclosures, or callouts."
+    ]
+  }
+}

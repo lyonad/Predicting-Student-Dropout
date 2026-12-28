@@ -1,0 +1,16 @@
+{
+  "OS": "Windows 11 (10.0.26300)",
+  "Architecture": "AMD64",
+  "Processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "Python": "3.13.14",
+  "NumPy": "2.2.6",
+  "Pandas": "2.3.3",
+  "scikit-learn": "1.7.2",
+  "XGBoost": "3.1.2",
+  "LightGBM": "4.6.0",
+  "CatBoost": "1.2.8",
+  "Optuna": "4.8.0",
+  "Matplotlib": "3.10.7",
+  "CPU_Model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz (4 physical cores, 8 logical threads)",
+  "RAM": "16.0 GB DDR4"
+}

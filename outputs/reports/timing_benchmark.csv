@@ -1,0 +1,4 @@
+Model,Train_Mean_s,Train_Std_s,Inference_Per_Sample_Mean_ms,Inference_Per_Sample_Std_ms,Batch_Size,N_Reps,N_Warmup
+XGBoost,1.2679,0.1628,0.0072,0.0009,885,10,2
+LightGBM,0.1405,0.0252,0.0049,0.0001,885,10,2
+CatBoost,0.5081,0.0556,0.0026,0.0002,885,10,2

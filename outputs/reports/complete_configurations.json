@@ -1,0 +1,52 @@
+{
+  "XGBoost": {
+    "n_estimators": 751,
+    "max_depth": 5,
+    "learning_rate": 0.0398,
+    "subsample": 0.8247,
+    "colsample_bytree": 0.7377,
+    "min_child_weight": 1,
+    "gamma": 0.8728,
+    "reg_alpha": 0.00215,
+    "reg_lambda": 0.001004,
+    "tree_method": "hist",
+    "booster": "gbtree",
+    "objective": "multi:softprob",
+    "eval_metric": "mlogloss",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "LightGBM": {
+    "n_estimators": 562,
+    "max_depth": 3,
+    "learning_rate": 0.1369,
+    "num_leaves": 285,
+    "subsample": 0.6893,
+    "colsample_bytree": 0.7172,
+    "min_child_samples": 18,
+    "reg_alpha": 8.529e-07,
+    "reg_lambda": 7.407e-05,
+    "boosting_type": "gbdt",
+    "objective": "multiclass",
+    "n_jobs": -1,
+    "random_state": 42,
+    "verbose": -1,
+    "note_on_leaves": "Effective leaves bounded by 2^max_depth = 2^3 = 8 (num_leaves=285 is constrained by depth)"
+  },
+  "CatBoost": {
+    "iterations": 677,
+    "depth": 5,
+    "learning_rate": 0.1134,
+    "l2_leaf_reg": 1.412e-07,
+    "border_count": 136,
+    "bagging_temperature": 0.0746,
+    "random_strength": 2.905e-05,
+    "boosting_type": "Plain",
+    "bootstrap_type": "Bayesian",
+    "loss_function": "MultiClass",
+    "random_seed": 42,
+    "verbose": 0,
+    "thread_count": -1,
+    "categorical_features": "None (all 41 features numeric/continuous)"
+  }
+}
