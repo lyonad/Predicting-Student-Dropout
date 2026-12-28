@@ -60,6 +60,9 @@ Artikel ilmiah dari proyek ini telah resmi terbit (*Open Access*, CC BY 4.0) pad
 │   └── reports/               # Laporan evaluasi, metrik, ablasi, bootstrap CI, & kalibrasi
 ├── archives/                  # Arsip snapshot / zip distribusi (diabaikan git)
 ├── manuscript/                # Naskah ilmiah, cover letter revisi, & laporan publikasi UNNES
+├── DESIGN_SYSTEM.md           # Arsitektur desain, token, aksesibilitas & aturan cetak Beacon
+├── DESIGN_ROADMAP.md          # Evolution Ledger, keputusan Design Council & Maturity Matrix
+├── DESIGN_QA_CHECKLIST.md     # Daftar cek QA permanen (WCAG, print PDF, pointer & build)
 ├── main.py                    # Entry point utama pipeline ML
 ├── requirements.txt           # Dependensi Python
 ├── .editorconfig              # Standarisasi format editor / IDE
@@ -99,6 +102,16 @@ python main.py --skip-tuning
 ```bash
 python main.py --trials 100
 ```
+
+### Menjalankan Aplikasi Web Interaktif Beacon (`web/`)
+
+```bash
+cd web
+npm install
+npm run dev      # http://localhost:3000
+```
+
+Lihat [`web/README.md`](./web/README.md) untuk daftar lengkap bab interaktif, regenerasi data (`python scripts/export_web_data.py`), dan konfigurasi `NEXT_PUBLIC_SITE_URL`.
 
 ---
 

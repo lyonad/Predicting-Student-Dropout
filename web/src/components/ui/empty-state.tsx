@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCcw, SearchX } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, FilterChip } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type EmptyStateProps = {
@@ -45,16 +45,11 @@ export function EmptyState({
 
       {suggestions && suggestions.length > 0 && onSelectSuggestion && (
         <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-          <span className="mr-1 font-mono text-[11px] text-ink-3">Try:</span>
+          <span className="me-1 font-mono text-[11px] text-ink-3">Try:</span>
           {suggestions.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => onSelectSuggestion(s)}
-              className="tactile-press cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1 font-mono text-[11px] text-ink transition-colors hover:border-ink hover:bg-bg-2"
-            >
+            <FilterChip key={s} onClick={() => onSelectSuggestion(s)}>
               {s}
-            </button>
+            </FilterChip>
           ))}
         </div>
       )}
