@@ -16,7 +16,7 @@ import {
   type ModelName,
   type OutcomeClass,
 } from "@/lib/beacon";
-import { CLASS_INK, EASE_EDITORIAL, INK, SURFACE, hexWithAlpha } from "@/lib/tokens";
+import { CLASS_INK, EASE_EDITORIAL, INK, MODEL_INK, SURFACE, hexWithAlpha } from "@/lib/tokens";
 import { CV_FOLDS, RELIABILITY_CURVES, ROC_CURVES } from "@/data/extractedData";
 import { cn } from "@/lib/utils";
 
@@ -743,6 +743,7 @@ function StabilityView({
   onSelect: (m: ModelName) => void;
 }) {
   const [hoverFold, setHoverFold] = useState<number | null>(null);
+  const [focusedModel, setFocusedModel] = useState<ModelName | null>(null);
 
   const W = 620;
   const H = 240;
@@ -812,6 +813,7 @@ function StabilityView({
             const d = CV_FOLDS[m];
             const cy = rowY(i);
             const active = m === model;
+            const isFocused = m === focusedModel;
             const color = MODEL_META[m].color;
             const fMin = Math.min(...d.folds);
             const fMax = Math.max(...d.folds);
@@ -820,9 +822,12 @@ function StabilityView({
                 key={m}
                 role="button"
                 tabIndex={0}
+                aria-pressed={active}
                 aria-label={`Select ${m} (${(d.mean * 100).toFixed(2)}% ± ${(d.std * 100).toFixed(2)}%)`}
                 className="cursor-pointer focus:outline-none"
                 onClick={() => onSelect(m)}
+                onFocus={() => setFocusedModel(m)}
+                onBlur={() => setFocusedModel(null)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
@@ -836,7 +841,9 @@ function StabilityView({
                   width={W - 16}
                   height={48}
                   rx={2}
-                  fill={active ? INK.gridSoft : "transparent"}
+                  fill={active || isFocused ? INK.gridSoft : "transparent"}
+                  stroke={isFocused ? MODEL_INK.CatBoost : "transparent"}
+                  strokeWidth={isFocused ? 2 : 0}
                 />
                 <rect x={16} y={cy - 9} width={7} height={7} fill={color} />
                 <text

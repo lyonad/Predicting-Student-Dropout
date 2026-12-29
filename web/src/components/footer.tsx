@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { BeaconMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { PUBLICATION } from "@/lib/beacon";
@@ -24,8 +25,8 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
-            <a
-              href="#radar"
+            <Link
+              href="/#radar"
               className={buttonClasses({ variant: "ink-primary", size: "md", className: "group" })}
             >
               Return to Risk Radar
@@ -33,7 +34,7 @@ export function Footer() {
                 className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
             <a
               href={PUBLICATION.doiUrl}
               target="_blank"
@@ -69,12 +70,12 @@ export function Footer() {
                 <span className="sr-only"> (opens in new tab)</span>
               </a>{" "}
               <span aria-hidden="true">·</span>{" "}
-              <a
+              <Link
                 className="text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
-                href="#publication"
+                href="/#publication"
               >
                 Cite
-              </a>
+              </Link>
             </p>
           </div>
           <div>
@@ -108,6 +109,31 @@ export function Footer() {
               Tailwind CSS v4, Motion, and D3. All metrics, curves, and 885 holdout probabilities
               are verified directly against trained artifacts.
             </p>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink-border pt-6 font-mono text-[11px] text-ink-fg-muted">
+          <span>
+            Privacy &amp; telemetry: 100% static client-only edition · zero cookies, zero tracking,
+            zero personal data collected.
+          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-6 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+            >
+              Open Access ({PUBLICATION.license})
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <Link
+              href="/#boundaries"
+              className="inline-flex min-h-6 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+            >
+              Scope &amp; terms of use
+            </Link>
           </div>
         </div>
       </div>

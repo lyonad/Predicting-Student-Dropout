@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import { SignalCurves } from "@/components/sections/signal-curves";
 import { CLASSES, CLASS_META, MODELS, MODEL_META, type ModelName } from "@/lib/beacon";
-import { CLASS_INK, EASE_EDITORIAL, INK, SURFACE, hexWithAlpha } from "@/lib/tokens";
+import { CLASS_INK, EASE_EDITORIAL, INK, MODEL_INK, SURFACE, hexWithAlpha } from "@/lib/tokens";
 import {
   BOOTSTRAP_CIS,
   CONFUSION_MATRICES,
@@ -142,6 +142,7 @@ function MetricExplorer({
               <button
                 key={m}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onSelect(m)}
                 className="group block w-full cursor-pointer text-left"
               >
@@ -208,6 +209,7 @@ function OperationalFrontier({
   onSelect: (m: ModelName) => void;
 }) {
   const [hovered, setHovered] = useState<ModelName | null>(null);
+  const [focused, setFocused] = useState<ModelName | null>(null);
 
   const W = 440;
   const H = 224;
@@ -358,7 +360,8 @@ function OperationalFrontier({
               const xHi = x(pt.train + pt.trainSd);
               const yLo = y(Math.max(0, pt.infer - pt.inferSd));
               const yHi = y(pt.infer + pt.inferSd);
-              const isFocus = pt.m === selected || pt.m === hovered;
+              const isFocused = pt.m === focused;
+              const isFocus = pt.m === selected || pt.m === hovered || isFocused;
               const lo = labelOffset[pt.m];
 
               return (
@@ -366,11 +369,14 @@ function OperationalFrontier({
                   key={pt.m}
                   role="button"
                   tabIndex={0}
+                  aria-pressed={pt.m === selected}
                   aria-label={`Select ${pt.m}: train ${pt.train.toFixed(2)}s, inference ${pt.infer.toFixed(4)}ms`}
                   className="cursor-pointer focus:outline-none"
                   onClick={() => onSelect(pt.m)}
                   onPointerEnter={() => setHovered(pt.m)}
                   onPointerLeave={() => setHovered(null)}
+                  onFocus={() => setFocused(pt.m)}
+                  onBlur={() => setFocused(null)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
@@ -378,6 +384,16 @@ function OperationalFrontier({
                     }
                   }}
                 >
+                  {isFocused && (
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={10.5}
+                      fill="none"
+                      stroke={MODEL_INK.CatBoost}
+                      strokeWidth={2}
+                    />
+                  )}
                   <line
                     x1={xLo}
                     x2={xHi}
@@ -853,6 +869,7 @@ function EquivalenceForestSvg({
   }[];
 }) {
   const [hoverRow, setHoverRow] = useState<string | null>(null);
+  const [focusedRow, setFocusedRow] = useState<string | null>(null);
 
   const W = 640;
   const H = 228;
@@ -971,7 +988,8 @@ function EquivalenceForestSvg({
         {rows.map((r, i) => {
           const cy = rowY(i);
           const color = MODEL_META[r.modelA as ModelName].color;
-          const isHover = hoverRow === r.id;
+          const isFocused = focusedRow === r.id;
+          const isHover = hoverRow === r.id || isFocused;
           const xLo = x(r.ciLower);
           const xHi = x(r.ciUpper);
           const xPt = x(r.diff);
@@ -985,8 +1003,8 @@ function EquivalenceForestSvg({
               aria-label={`${r.modelA} versus ${r.modelB}: difference ${r.diff >= 0 ? "+" : ""}${(r.diff * 100).toFixed(2)} percentage points, 95% CI ${(r.ciLower * 100).toFixed(2)}% to +${(r.ciUpper * 100).toFixed(2)}%, McNemar p equals ${r.p.toFixed(3)}`}
               onPointerEnter={() => setHoverRow(r.id)}
               onPointerLeave={() => setHoverRow(null)}
-              onFocus={() => setHoverRow(r.id)}
-              onBlur={() => setHoverRow(null)}
+              onFocus={() => setFocusedRow(r.id)}
+              onBlur={() => setFocusedRow(null)}
               className="cursor-default focus:outline-none"
             >
               <rect
@@ -996,8 +1014,8 @@ function EquivalenceForestSvg({
                 height={40}
                 rx={2}
                 fill={isHover ? INK.gridSoft : "transparent"}
-                stroke={isHover ? INK.guide : "transparent"}
-                strokeWidth={isHover ? 1 : 0}
+                stroke={isFocused ? MODEL_INK.CatBoost : isHover ? INK.guide : "transparent"}
+                strokeWidth={isFocused ? 2 : isHover ? 1 : 0}
               />
 
               <text

@@ -162,6 +162,7 @@ function SliderRow({
         step={step}
         value={value}
         disabled={disabled}
+        aria-valuetext={display}
         onChange={(e) => onChange(Number(e.target.value))}
         className="beacon-range disabled:cursor-not-allowed"
       />
@@ -559,15 +560,17 @@ export function Simulator() {
                     style={{ left: `${m.val}%`, background: m.color }}
                   />
                 ))}
-                <motion.span
+                <motion.div
                   aria-hidden="true"
                   initial={false}
                   animate={{
-                    left: `${Math.min(100, Math.max(0, ratios.overallPassRate * 100))}%`,
+                    x: `${Math.min(100, Math.max(0, ratios.overallPassRate * 100))}%`,
                   }}
                   transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                  className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-xs border-2 border-surface bg-ink"
-                />
+                  className="pointer-events-none absolute inset-0"
+                >
+                  <span className="absolute top-1/2 left-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-xs border-2 border-surface bg-ink" />
+                </motion.div>
               </div>
               <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[11px] tnum">
                 <span className="text-dropout">Dropout avg {dropAvg.toFixed(1)}%</span>

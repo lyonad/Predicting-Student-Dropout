@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PUBLICATION } from "@/lib/beacon";
 import { CLASS_INK, INK, MODEL_INK, SURFACE } from "@/lib/tokens";
-import { CLASS_DISTRIBUTION, MASTER_METRICS } from "@/data/extractedData";
+import { CLASS_DISTRIBUTION, MASTER_METRICS, TIER_EMPIRICAL } from "@/data/extractedData";
 
 export const alt =
   "Beacon | Student Dropout & Academic Success Benchmark (Djuanda & Arifudin, JISI 2026)";
@@ -12,6 +12,12 @@ export default function OpenGraphImage() {
   const cat = MASTER_METRICS.CatBoost;
   const xgb = MASTER_METRICS.XGBoost;
   const fullTotal = CLASS_DISTRIBUTION.full.total;
+  const totalDropouts = TIER_EMPIRICAL.reduce((sum, tier) => sum + tier.dropout, 0);
+  const flaggedDropouts = TIER_EMPIRICAL.filter((tier) => tier.id !== "low_risk").reduce(
+    (sum, tier) => sum + tier.dropout,
+    0,
+  );
+  const capturePct = totalDropouts > 0 ? (flaggedDropouts / totalDropouts) * 100 : 0;
 
   return new ImageResponse(
     (
@@ -134,8 +140,8 @@ export default function OpenGraphImage() {
             },
             {
               label: "TIER 1–3 CAPTURE",
-              value: "87.0%",
-              sub: "247 of 284 holdout dropouts",
+              value: `${capturePct.toFixed(1)}%`,
+              sub: `${flaggedDropouts} of ${totalDropouts} holdout dropouts`,
               color: CLASS_INK.Graduate,
             },
           ].map((k) => (

@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Search, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BeaconMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
@@ -21,6 +23,8 @@ const LINKS = [
 ];
 
 export function Nav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -43,7 +47,9 @@ export function Nav() {
       }
 
       let next = "";
-      if (window.scrollY < 160) {
+      if (!isHome) {
+        next = "";
+      } else if (window.scrollY < 160) {
         next = "";
       } else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
         next = LINKS[LINKS.length - 1].id;
@@ -75,10 +81,11 @@ export function Nav() {
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("hashchange", onScroll);
     };
-  }, []);
+  }, [isHome]);
 
-  // Keyboard chapter stepping: `[` previous chapter, `]` next chapter
+  // Keyboard chapter stepping: `[` previous chapter, `]` next chapter (home route only)
   useEffect(() => {
+    if (!isHome) return;
     const onChapterKey = (e: KeyboardEvent) => {
       if (e.key !== "[" && e.key !== "]") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -112,7 +119,7 @@ export function Nav() {
     };
     window.addEventListener("keydown", onChapterKey);
     return () => window.removeEventListener("keydown", onChapterKey);
-  }, [active]);
+  }, [active, isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -172,23 +179,43 @@ export function Nav() {
         className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
       >
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <a
-            href="#top"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-2"
-            aria-label="Beacon | home"
-          >
-            <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
-            <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
-              Beacon
-            </span>
-            <span
-              className="hidden h-3 w-px bg-line-strong sm:inline-block"
-              aria-hidden="true"
-            />
-            <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
-              JISI 2026 · Portalegre
-            </span>
-          </a>
+          {isHome ? (
+            <a
+              href="#top"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-2"
+              aria-label="Beacon | home"
+            >
+              <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
+              <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
+                Beacon
+              </span>
+              <span
+                className="hidden h-3 w-px bg-line-strong sm:inline-block"
+                aria-hidden="true"
+              />
+              <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
+                JISI 2026 · Portalegre
+              </span>
+            </a>
+          ) : (
+            <Link
+              href="/"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-2"
+              aria-label="Beacon | return to monograph home"
+            >
+              <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
+              <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
+                Beacon
+              </span>
+              <span
+                className="hidden h-3 w-px bg-line-strong sm:inline-block"
+                aria-hidden="true"
+              />
+              <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
+                JISI 2026 · Portalegre
+              </span>
+            </Link>
+          )}
 
           {/* Live chapter indicator on mobile & tablet */}
           {activeLink && (
@@ -201,35 +228,47 @@ export function Nav() {
 
         <ul className="hidden items-center gap-0.5 xl:flex">
           {LINKS.map((l) => {
-            const isActive = active === l.id;
-            return (
-              <li key={l.id} className="relative">
-                <a
-                  href={`#${l.id}`}
-                  aria-current={isActive ? "true" : undefined}
+            const isActive = isHome && active === l.id;
+            const linkClass = cn(
+              "relative inline-flex h-14 items-center gap-1 px-2.5 text-xs whitespace-nowrap transition-colors duration-150",
+              isActive ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
+            );
+            const content = (
+              <>
+                <span
                   className={cn(
-                    "relative inline-flex h-14 items-center gap-1 px-2.5 text-xs whitespace-nowrap transition-colors duration-150",
-                    isActive ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
+                    "font-mono text-[11px] tnum transition-colors",
+                    isActive ? "text-ink" : "text-ink-3",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "font-mono text-[11px] tnum transition-colors",
-                      isActive ? "text-ink" : "text-ink-3",
-                    )}
+                  {l.num}
+                </span>
+                <span>{l.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="beacon-nav-active"
+                    aria-hidden="true"
+                    transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                    className="absolute right-2 bottom-0 left-2 h-[2px] bg-ink"
+                  />
+                )}
+              </>
+            );
+            return (
+              <li key={l.id} className="relative">
+                {isHome ? (
+                  <a
+                    href={`#${l.id}`}
+                    aria-current={isActive ? "true" : undefined}
+                    className={linkClass}
                   >
-                    {l.num}
-                  </span>
-                  <span>{l.label}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="beacon-nav-active"
-                      aria-hidden="true"
-                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                      className="absolute right-2 bottom-0 left-2 h-[2px] bg-ink"
-                    />
-                  )}
-                </a>
+                    {content}
+                  </a>
+                ) : (
+                  <Link href={`/#${l.id}`} className={linkClass}>
+                    {content}
+                  </Link>
+                )}
               </li>
             );
           })}
@@ -293,19 +332,30 @@ export function Nav() {
                     idx === LINKS.length - 1 && LINKS.length % 2 === 1 && "col-span-2 sm:col-span-1",
                   )}
                 >
-                  <a
-                    href={`#${l.id}`}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 px-4 py-3 text-sm transition-colors sm:px-5",
-                      active === l.id
-                        ? "bg-bg-2 font-medium text-ink"
-                        : "text-ink-2 hover:bg-bg-2/45 hover:text-ink",
-                    )}
-                  >
-                    <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
-                    <span>{l.label}</span>
-                  </a>
+                  {isHome ? (
+                    <a
+                      href={`#${l.id}`}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "flex min-h-11 items-center gap-2 px-4 py-3 text-sm transition-colors sm:px-5",
+                        active === l.id
+                          ? "bg-bg-2 font-medium text-ink"
+                          : "text-ink-2 hover:bg-bg-2/45 hover:text-ink",
+                      )}
+                    >
+                      <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
+                      <span>{l.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/#${l.id}`}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-11 items-center gap-2 px-4 py-3 text-sm text-ink-2 transition-colors hover:bg-bg-2/45 hover:text-ink sm:px-5"
+                    >
+                      <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
+                      <span>{l.label}</span>
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

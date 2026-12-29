@@ -13,7 +13,9 @@ import { Playbook } from "@/components/sections/playbook";
 import { Stack } from "@/components/sections/stack";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { CommandPalette } from "@/components/ui/command-palette";
-import { PUBLICATION } from "@/lib/beacon";
+import { PUBLICATION, getSiteUrl } from "@/lib/beacon";
+
+const SITE_URL = getSiteUrl();
 
 const SCHOLARLY_JSON_LD = {
   "@context": "https://schema.org",
@@ -23,12 +25,34 @@ const SCHOLARLY_JSON_LD = {
   description:
     "Extended interactive research companion comparing XGBoost, LightGBM, and CatBoost across 4,424 undergraduate records from the Polytechnic Institute of Portalegre.",
   inLanguage: "en",
+  isAccessibleForFree: true,
   datePublished: PUBLICATION.publishedIso,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/`,
+  },
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "DOI",
+    value: PUBLICATION.doi,
+  },
   sameAs: PUBLICATION.doiUrl,
   url: PUBLICATION.articleUrl,
   license: "https://creativecommons.org/licenses/by/4.0/",
   pageStart: PUBLICATION.firstPage,
   pageEnd: PUBLICATION.lastPage,
+  keywords: [
+    "student dropout prediction",
+    "early warning system",
+    "XGBoost",
+    "LightGBM",
+    "CatBoost",
+    "educational data mining",
+  ],
+  publisher: {
+    "@type": "Organization",
+    name: PUBLICATION.publisher,
+  },
   author: PUBLICATION.authors.map((a) => ({
     "@type": "Person",
     name: a.name,

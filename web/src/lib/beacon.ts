@@ -9,6 +9,19 @@ export type { ModelName, OutcomeClass, SpecimenCategory };
 
 export const BEACON_ACTION_EVENT = "beacon:action";
 export const BEACON_TOAST_EVENT = "beacon:toast";
+const BEACON_PENDING_ACTION_KEY = "beacon:pending-action";
+
+/** Single source of truth for public origin resolution across metadata, robots, and sitemap. */
+export function getSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const fallback = "http://localhost:3000";
+  if (!raw) return fallback;
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return fallback;
+  }
+}
 
 export type BeaconSandboxProfile = {
   sem1Enrolled: number;
@@ -115,6 +128,36 @@ export function onBeaconAction(handler: (action: BeaconAction) => void): () => v
 export function showBeaconToast(payload: BeaconToastPayload): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent<BeaconToastPayload>(BEACON_TOAST_EVENT, { detail: payload }));
+}
+
+/**
+ * Persists a one-shot action across client-side route transitions (e.g. from /404 back to /).
+ * Safe under private browsing or restricted sessionStorage environments.
+ */
+export function queueBeaconAction(action: BeaconAction, toast?: BeaconToastPayload): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(BEACON_PENDING_ACTION_KEY, JSON.stringify({ action, toast }));
+  } catch {
+    // Ignore storage quota / privacy mode errors; hash anchor navigation still succeeds.
+  }
+}
+
+export function consumeQueuedBeaconAction(): {
+  action: BeaconAction;
+  toast?: BeaconToastPayload;
+} | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(BEACON_PENDING_ACTION_KEY);
+    if (!raw) return null;
+    window.sessionStorage.removeItem(BEACON_PENDING_ACTION_KEY);
+    const parsed = JSON.parse(raw) as { action?: BeaconAction; toast?: BeaconToastPayload };
+    if (!parsed?.action || typeof parsed.action.type !== "string") return null;
+    return { action: parsed.action, toast: parsed.toast };
+  } catch {
+    return null;
+  }
 }
 
 export const MODELS: ModelName[] = ["CatBoost", "XGBoost", "LightGBM"];

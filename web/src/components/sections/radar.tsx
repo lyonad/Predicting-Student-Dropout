@@ -612,12 +612,12 @@ function Meter({
           {Math.round(value * 100)}%
         </span>
       </div>
-      <div className="mt-1.5 h-2 bg-bg-2">
+      <div className="mt-1.5 h-2 overflow-hidden bg-bg-2">
         <motion.div
           initial={false}
-          animate={{ width: `${value * 100}%` }}
+          animate={{ scaleX: Math.max(0, Math.min(1, value)) }}
           transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-          className="h-full"
+          className="h-full w-full origin-left"
           style={{ background: color }}
         />
       </div>

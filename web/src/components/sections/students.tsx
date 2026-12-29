@@ -816,6 +816,7 @@ export function Students() {
 
       <div className="mt-4">
         <FigurePlate
+          role="region"
           tabIndex={0}
           onKeyDown={handlePanelKeyDown}
           aria-label="Holdout case browser. Use left and right arrow keys to switch cases."

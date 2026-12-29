@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SURFACE } from "@/lib/tokens";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Interactive GBDT research companion comparing CatBoost, XGBoost, and LightGBM on 4,424 undergraduate records (JISI 2026).",
     start_url: "/",
     display: "browser",
-    background_color: "#f5f2eb",
-    theme_color: "#f5f2eb",
+    background_color: SURFACE.paper,
+    theme_color: SURFACE.paper,
     icons: [
       {
         src: "/icon.svg",

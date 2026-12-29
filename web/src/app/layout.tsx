@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { ToastProvider } from "@/components/ui/toast";
-import { PUBLICATION } from "@/lib/beacon";
+import { getSiteUrl, PUBLICATION } from "@/lib/beacon";
+import { SURFACE } from "@/lib/tokens";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const newsreader = Newsreader({
@@ -14,10 +17,11 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(getSiteUrl()),
   alternates: {
     canonical: "/",
   },
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2eb",
+  themeColor: SURFACE.paper,
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -86,8 +90,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        {children}
-        <ToastProvider />
+        <MotionProvider>
+          {children}
+          <ToastProvider />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Activity, ArrowRight, BookOpen, Compass, Search, User, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -9,6 +10,7 @@ import {
   DOMAIN_COLORS,
   dispatchBeaconAction,
   prettyFeature,
+  queueBeaconAction,
   showBeaconToast,
   type OutcomeClass,
   type SpecimenCategory,
@@ -108,6 +110,8 @@ const ALL_ITEMS: PaletteItem[] = [
 const SUGGESTED_QUERIES = ["H-0808", "tuition", "McNemar", "Vo", "radar"];
 
 export function CommandPalette() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
@@ -220,27 +224,72 @@ export function CommandPalette() {
   const go = (item: PaletteItem) => {
     jumpedRef.current = true;
     setOpen(false);
+    const onHome = pathname === "/";
+
     if (item.group === "Holdout cases" && item.rawId) {
-      dispatchBeaconAction({ type: "select-student", id: item.rawId, category: item.category });
-      showBeaconToast({ message: `Jumped to Student ${item.rawId}`, detail: item.meta });
+      const action = {
+        type: "select-student" as const,
+        id: item.rawId,
+        category: item.category,
+      };
+      const toast = { message: `Jumped to Student ${item.rawId}`, detail: item.meta };
+      if (!onHome) {
+        queueBeaconAction(action, toast);
+        router.push(`/${item.href}`);
+        return;
+      }
+      dispatchBeaconAction(action);
+      showBeaconToast(toast);
       return;
     }
     if (item.group === "Predictive signals" && item.rawFeature) {
-      dispatchBeaconAction({ type: "select-feature", feature: item.rawFeature });
-      showBeaconToast({ message: `Selected signal: ${item.label}`, detail: item.meta });
+      const action = { type: "select-feature" as const, feature: item.rawFeature };
+      const toast = { message: `Selected signal: ${item.label}`, detail: item.meta };
+      if (!onHome) {
+        queueBeaconAction(action, toast);
+        router.push(`/${item.href}`);
+        return;
+      }
+      dispatchBeaconAction(action);
+      showBeaconToast(toast);
       return;
     }
     if (item.group === "References") {
-      dispatchBeaconAction({ type: "open-references", query: item.refQuery });
-      showBeaconToast({ message: `Filtered bibliography for ${item.refQuery ?? "references"}` });
+      const action = { type: "open-references" as const, query: item.refQuery };
+      const toast = {
+        message: `Filtered bibliography for ${item.refQuery ?? "references"}`,
+      };
+      if (!onHome) {
+        queueBeaconAction(action, toast);
+        router.push(`/${item.href}`);
+        return;
+      }
+      dispatchBeaconAction(action);
+      showBeaconToast(toast);
       return;
     }
     if (item.href === "#publication") {
-      dispatchBeaconAction({ type: "open-publication" });
+      const action = { type: "open-publication" as const };
+      if (!onHome) {
+        queueBeaconAction(action);
+        router.push("/#publication");
+        return;
+      }
+      dispatchBeaconAction(action);
       return;
     }
     if (item.href === "#references") {
-      dispatchBeaconAction({ type: "open-references" });
+      const action = { type: "open-references" as const };
+      if (!onHome) {
+        queueBeaconAction(action);
+        router.push("/#references");
+        return;
+      }
+      dispatchBeaconAction(action);
+      return;
+    }
+    if (!onHome) {
+      router.push(`/${item.href}`);
       return;
     }
     const target = document.querySelector(item.href);
@@ -273,6 +322,12 @@ export function CommandPalette() {
       setCursor((c) =>
         flatOrdered.length ? (c - 1 + flatOrdered.length) % flatOrdered.length : 0,
       );
+    } else if (e.key === "Home" && !query && flatOrdered.length > 0) {
+      e.preventDefault();
+      setCursor(0);
+    } else if (e.key === "End" && !query && flatOrdered.length > 0) {
+      e.preventDefault();
+      setCursor(flatOrdered.length - 1);
     } else if (e.key === "Enter" && flatOrdered[safeCursor]) {
       e.preventDefault();
       go(flatOrdered[safeCursor]);
@@ -427,6 +482,9 @@ export function CommandPalette() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] text-ink-3">
+              <span className="sr-only" aria-live="polite" aria-atomic="true">
+                {flatOrdered.length} {flatOrdered.length === 1 ? "result" : "results"} available
+              </span>
               <span>↑↓ navigate · Enter open · [ ] chapters · Esc close</span>
               <span>⌘K · /</span>
             </div>
