@@ -295,13 +295,13 @@ function RocView({ model }: { model: ModelName }) {
               />
               <circle cx={x(enrKneeFpr)} cy={y(enrKneeTpr)} r={3} fill={CLASS_INK.Enrolled} />
               <rect
-                x={x(enrKneeFpr + 0.07) - 3}
-                y={y(enrKneeTpr - 0.13) - 9}
-                width={194}
-                height={15}
+                x={x(enrKneeFpr + 0.07) - 4}
+                y={y(enrKneeTpr - 0.13) - 10}
+                width={198}
+                height={16}
                 rx={2}
                 fill={SURFACE.chart}
-                fillOpacity={0.94}
+                fillOpacity={0.98}
               />
               <text
                 x={x(enrKneeFpr + 0.07)}
@@ -910,9 +910,13 @@ function StabilityView({
                       {isFold && (
                         <text
                           x={x(score)}
-                          y={cy - 13}
+                          y={cy - 16}
                           textAnchor="middle"
                           fill={INK.primary}
+                          stroke={SURFACE.chart}
+                          strokeWidth={3.5}
+                          paintOrder="stroke"
+                          strokeLinejoin="round"
                           className="font-mono text-[10px] font-semibold"
                         >
                           {(score * 100).toFixed(2)}%

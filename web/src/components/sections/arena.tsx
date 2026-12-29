@@ -242,9 +242,9 @@ function OperationalFrontier({
     ModelName,
     { dx: number; dy: number; anchor: "start" | "end"; tag: string }
   > = {
-    LightGBM: { dx: 11, dy: -10, anchor: "start", tag: "Fastest retrain" },
-    CatBoost: { dx: 12, dy: 2, anchor: "start", tag: "Fastest batch scoring" },
-    XGBoost: { dx: -12, dy: 16, anchor: "end", tag: "Peak ROC-AUC" },
+    LightGBM: { dx: 13, dy: -11, anchor: "start", tag: "Fastest retrain" },
+    CatBoost: { dx: 20, dy: -2, anchor: "start", tag: "Fastest batch scoring" },
+    XGBoost: { dx: -12, dy: 18, anchor: "end", tag: "Peak ROC-AUC" },
   };
 
   return (
@@ -344,10 +344,14 @@ function OperationalFrontier({
               strokeOpacity={0.78}
             />
             <text
-              x={(x(lgb.train) + x(cb.train)) / 2 - 22}
-              y={(y(lgb.infer) + y(cb.infer)) / 2 + 21}
+              x={(x(lgb.train) + x(cb.train)) / 2 - 26}
+              y={(y(lgb.infer) + y(cb.infer)) / 2 + 23}
               textAnchor="middle"
               fill={CLASS_INK.Graduate}
+              stroke={SURFACE.chart}
+              strokeWidth={3}
+              paintOrder="stroke"
+              strokeLinejoin="round"
               className="font-mono text-[9.5px] font-semibold uppercase"
             >
               Pareto optimal

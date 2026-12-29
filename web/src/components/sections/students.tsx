@@ -85,6 +85,28 @@ function diagnosticTakeaway(s: Specimen): string {
 /* ------------------------------------------------------------------ */
 /*  Tufte Sem-1 -> Sem-2 Trajectory Slopegraph (0–20 Portuguese scale) */
 /* ------------------------------------------------------------------ */
+function segmentMinClearance(
+  boxLeft: number,
+  boxRight: number,
+  boxY: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): number {
+  const span = bx - ax;
+  if (span <= 0) return Infinity;
+  let minD = Infinity;
+  for (let i = 0; i <= 8; i++) {
+    const px = boxLeft + ((boxRight - boxLeft) * i) / 8;
+    const t = Math.max(0, Math.min(1, (px - ax) / span));
+    const ly = ay + (by - ay) * t;
+    const d = Math.abs(boxY - ly);
+    if (d < minD) minD = d;
+  }
+  return minD;
+}
+
 function TrajectorySlopegraph({
   s,
   compare,
@@ -100,39 +122,18 @@ function TrajectorySlopegraph({
   const cmpAccent = MODEL_INK.CatBoost;
 
   const W = 380;
-  const H = 204;
-  const pad = { top: 28, right: 82, bottom: 26, left: 74 };
+  const H = 214;
+  const pad = { top: 28, right: 86, bottom: 28, left: 72 };
   const x1 = pad.left;
   const x2 = W - pad.right;
-  const y = (g: number) =>
-    pad.top + ((20 - Math.max(0, Math.min(20, g))) / 20) * (H - pad.top - pad.bottom);
+  const plotH = H - pad.top - pad.bottom;
+  const y = (g: number) => pad.top + ((20 - Math.max(0, Math.min(20, g))) / 20) * plotH;
 
   const y1 = y(p.sem1Grade);
   const y2 = y(p.sem2Grade);
   const yPass = y(10);
   const cy1 = compare ? y(compare.profile.sem1Grade) : 0;
   const cy2 = compare ? y(compare.profile.sem2Grade) : 0;
-
-  // Deterministic vertical label separation so overlaid trajectories never collide
-  const closeS2 = compare !== null && Math.abs(cy2 - y2) < 24;
-  const activeS2Above = compare && closeS2 ? y2 <= cy2 : y2 >= pad.top + 18;
-  const activeS2LabelY = activeS2Above ? Math.min(y2, compare && closeS2 ? cy2 : y2) - 11 : Math.max(y2, compare && closeS2 ? cy2 : y2) + 17;
-  const cmpS2LabelY = compare
-    ? closeS2
-      ? activeS2Above
-        ? Math.max(y2, cy2) + 17
-        : Math.min(y2, cy2) - 11
-      : cy2 < pad.top + 18
-        ? cy2 + 16
-        : cy2 - 11
-    : 0;
-  const cmpS1LabelY = compare
-    ? Math.abs(cy1 - y1) < 26
-      ? cy1 <= y1
-        ? Math.min(y1, cy1) - 14
-        : Math.max(y1, cy1) + 22
-      : cy1 + 3
-    : 0;
 
   const cohorts = [
     {
@@ -154,6 +155,103 @@ function TrajectorySlopegraph({
       color: CLASS_INK.Dropout,
     },
   ];
+
+  // Guarantee >= 14px vertical clearance between right-margin cohort average labels
+  const cohortLabelYs = cohorts.map((c) => y(c.g2) + 3);
+  if (cohortLabelYs[1] - cohortLabelYs[0] < 14) {
+    const mid = (cohortLabelYs[0] + cohortLabelYs[1]) / 2;
+    cohortLabelYs[0] = mid - 7.5;
+    cohortLabelYs[1] = mid + 7.5;
+  }
+
+  // Slope-aware & collision-free Sem-2 endpoint label placement (left of x2)
+  const s2BoxL = x2 - 84;
+  const s2BoxR = x2 - 8;
+  const scoreS2Pos = (labelY: number, isCompare: boolean) => {
+    if (labelY < pad.top + 2 || labelY > H - 6) return -1000;
+    const centerY = labelY - 3.5;
+    const dActive = segmentMinClearance(s2BoxL, s2BoxR, centerY, x1, y1, x2, y2);
+    const dCmp = compare
+      ? segmentMinClearance(s2BoxL, s2BoxR, centerY, x1, cy1, x2, cy2)
+      : Infinity;
+    const ownEndpointDist = Math.abs(labelY - (isCompare ? cy2 : y2));
+    // Prefer staying close to own endpoint while staying clear of both trajectory segments
+    return Math.min(dActive, dCmp) * 2 - ownEndpointDist * 0.12;
+  };
+
+  let activeS2LabelY: number;
+  let cmpS2LabelY = 0;
+
+  if (!compare) {
+    const steepDown = y2 - y1 > 12;
+    const aboveY = y2 - 11;
+    const belowY = y2 + 16;
+    const candidates = steepDown ? [belowY, aboveY] : [aboveY, belowY];
+    activeS2LabelY =
+      scoreS2Pos(candidates[0], false) >= scoreS2Pos(candidates[1], false)
+        ? candidates[0]
+        : candidates[1];
+  } else {
+    const aOpts = [y2 - 11, y2 + 16, y2 - 23, y2 + 28];
+    const cOpts = [cy2 - 11, cy2 + 16, cy2 - 23, cy2 + 28];
+    let bestScore = -Infinity;
+    activeS2LabelY = y2 - 11;
+    cmpS2LabelY = cy2 + 16;
+    for (const ay of aOpts) {
+      for (const cyOpt of cOpts) {
+        if (Math.abs(ay - cyOpt) < 14) continue;
+        const sc = scoreS2Pos(ay, false) + scoreS2Pos(cyOpt, true);
+        if (sc > bestScore) {
+          bestScore = sc;
+          activeS2LabelY = ay;
+          cmpS2LabelY = cyOpt;
+        }
+      }
+    }
+  }
+
+  // Left-margin Sem-1 compare label separation (clamped inside viewBox)
+  const cmpS1LabelY = compare
+    ? Math.abs(cy1 - y1) < 26
+      ? cy1 <= y1 || y1 + 22 > H - 6
+        ? Math.max(pad.top + 6, Math.min(y1, cy1) - 14)
+        : Math.min(H - 6, Math.max(y1, cy1) + 22)
+      : Math.max(pad.top + 6, Math.min(H - 6, cy1 + 3))
+    : 0;
+
+  // Dynamically place the "10.0 pass mark" label in the clearest open slot along yPass
+  const passW = 78;
+  const passCandidates = [
+    { cx: (x1 + x2) / 2, baselineY: yPass + 12, pref: 2.0 },
+    { cx: x2 - passW / 2 - 6, baselineY: yPass + 12, pref: 1.2 },
+    { cx: x1 + passW / 2 + 6, baselineY: yPass + 12, pref: 0.8 },
+    { cx: (x1 + x2) / 2, baselineY: yPass - 6, pref: 0.0 },
+    { cx: x1 + passW / 2 + 6, baselineY: yPass - 6, pref: -0.2 },
+  ];
+
+  let passLabel = passCandidates[0];
+  let bestPassScore = -Infinity;
+  for (const cand of passCandidates) {
+    const bL = cand.cx - passW / 2;
+    const bR = cand.cx + passW / 2;
+    const midY = cand.baselineY - 3.5;
+
+    const dActive = segmentMinClearance(bL, bR, midY, x1, y1, x2, y2);
+    const dCmp = compare ? segmentMinClearance(bL, bR, midY, x1, cy1, x2, cy2) : Infinity;
+    const dCohorts = Math.min(
+      ...cohorts.map((c) => segmentMinClearance(bL, bR, midY, x1, y(c.g1), x2, y(c.g2))),
+    );
+    const overlapS2X = bR > s2BoxL - 4;
+    const dS2Active = overlapS2X ? Math.abs(cand.baselineY - activeS2LabelY) : Infinity;
+    const dS2Cmp = compare && overlapS2X ? Math.abs(cand.baselineY - cmpS2LabelY) : Infinity;
+
+    const minPrimary = Math.min(dActive, dCmp, dS2Active, dS2Cmp);
+    const score = Math.min(minPrimary, dCohorts + 4) + Math.min(minPrimary, 16) * 0.5 + cand.pref;
+    if (score > bestPassScore) {
+      bestPassScore = score;
+      passLabel = cand;
+    }
+  }
 
   return (
     <div className="rounded-sm border border-line bg-surface-chart p-3.5">
@@ -199,17 +297,8 @@ function TrajectorySlopegraph({
           stroke={INK.axis}
           strokeDasharray="3 3"
         />
-        <text
-          x={(x1 + x2) / 2}
-          y={yPass - 4}
-          textAnchor="middle"
-          fill={INK.muted}
-          className="font-mono text-[9.5px]"
-        >
-          10.0 pass mark
-        </text>
 
-        {cohorts.map((c) => (
+        {cohorts.map((c, ci) => (
           <g key={c.label}>
             <line
               x1={x1}
@@ -223,7 +312,7 @@ function TrajectorySlopegraph({
             />
             <text
               x={x2 + 9}
-              y={y(c.g2) + 3}
+              y={cohortLabelYs[ci]}
               className="font-mono text-[9.5px]"
               fill={c.color}
               fillOpacity={0.88}
@@ -232,6 +321,28 @@ function TrajectorySlopegraph({
             </text>
           </g>
         ))}
+
+        {/* Collision-free 10.0 pass mark annotation with subtle chart-ground backing */}
+        <g className="pointer-events-none">
+          <rect
+            x={passLabel.cx - passW / 2}
+            y={passLabel.baselineY - 9.5}
+            width={passW}
+            height={12.5}
+            rx={2}
+            fill={SURFACE.chart}
+            fillOpacity={0.94}
+          />
+          <text
+            x={passLabel.cx}
+            y={passLabel.baselineY}
+            textAnchor="middle"
+            fill={INK.muted}
+            className="font-mono text-[9.5px]"
+          >
+            10.0 pass mark
+          </text>
+        </g>
 
         {compare && (
           <g>
@@ -262,6 +373,10 @@ function TrajectorySlopegraph({
               y={cmpS1LabelY}
               textAnchor="end"
               fill={cmpAccent}
+              stroke={SURFACE.chart}
+              strokeWidth={3}
+              paintOrder="stroke"
+              strokeLinejoin="round"
               className="font-mono text-[9.5px] font-semibold"
             >
               {compare.profile.sem1Grade.toFixed(1)}
@@ -271,6 +386,10 @@ function TrajectorySlopegraph({
               y={cmpS2LabelY}
               textAnchor="end"
               fill={cmpAccent}
+              stroke={SURFACE.chart}
+              strokeWidth={3.5}
+              paintOrder="stroke"
+              strokeLinejoin="round"
               className="font-mono text-[9.5px] font-semibold"
             >
               {compare.id} · {compare.profile.sem2Grade.toFixed(1)}
@@ -318,8 +437,12 @@ function TrajectorySlopegraph({
           x={x2 - 8}
           y={activeS2LabelY}
           textAnchor="end"
-          className="font-mono text-[11px] font-semibold"
           fill={accent}
+          stroke={SURFACE.chart}
+          strokeWidth={3.5}
+          paintOrder="stroke"
+          strokeLinejoin="round"
+          className="font-mono text-[11px] font-semibold"
         >
           {p.sem2Grade.toFixed(1)} ({p.sem2Approved}/{p.sem2Enrolled} u)
         </text>
