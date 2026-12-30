@@ -102,10 +102,11 @@ export function SectionBand({
   return (
     <section
       id={id}
+      tabIndex={-1}
       data-tone={tone}
       style={bandStyle}
       className={cn(
-        "section-frame",
+        "section-frame focus:outline-none",
         tone === "vellum" ? "border-y border-line/85 bg-bg-band" : "bg-bg",
         compact ? "py-10 sm:py-14" : RHYTHM_STYLE[rhythm],
         className,

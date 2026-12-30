@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowRight, Check, Copy, RotateCcw, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
@@ -175,6 +175,13 @@ export function Simulator() {
   const [activePreset, setActivePreset] = useState<string>("borderline");
   const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     return onBeaconAction((action) => {
@@ -287,7 +294,8 @@ export function Simulator() {
         detail: `${tierMeta.badge} · Twin ${twin.id}`,
         tone: "success",
       });
-      window.setTimeout(() => setCopiedSummary(false), 1800);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedSummary(false), 1800);
     } catch {
       showBeaconToast({ message: "Clipboard permission unavailable", tone: "error" });
     }
@@ -491,7 +499,7 @@ export function Simulator() {
                     className={cn(
                       "min-h-11 cursor-pointer border-s border-line py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.scholarship
-                        ? "bg-bg-band text-ink"
+                        ? "bg-ink text-bg"
                         : "bg-transparent text-ink-2 hover:text-ink",
                     )}
                   >
@@ -661,9 +669,18 @@ export function Simulator() {
             <p className="mt-4 border-t border-line pt-3 text-sm leading-relaxed text-ink-2">
               {tierMeta.action}
             </p>
-            {ratios.overallPassRate > 0.5 && state.sem2Approved > 0 && state.sem2Grade < 10 && (
-              <Callout tone="enrolled" className="mt-3 py-2 text-xs">
-                Portuguese 0–20 passing mark is 10/20; Tier 3 targets passing grades in 10–12.
+            {ratios.overallPassRate > 0.5 && state.tuitionUpToDate && state.sem2Grade < 10 && (
+              <Callout
+                tone="enrolled"
+                kicker="Out-of-distribution profile"
+                className="mt-3 py-2.5 text-xs"
+              >
+                Portuguese 0–20 passing mark is 10/20, so passing &gt;50% of units while averaging{" "}
+                <strong className="font-semibold text-ink tnum">
+                  {state.sem2Grade.toFixed(1)}/20
+                </strong>{" "}
+                does not occur in the Portalegre holdout split; Tier 3 (10–12/20) falls through to
+                Routine watch. Set Sem-2 grade ≥ 10.0 for an in-distribution counterfactual.
               </Callout>
             )}
           </Card>

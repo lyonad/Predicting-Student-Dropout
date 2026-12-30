@@ -18,7 +18,7 @@ Every number, curve, probability, confusion matrix, correlation value, and stude
 
 - **Framework:** Next.js `16.5.3` (App Router, Turbopack) + React `19.3.1`
 - **Language:** TypeScript (strict mode)
-- **Design System:** Tailwind CSS `v4.3.3` (`@tailwindcss/turbopack`) with a monohue warm-stone archival paper & lithographic print-ink palette (`OKLCH H = 82°–90°`), strict 2-font editorial typography (`Newsreader` display serif + `Geist` UI & tabular numerals; zero monospace clutter), fluid `--text-hero` / `--text-h2` scale, 4-tier Nano/Micro/Meso/Macro spacing, zero em-dash UI/metadata typography (`|` separators throughout), CSS `subgrid`, `@container` queries, CSS logical properties, `@media (hover: hover) and (pointer: fine)`, `@media (prefers-reduced-transparency: reduce)`, `@media (forced-colors: active)`, and a multi-page A4 monograph `@media print` stylesheet. See [`../DESIGN_GUARDRAILS.md`](../DESIGN_GUARDRAILS.md), [`../DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md), [`../DESIGN_ROADMAP.md`](../DESIGN_ROADMAP.md), and [`../DESIGN_QA_CHECKLIST.md`](../DESIGN_QA_CHECKLIST.md).
+- **Design System:** Tailwind CSS `v4.3.3` (`@tailwindcss/turbopack`) with a crisp archival cotton & print-ink palette (`#fafaf8` paper / `#f2f1ed` band / `#111111` ink; `OKLCH H = 85°–95°`), strict 2-font editorial typography (`Newsreader` display serif + `Geist` UI & tabular numerals; zero monospace clutter), open-canvas hairline framing (`0px` sharp geometry), fluid `--text-hero` / `--text-h2` scale, height-calibrated above-the-fold opening spread (`100%` / `125%` / `150%` desktop scaling), 4-tier Nano/Micro/Meso/Macro spacing, zero em-dash UI/metadata typography (`|` separators throughout), CSS `subgrid`, `@container` queries, CSS logical properties, `@media (hover: hover) and (pointer: fine)`, `@media (prefers-reduced-transparency: reduce)`, `@media (forced-colors: active)`, and a multi-page A4 monograph `@media print` stylesheet. See [`../DESIGN_GUARDRAILS.md`](../DESIGN_GUARDRAILS.md), [`../DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md), [`../DESIGN_ROADMAP.md`](../DESIGN_ROADMAP.md), and [`../DESIGN_QA_CHECKLIST.md`](../DESIGN_QA_CHECKLIST.md).
 - **Motion & Data Viz:** `motion` `v15` (GPU-composited transitions respecting `prefers-reduced-motion`), `d3-scale` / `d3-shape` / `d3-array` for interactive SVG plots with color-blindness dual-encoding (line dashes + distinct point marker shapes), and HiDPI HTML5 `<canvas>` (`FlowCanvas` with `IntersectionObserver` + `visibilitychange` pausing & 885-student `CohortRadarCanvas`).
 - **System, Off-Site & Share Routes:** Custom Broadsheet Erratum 404 (`not-found.tsx`), static runtime recovery boundary (`error.tsx`), native `next/og` `1200×630` social share card (`opengraph-image.tsx`), `180×180` iOS `apple-icon.tsx`, dark-adaptive `icon.svg`, `manifest.ts`, `robots.ts`, `sitemap.ts`, and Schema.org `ScholarlyArticle` JSON-LD.
 
@@ -37,7 +37,7 @@ Every number, curve, probability, confusion matrix, correlation value, and stude
 - **§07 Feature Ablation (`#lab` · `Fig. 07` & `Table 03`):** 36-raw vs. 41-engineered toggle with GPU-composited `scaleX` bars and baseline ticks.
 - **§08 Intervention Playbook (`#playbook`):** Inverted dark archival climax banner (`87.0%` Tier 1–3 dropout capture) and 4 subgrid-aligned empirical tier cards.
 - **§09 Methods & Sources (`#stack`, `#publication`, `#references`):** 7-step leak-free protocol (`#protocol`), Optuna TPE JSON config viewer with **Copy JSON**, scope boundaries (`#boundaries`), **Published Version of Record** card with APA/IEEE/BibTeX copy, **1-click `.bib` download**, **Print / A4 PDF**, and searchable 40-reference bibliography.
-- **Global Navigation & Permalinks:** Sticky chapter bar (no scroll progress bar), WAI-ARIA 1.2 Combobox **Quick Index** (`⌘K` / `Ctrl+K` / `/`), global `[` / `]` chapter stepping, and 1-click **figure permalinks** across all 13 primary plates.
+- **Global Navigation & Quick Index:** Minimal sticky header (`Models`, `Interactive`, `Paper`, overlay `Contents` 9-chapter drawer, right-margin scroll side-rail index), WAI-ARIA 1.2 Combobox **Quick Index** (`⌘K` / `Ctrl+K` / `/`), and global `[` / `]` chapter stepping with URL hash sync and keyboard focus management.
 
 ---
 
@@ -86,6 +86,7 @@ Run inside `web/`:
 ```bash
 npm install        # install dependencies
 npm run dev        # start dev server at http://localhost:3000
+npm test           # run unit & data-integrity test suite
 npx tsc --noEmit   # strict TypeScript check
 npm run lint       # run ESLint
 npm run build      # static production build

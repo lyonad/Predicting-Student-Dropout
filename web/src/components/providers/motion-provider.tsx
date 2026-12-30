@@ -19,16 +19,30 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (pathname !== "/") return;
-    const queued = consumeQueuedBeaconAction();
-    if (!queued) return;
+    let cancelled = false;
+    let rafInner = 0;
 
-    const rafId = window.requestAnimationFrame(() => {
-      dispatchBeaconAction(queued.action);
-      if (queued.toast) {
-        showBeaconToast(queued.toast);
-      }
+    // Double-rAF guarantees child sections have mounted their listeners and
+    // prevents React StrictMode's mount/cleanup/remount cycle from dropping
+    // the one-shot sessionStorage payload before dispatch executes.
+    const rafOuter = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      rafInner = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        const queued = consumeQueuedBeaconAction();
+        if (!queued) return;
+        dispatchBeaconAction(queued.action);
+        if (queued.toast) {
+          showBeaconToast(queued.toast);
+        }
+      });
     });
-    return () => window.cancelAnimationFrame(rafId);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafOuter);
+      if (rafInner) window.cancelAnimationFrame(rafInner);
+    };
   }, [pathname]);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

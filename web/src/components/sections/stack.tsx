@@ -101,9 +101,16 @@ const REF_SUGGESTIONS = ["CatBoost", "Optuna", "Vo", "2026"];
 function ConfigPanel() {
   const [m, setM] = useState<ModelName>("CatBoost");
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const rawConfig = COMPLETE_CONFIGS[m];
   const entries = Object.entries(rawConfig).filter(([k]) => k !== "note_on_leaves");
   const note = "note_on_leaves" in rawConfig ? String(rawConfig.note_on_leaves) : null;
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const copyJson = async () => {
     try {
@@ -115,7 +122,8 @@ function ConfigPanel() {
         detail: `${entries.length} Optuna-tuned parameters (JSON)`,
         tone: "success",
       });
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       showBeaconToast({
         message: "Clipboard access blocked",
@@ -248,6 +256,7 @@ function PublicationPanel() {
   const [copied, setCopied] = useState(false);
   const [flash, setFlash] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const off = onBeaconAction((action) => {
@@ -262,6 +271,7 @@ function PublicationPanel() {
     return () => {
       off();
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
 
@@ -276,7 +286,8 @@ function PublicationPanel() {
         detail: `doi:${PUBLICATION.doi}`,
         tone: "success",
       });
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       showBeaconToast({
         message: "Clipboard access blocked",
@@ -496,11 +507,9 @@ function LiteraturePanel() {
   useEffect(() => {
     const off = onBeaconAction((action) => {
       if (action.type !== "open-references") return;
-      if (action.query) {
-        setCat("all");
-        setQuery(action.query);
-        setExpanded(true);
-      }
+      setCat("all");
+      setQuery(action.query ?? "");
+      setExpanded(true);
       setFlash(true);
       if (timerRef.current) window.clearTimeout(timerRef.current);
       timerRef.current = window.setTimeout(() => setFlash(false), 1600);
@@ -572,7 +581,7 @@ function LiteraturePanel() {
           <div className="mt-5">
             <EmptyState
               title="No references match your search"
-              description={`Zero entries found in ${cat === "all" ? "all 40 citations" : cat.toUpperCase()} for “${query}”.`}
+              description={`Zero entries found in ${cat === "all" ? "all 40 citations" : cat.toUpperCase()} for “${query.trim().length > 48 ? `${query.trim().slice(0, 48)}…` : query.trim()}”.`}
               suggestions={REF_SUGGESTIONS}
               onSelectSuggestion={(s) => {
                 setCat("all");

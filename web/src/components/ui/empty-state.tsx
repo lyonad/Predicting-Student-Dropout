@@ -29,14 +29,18 @@ export function EmptyState({
     <div
       role="status"
       className={cn(
-        "flex flex-col items-center justify-center border-y border-dashed border-line-strong bg-transparent px-5 py-9 text-center",
+        "flex min-w-0 max-w-full flex-col items-center justify-center overflow-hidden border-y border-dashed border-line-strong bg-transparent px-5 py-9 text-center",
         className,
       )}
     >
       <EmptyPlateMark className="mb-3" />
-      <p className="text-sm font-medium text-ink">{title}</p>
+      <p className="max-w-full text-sm font-medium break-words [overflow-wrap:anywhere] text-ink">
+        {title}
+      </p>
       {description && (
-        <p className="mt-1 max-w-md text-xs leading-relaxed text-ink-3">{description}</p>
+        <p className="mt-1 max-w-md text-xs leading-relaxed break-words [overflow-wrap:anywhere] text-ink-3">
+          {description}
+        </p>
       )}
 
       {suggestions && suggestions.length > 0 && onSelectSuggestion && (

@@ -537,6 +537,13 @@ function Detail({
   onJumpSpecimen: (id: string, category: SpecimenCategory) => void;
 }) {
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const p = s.profile;
   const trueClass = s.trueClass as OutcomeClass;
   const verdicts = MODELS.map((m) => s.preds[m] === s.trueClass);
@@ -575,7 +582,8 @@ function Detail({
         detail: `${consensusLabel} · Observed ${s.trueClass}`,
         tone: "success",
       });
-      window.setTimeout(() => setCopiedSummary(false), 1800);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedSummary(false), 1800);
     } catch {
       showBeaconToast({ message: "Clipboard permission unavailable", tone: "error" });
     }

@@ -11,16 +11,32 @@ export const BEACON_ACTION_EVENT = "beacon:action";
 export const BEACON_TOAST_EVENT = "beacon:toast";
 const BEACON_PENDING_ACTION_KEY = "beacon:pending-action";
 
+let warnedMissingSiteUrl = false;
+
 /** Single source of truth for public origin resolution across metadata, robots, and sitemap. */
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const fallback = "http://localhost:3000";
-  if (!raw) return fallback;
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return fallback;
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL?.trim(),
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+      : undefined,
+    process.env.VERCEL_URL?.trim() ? `https://${process.env.VERCEL_URL.trim()}` : undefined,
+  ];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    try {
+      return new URL(raw).origin;
+    } catch {
+      // Try next candidate
+    }
   }
+  if (process.env.NODE_ENV === "production" && !warnedMissingSiteUrl) {
+    warnedMissingSiteUrl = true;
+    console.warn(
+      "[Beacon] NEXT_PUBLIC_SITE_URL is unset; canonical, sitemap, and OpenGraph URLs fall back to http://localhost:3000.",
+    );
+  }
+  return "http://localhost:3000";
 }
 
 export type BeaconSandboxProfile = {

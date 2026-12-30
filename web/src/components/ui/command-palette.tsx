@@ -221,6 +221,21 @@ export function CommandPalette() {
     el?.scrollIntoView({ block: "nearest" });
   }, [open, safeCursor]);
 
+  const focusDestination = (selector: string) => {
+    const target = document.querySelector<HTMLElement>(selector);
+    if (!target) return;
+    if (!target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    target.focus({ preventScroll: true });
+  };
+
+  const syncHash = (hash: string) => {
+    if (typeof window !== "undefined" && hash.startsWith("#") && window.location.hash !== hash) {
+      window.history.pushState(null, "", hash);
+    }
+  };
+
   const go = (item: PaletteItem) => {
     jumpedRef.current = true;
     setOpen(false);
@@ -238,8 +253,10 @@ export function CommandPalette() {
         router.push(`/${item.href}`);
         return;
       }
+      syncHash(item.href);
       dispatchBeaconAction(action);
       showBeaconToast(toast);
+      window.requestAnimationFrame(() => focusDestination(item.href));
       return;
     }
     if (item.group === "Predictive signals" && item.rawFeature) {
@@ -250,8 +267,10 @@ export function CommandPalette() {
         router.push(`/${item.href}`);
         return;
       }
+      syncHash(item.href);
       dispatchBeaconAction(action);
       showBeaconToast(toast);
+      window.requestAnimationFrame(() => focusDestination(item.href));
       return;
     }
     if (item.group === "References") {
@@ -264,8 +283,10 @@ export function CommandPalette() {
         router.push(`/${item.href}`);
         return;
       }
+      syncHash(item.href);
       dispatchBeaconAction(action);
       showBeaconToast(toast);
+      window.requestAnimationFrame(() => focusDestination(item.href));
       return;
     }
     if (item.href === "#publication") {
@@ -275,7 +296,9 @@ export function CommandPalette() {
         router.push("/#publication");
         return;
       }
+      syncHash("#publication");
       dispatchBeaconAction(action);
+      window.requestAnimationFrame(() => focusDestination("#publication"));
       return;
     }
     if (item.href === "#references") {
@@ -285,15 +308,21 @@ export function CommandPalette() {
         router.push("/#references");
         return;
       }
+      syncHash("#references");
       dispatchBeaconAction(action);
+      window.requestAnimationFrame(() => focusDestination("#references"));
       return;
     }
     if (!onHome) {
       router.push(`/${item.href}`);
       return;
     }
-    const target = document.querySelector(item.href);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    syncHash(item.href);
+    const target = document.querySelector<HTMLElement>(item.href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.requestAnimationFrame(() => focusDestination(item.href));
+    }
   };
 
   const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -397,7 +426,7 @@ export function CommandPalette() {
               {grouped.length === 0 ? (
                 <div className="p-2">
                   <EmptyState
-                    title={`No matches for “${query}”`}
+                    title={`No matches for “${query.trim().length > 48 ? `${query.trim().slice(0, 48)}…` : query.trim()}”`}
                     description="Search across 9 sections, 16 holdout cases, 41 predictive signals, and 40 peer-reviewed citations."
                     suggestions={SUGGESTED_QUERIES}
                     onSelectSuggestion={(s) => {
@@ -414,67 +443,72 @@ export function CommandPalette() {
                   />
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div role="presentation" className="space-y-3">
                   {grouped.map(({ group, items }) => (
-                    <div key={group} role="group" aria-label={group}>
-                      <div className="px-3 pt-1 pb-1 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase">
+                    <div
+                      key={group}
+                      role="group"
+                      aria-label={group}
+                      className="flex flex-col gap-0.5"
+                    >
+                      <div
+                        role="presentation"
+                        className="px-3 pt-1 pb-1 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink-3 uppercase"
+                      >
                         {group}
                       </div>
-                      <ul className="space-y-0.5">
-                        {items.map(({ item, index }) => {
-                          const active = index === safeCursor;
-                          const Icon =
-                            item.href === "#references" || item.href === "#publication"
-                              ? BookOpen
-                              : item.group === "Sections"
-                                ? Compass
-                                : item.group === "Holdout cases"
-                                  ? User
-                                  : Activity;
-                          return (
-                            <li key={item.id}>
-                              <button
-                                id={`${listboxId}-opt-${item.id}`}
-                                ref={(el) => {
-                                  if (el) itemRefs.current.set(index, el);
-                                  else itemRefs.current.delete(index);
-                                }}
-                                type="button"
-                                role="option"
-                                aria-selected={active}
-                                onPointerEnter={() => setCursor(index)}
-                                onClick={() => go(item)}
-                                className={cn(
-                                  "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-start transition-colors",
-                                  active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/45",
-                                )}
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className="grid h-5 w-5 shrink-0 place-items-center text-ink-3"
-                                  style={item.color ? { color: item.color } : undefined}
-                                >
-                                  <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                  <span className="block truncate text-sm font-medium text-ink">
-                                    {item.label}
-                                  </span>
-                                  <span className="block truncate text-xs text-ink-3">
-                                    {item.meta}
-                                  </span>
-                                </span>
-                                {active && (
-                                  <ArrowRight
-                                    className="h-3.5 w-3.5 shrink-0 text-ink"
-                                    aria-hidden="true"
-                                  />
-                                )}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
+                      {items.map(({ item, index }) => {
+                        const active = index === safeCursor;
+                        const Icon =
+                          item.href === "#references" || item.href === "#publication"
+                            ? BookOpen
+                            : item.group === "Sections"
+                              ? Compass
+                              : item.group === "Holdout cases"
+                                ? User
+                                : Activity;
+                        return (
+                          <button
+                            key={item.id}
+                            id={`${listboxId}-opt-${item.id}`}
+                            ref={(el) => {
+                              if (el) itemRefs.current.set(index, el);
+                              else itemRefs.current.delete(index);
+                            }}
+                            type="button"
+                            role="option"
+                            aria-selected={active}
+                            onPointerEnter={() => setCursor(index)}
+                            onClick={() => go(item)}
+                            className={cn(
+                              "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-start transition-colors",
+                              active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/45",
+                            )}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="grid h-5 w-5 shrink-0 place-items-center text-ink-3"
+                              style={item.color ? { color: item.color } : undefined}
+                            >
+                              <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-medium text-ink">
+                                {item.label}
+                              </span>
+                              <span className="block truncate text-xs text-ink-3">
+                                {item.meta}
+                              </span>
+                            </span>
+                            {active && (
+                              <ArrowRight
+                                className="h-3.5 w-3.5 shrink-0 text-ink"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
                     </div>
                   ))}
                 </div>

@@ -135,10 +135,18 @@ export function Nav() {
             : idx - 1;
 
       if (nextIdx < 0) {
+        if (window.location.hash) window.history.pushState(null, "", "#top");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        const el = document.getElementById(CHAPTERS[nextIdx].id);
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const targetId = CHAPTERS[nextIdx].id;
+        const el = document.getElementById(targetId);
+        if (el) {
+          if (window.location.hash !== `#${targetId}`) {
+            window.history.pushState(null, "", `#${targetId}`);
+          }
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.focus({ preventScroll: true });
+        }
       }
     };
     window.addEventListener("keydown", onChapterKey);

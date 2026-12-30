@@ -77,7 +77,10 @@ function CorrelationHeatmap() {
           </caption>
           <thead>
             <tr>
-              <th scope="col" className="w-[152px] text-start font-mono text-[11px] font-normal text-ink-3">
+              <th
+                scope="col"
+                className="sticky left-0 z-10 w-[152px] bg-surface-chart pe-2 text-start font-mono text-[11px] font-normal text-ink-3"
+              >
                 Feature
               </th>
               {features.map((f, ci) => {
@@ -110,7 +113,7 @@ function CorrelationHeatmap() {
                   <th
                     scope="row"
                     className={cn(
-                      "pe-2 text-start font-sans text-xs whitespace-nowrap transition-colors",
+                      "sticky left-0 z-10 bg-surface-chart pe-2.5 text-start font-sans text-xs whitespace-nowrap transition-colors",
                       rowHit ? "font-semibold text-ink" : "font-medium text-ink-2",
                     )}
                     title={`${prettyFeature(rowF.name)} (r with Target: ${rowF.targetCorr >= 0 ? "+" : ""}${rowF.targetCorr.toFixed(3)})`}
@@ -429,8 +432,8 @@ export function Drivers() {
                         title="No predictive signals match this filter"
                         description={
                           domainFilter
-                            ? `No signals in “${domainFilter}” match “${searchQuery}”.`
-                            : `No signals among the 41 predictors match “${searchQuery}”.`
+                            ? `No signals in “${domainFilter}” match “${searchQuery.trim().length > 48 ? `${searchQuery.trim().slice(0, 48)}…` : searchQuery.trim()}”.`
+                            : `No signals among the 41 predictors match “${searchQuery.trim().length > 48 ? `${searchQuery.trim().slice(0, 48)}…` : searchQuery.trim()}”.`
                         }
                         suggestions={SIGNAL_SUGGESTIONS}
                         onSelectSuggestion={(s) => {

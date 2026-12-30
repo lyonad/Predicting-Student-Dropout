@@ -633,6 +633,13 @@ export function Radar() {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const prep = PREPARED[model];
   const flagged = useMemo(() => {
@@ -665,7 +672,8 @@ export function Radar() {
         detail: `${model} @ P(dropout) ≥ ${t}%`,
         tone: "success",
       });
-      window.setTimeout(() => setCopiedSummary(false), 1800);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedSummary(false), 1800);
     } catch {
       showBeaconToast({ message: "Clipboard permission unavailable", tone: "error" });
     }

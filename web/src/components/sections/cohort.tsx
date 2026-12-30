@@ -182,10 +182,12 @@ const METRICS: Metric[] = [
 
 function Contrast({
   active,
+  locked,
   onHover,
   onToggleLock,
 }: {
   active: OutcomeClass | null;
+  locked: OutcomeClass | null;
   onHover: (cls: OutcomeClass | null) => void;
   onToggleLock: (cls: OutcomeClass) => void;
 }) {
@@ -224,6 +226,7 @@ function Contrast({
                     <button
                       key={cls}
                       type="button"
+                      aria-pressed={locked === cls}
                       onPointerEnter={(e) => {
                         if (e.pointerType !== "touch") onHover(cls);
                       }}
@@ -412,7 +415,12 @@ export function Cohort() {
       </div>
 
       <div className="mt-10">
-        <Contrast active={activeCls} onHover={setHoverCls} onToggleLock={toggleLock} />
+        <Contrast
+          active={activeCls}
+          locked={lockedCls}
+          onHover={setHoverCls}
+          onToggleLock={toggleLock}
+        />
       </div>
     </SectionBand>
   );
