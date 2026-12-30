@@ -282,56 +282,39 @@ footer p {
 }
 
 @utility double-rule {
-  border-top: 2px solid var(--line-ink);
-  box-shadow: inset 0 3px 0 0 var(--band-bg, var(--bg)), inset 0 4px 0 0 var(--line-strong);
+  border-top: 1px solid color-mix(in srgb, var(--line-ink) 85%, transparent);
 }
 
 @utility card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* Contextual material geometry: engraved statistical plates use razor-sharp 0px corners,
-   distinct from 2px interactive controls (Button/FilterChip/Input) and 4px modal overlays. */
+/* Open-canvas editorial figure/table anchor: single top ink hairline + bottom hairline, zero side boxes */
 @utility figure-frame {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--line-ink);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line-ink) 85%, transparent);
+  border-bottom: 1px solid var(--line);
   border-radius: 0;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
   transition: border-color 150ms var(--ease-editorial);
 }
 
 .figure-frame:has(:focus-visible) {
-  border-color: var(--line-strong);
+  border-bottom-color: var(--line-strong);
 }
 
-/* Ownable Archival Broadsheet Specimen motif: whisper-quiet 7px bottom registration ticks
-   reserved strictly for the 3 focal centerpiece plates (Fig. 01, #verdict, 404 destinations). */
+/* Plate registration ticks retired in favor of open-canvas hairline restraint */
 .plate-ticks::before,
 .plate-ticks::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  width: 7px;
-  height: 7px;
-  pointer-events: none;
-  z-index: 2;
-  border-bottom: 1px solid var(--line-strong);
-}
-.plate-ticks::before {
-  inset-inline-start: 4px;
-  border-inline-start: 1px solid var(--line-strong);
-}
-.plate-ticks::after {
-  inset-inline-end: 4px;
-  border-inline-end: 1px solid var(--line-strong);
+  content: none;
 }
 
 /* Earned signature tactile micro-detail: crisp GPU scaleX hairline rule glides on fine-pointer hover */
@@ -667,7 +650,8 @@ input[type="range"].beacon-range:focus-visible {
   .card,
   .figure-frame,
   .ink-climax {
-    border: 1px solid CanvasText;
+    border-top: 1px solid CanvasText;
+    border-bottom: 1px solid CanvasText;
   }
 
   [role="tab"][aria-selected="true"],

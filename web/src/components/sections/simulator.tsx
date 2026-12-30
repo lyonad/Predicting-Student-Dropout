@@ -18,7 +18,7 @@ import {
   showBeaconToast,
   type OutcomeClass,
 } from "@/lib/beacon";
-import { CLASS_INK, EASE_EDITORIAL, MODEL_INK, hexWithAlpha } from "@/lib/tokens";
+import { CLASS_INK, EASE_EDITORIAL, MODEL_INK } from "@/lib/tokens";
 import { COHORT_PROFILE, HOLDOUT_SPECIMENS, TIER_EMPIRICAL } from "@/data/extractedData";
 import { cn } from "@/lib/utils";
 
@@ -359,9 +359,9 @@ export function Simulator() {
         </Button>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-12">
+      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left: tactile inputs | 1:3 Gestalt label-to-track vs row-to-row bonding */}
-        <FigurePlate className="p-4 sm:p-5 lg:col-span-5">
+        <FigurePlate className="py-5 lg:col-span-5">
           <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
             Student profile inputs
           </div>
@@ -436,16 +436,16 @@ export function Simulator() {
             <div className="grid gap-3 border-t border-line pt-5 sm:grid-cols-2">
               <div>
                 <div className="mb-1.5 text-xs text-ink-2">Tuition fees</div>
-                <div className="grid grid-cols-2 gap-0.5 rounded-sm border border-line bg-bg-2 p-0.5">
+                <div className="grid grid-cols-2 border border-line">
                   <button
                     type="button"
                     aria-pressed={state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: true })}
                     className={cn(
-                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       state.tuitionUpToDate
                         ? "bg-graduate text-white"
-                        : "text-ink-2 hover:text-ink",
+                        : "bg-transparent text-ink-2 hover:text-ink",
                     )}
                   >
                     Up to date
@@ -455,10 +455,10 @@ export function Simulator() {
                     aria-pressed={!state.tuitionUpToDate}
                     onClick={() => update({ tuitionUpToDate: false })}
                     className={cn(
-                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer border-s border-line py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.tuitionUpToDate
                         ? "bg-dropout text-white"
-                        : "text-ink-2 hover:text-ink",
+                        : "bg-transparent text-ink-2 hover:text-ink",
                     )}
                   >
                     Overdue
@@ -467,14 +467,16 @@ export function Simulator() {
               </div>
               <div>
                 <div className="mb-1.5 text-xs text-ink-2">Scholarship</div>
-                <div className="grid grid-cols-2 gap-0.5 rounded-sm border border-line bg-bg-2 p-0.5">
+                <div className="grid grid-cols-2 border border-line">
                   <button
                     type="button"
                     aria-pressed={state.scholarship}
                     onClick={() => update({ scholarship: true })}
                     className={cn(
-                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
-                      state.scholarship ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
+                      "min-h-11 cursor-pointer py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      state.scholarship
+                        ? "bg-ink text-bg"
+                        : "bg-transparent text-ink-2 hover:text-ink",
                     )}
                   >
                     Yes
@@ -484,10 +486,10 @@ export function Simulator() {
                     aria-pressed={!state.scholarship}
                     onClick={() => update({ scholarship: false })}
                     className={cn(
-                      "min-h-11 cursor-pointer rounded-xs py-1.5 text-xs font-medium transition-colors sm:min-h-8",
+                      "min-h-11 cursor-pointer border-s border-line py-1.5 text-xs font-medium transition-colors sm:min-h-8",
                       !state.scholarship
-                        ? "border border-line bg-surface text-ink"
-                        : "text-ink-2 hover:text-ink",
+                        ? "bg-bg-band text-ink"
+                        : "bg-transparent text-ink-2 hover:text-ink",
                     )}
                   >
                     No
@@ -499,12 +501,12 @@ export function Simulator() {
         </FigurePlate>
 
         {/* Right: live derived outputs */}
-        <div className="grid gap-5 lg:col-span-7">
-          <Card padding="md" className="@container">
-            <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+        <div className="grid gap-8 lg:col-span-7">
+          <Card padding="md" className="@container border-t-ink/85">
+            <div className="mb-4 font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
               Derived progression ratios (5 engineered features)
             </div>
-            <div className="grid grid-cols-2 gap-2 @md:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-4 @md:grid-cols-5">
               {[
                 { k: "AR₁", v: `${(ratios.ar1 * 100).toFixed(0)}%`, sub: "Sem-1" },
                 { k: "AR₂", v: `${(ratios.ar2 * 100).toFixed(0)}%`, sub: "Sem-2" },
@@ -524,14 +526,21 @@ export function Simulator() {
                 <div
                   key={r.k}
                   className={cn(
-                    "rounded-sm border p-2.5",
+                    "border-t pt-2.5",
                     r.highlight
-                      ? "col-span-2 border-engineered/50 bg-engineered/[0.08] @md:col-span-1"
-                      : "border-line bg-bg/70",
+                      ? "col-span-2 border-t-2 border-engineered @md:col-span-1"
+                      : "border-line",
                   )}
                 >
-                  <div className="font-mono text-[11px] text-ink-3">{r.k}</div>
-                  <div className="font-display mt-1 text-xl font-normal text-ink tnum">{r.v}</div>
+                  <div
+                    className={cn(
+                      "font-mono text-[11px]",
+                      r.highlight ? "font-semibold text-engineered" : "text-ink-3",
+                    )}
+                  >
+                    {r.k}
+                  </div>
+                  <div className="font-display mt-1 text-2xl font-normal text-ink tnum">{r.v}</div>
                   <div className="text-[11px] text-ink-3">{r.sub}</div>
                 </div>
               ))}
@@ -583,11 +592,9 @@ export function Simulator() {
           {/* Assigned empirical tier | primary focal readout */}
           <Card
             padding="lg"
-            className="border-line-strong/80 shadow-sm"
             style={{
-              borderTopWidth: "4px",
+              borderTopWidth: "2px",
               borderTopColor: tierMeta.accent,
-              backgroundImage: `linear-gradient(180deg, ${hexWithAlpha(tierMeta.accent, 0.045)} 0%, transparent 110px)`,
             }}
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -752,18 +759,21 @@ export function Simulator() {
               </tbody>
             </table>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              {MODELS.map((m) => {
+            <div className="mt-4 grid divide-y divide-line border-t border-line pt-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {MODELS.map((m, mi) => {
                 const ok = twin.preds[m] === twin.trueClass;
                 return (
                   <div
                     key={m}
-                    className="flex items-center justify-between rounded-sm border border-line bg-bg/70 px-3 py-2 text-xs"
+                    className={cn(
+                      "flex items-center justify-between py-2 text-xs",
+                      mi === 0 ? "sm:pe-4" : mi === 2 ? "sm:ps-4" : "sm:px-4",
+                    )}
                   >
                     <span className="flex items-center gap-1.5 font-medium text-ink">
                       <span
                         aria-hidden="true"
-                        className="h-2 w-2 rounded-xs"
+                        className="h-1.5 w-1.5"
                         style={{ background: MODEL_META[m].color }}
                       />
                       {m}

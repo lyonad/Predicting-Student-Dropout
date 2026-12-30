@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, FilterChip } from "@/components/ui/button";
-import { Card, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
+import { Card, FigurePlate, SectionBand } from "@/components/ui/card";
 import { CountUp } from "@/components/ui/count-up";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchInput } from "@/components/ui/input";
@@ -70,7 +70,7 @@ function CorrelationHeatmap() {
   /* exception: EX-04 | Dense 12x12 Pearson correlation matrix uses compact tabular cell scale */
   return (
     <div>
-      <div className="scroll-hint-x print-compact-matrix overflow-x-auto rounded-sm border border-line bg-surface-chart p-4">
+      <div className="scroll-hint-x print-compact-matrix overflow-x-auto bg-surface-chart p-3 sm:p-4">
         <table className="min-w-[660px] border-separate border-spacing-1 text-xs">
           <caption className="sr-only">
             Lower-triangular Pearson correlation matrix among the top 12 predictive signals ordered by absolute correlation with outcome
@@ -196,7 +196,7 @@ function CorrelationHeatmap() {
         </table>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 text-xs">
         {active ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-medium text-ink">
@@ -332,20 +332,21 @@ export function Drivers() {
         lead="Academic velocity outweighs demographic background across every architecture. Engineered pass-rate ratios occupy the top two consensus ranks."
       />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
-          <FigurePlate id="fig-06" className="p-4 sm:p-6 lg:p-7">
+          <FigurePlate id="fig-06" className="py-5 sm:py-6">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
               <div>
-                <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
-                  <span aria-live="polite" aria-atomic="true">
-                    {panelTab === "importance"
-                      ? domainFilter
-                        ? `Fig. 06 | ${domainFilter} (${rows.length}/${totalMatching})`
-                        : `Fig. 06 | Showing ${rows.length} of ${totalMatching} signals`
-                      : "Fig. 06 | Top 12 Pearson r matrix"}
-                  </span>
-                  <FigurePermalink anchorId="fig-06" label="Fig. 06" />
+                <div
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase"
+                >
+                  {panelTab === "importance"
+                    ? domainFilter
+                      ? `Fig. 06. ${domainFilter} (${rows.length}/${totalMatching})`
+                      : `Fig. 06. Showing ${rows.length} of ${totalMatching} signals`
+                    : "Fig. 06. Top 12 Pearson r matrix"}
                 </div>
                 <h3 className="font-display mt-1 text-2xl font-normal text-ink">
                   {panelTab === "importance"
@@ -632,7 +633,7 @@ export function Drivers() {
           </FigurePlate>
         </div>
 
-        <div className="space-y-4 lg:col-span-4">
+        <div className="space-y-8 lg:col-span-4">
           <Card padding="lg" className="border-t-2 border-t-graduate">
             <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               <span>Pass-rate contrast</span>

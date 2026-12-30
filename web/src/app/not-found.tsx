@@ -38,10 +38,9 @@ export default function NotFound() {
         id="main-content"
         className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       >
-        <div className="double-rule flex flex-wrap items-baseline justify-between gap-2 pt-3.5 pb-4 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/85 border-b border-line py-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
           <div className="flex items-baseline gap-2.5">
-            <span className="inline-block h-1.5 w-1.5 bg-dropout" aria-hidden="true" />
-            <span className="font-semibold text-ink">Erratum · HTTP 404</span>
+            <span className="font-semibold text-dropout">Erratum · HTTP 404</span>
             <span aria-hidden="true" className="text-ink-3">
               /
             </span>
@@ -50,18 +49,18 @@ export default function NotFound() {
           <span>Beacon Research Companion</span>
         </div>
 
-        {/* exception: EX-07 | Expressive editorial italic erratum 404 plate preserving monograph shell */}
-        <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-end">
+        {/* exception: EX-07 | Broadsheet erratum 404 plate preserving open-canvas monograph shell */}
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <MissingFolioMark className="mb-5" />
-            <h1 className="font-display text-[clamp(2.3rem,4.5vw,3.6rem)] leading-[1.06] font-normal tracking-[-0.025em] text-balance text-ink">
-              This folio is not in the <span className="italic">monograph.</span>
+            <h1 className="font-display text-[clamp(2.2rem,4.2vw,3.4rem)] leading-[1.06] font-medium tracking-[-0.028em] text-balance text-ink">
+              This folio is not in the monograph.
             </h1>
-            <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.65] text-pretty text-ink-2 sm:text-base">
+            <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.66] text-pretty text-ink-2 sm:text-base">
               The route you requested does not exist in this static benchmark edition. Return to
               the main study or jump straight to a section below.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href="/"
                 className={buttonClasses({ variant: "primary", size: "md", className: "group" })}
@@ -76,12 +75,12 @@ export default function NotFound() {
                 href={PUBLICATION.doiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonClasses({ variant: "secondary", size: "md", className: "group" })}
+                className="group inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ink-2 underline decoration-line-strong underline-offset-[5px] transition-colors hover:text-ink hover:decoration-ink sm:min-h-10"
               >
                 Open JISI DOI
                 <span className="sr-only"> (opens in new tab)</span>
                 <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -89,8 +88,8 @@ export default function NotFound() {
           </div>
 
           <div className="lg:col-span-5">
-            <FigurePlate className="plate-ticks">
-              <div className="border-b border-line bg-bg-2/45 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink uppercase">
+            <FigurePlate>
+              <div className="border-b border-line py-2.5 font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
                 Suggested destinations
               </div>
               <ul className="divide-y divide-line">
@@ -99,7 +98,7 @@ export default function NotFound() {
                     {/* exception: EX-06 | Inset focus ring on edge-flush plate link */}
                     <Link
                       href={item.href}
-                      className="group flex items-start justify-between gap-4 px-5 py-4 transition-colors hover:bg-bg-2/45 focus-visible:outline-offset-[-2px]"
+                      className="group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-bg-band/60 focus-visible:outline-offset-[-2px]"
                     >
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-2">

@@ -15,15 +15,15 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
     "border border-ink bg-ink text-bg hover:border-ink-2 hover:bg-ink-2",
   secondary:
-    "border border-line-strong bg-surface text-ink hover:border-ink hover:bg-bg-2",
+    "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-bg-2/60",
   ghost:
-    "border border-transparent bg-transparent text-ink-2 hover:border-line hover:bg-bg-2/70 hover:text-ink",
+    "border border-transparent bg-transparent text-ink-2 hover:text-ink hover:underline underline-offset-4",
   "ink-primary":
     "border border-ink-fg bg-ink-fg text-ink-bg hover:border-ink-fg-2 hover:bg-ink-fg-2",
   "ink-outline":
-    "border border-ink-border-strong bg-ink-surface text-ink-fg hover:border-ink-fg hover:bg-ink-surface-2",
+    "border border-ink-border-strong bg-transparent text-ink-fg hover:border-ink-fg hover:bg-ink-surface-2",
   icon:
-    "grid place-items-center border border-line-strong bg-surface text-ink-2 hover:border-ink hover:bg-bg-2 hover:text-ink",
+    "grid place-items-center border border-line-strong bg-transparent text-ink-2 hover:border-ink hover:text-ink",
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -48,7 +48,7 @@ export function buttonClasses({
   className?: string;
 } = {}): string {
   return cn(
-    "tactile-press inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45",
+    "tactile-press inline-flex shrink-0 cursor-pointer items-center justify-center rounded-none font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45",
     VARIANT_STYLES[variant],
     variant === "icon" ? ICON_SIZE_STYLES[size] : SIZE_STYLES[size],
     className,
@@ -97,14 +97,14 @@ export function FilterChip({
       type={type}
       aria-pressed={active}
       className={cn(
-        "tactile-press inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap transition-colors sm:min-h-8",
+        "tactile-press inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-none border px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap transition-colors sm:min-h-8",
         active
           ? tone === "catboost"
             ? "border-catboost bg-catboost text-white"
             : "border-ink bg-ink text-bg"
           : tone === "catboost"
-            ? "border-catboost/40 bg-catboost/[0.06] text-catboost hover:border-catboost"
-            : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
+            ? "border-catboost/45 bg-transparent text-catboost hover:border-catboost"
+            : "border-line bg-transparent text-ink-2 hover:border-ink hover:text-ink",
         className,
       )}
       {...rest}

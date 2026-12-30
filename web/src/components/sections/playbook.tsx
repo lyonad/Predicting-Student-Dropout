@@ -65,7 +65,7 @@ export function Playbook() {
       />
 
       {/* exception: EX-03 | Inverted dark archival climax plate highlighting 87.0% Tier 1-3 capture */}
-      <div className="ink-climax mt-10 rounded-sm border border-ink-border bg-ink-bg p-5 text-ink-fg shadow-xs sm:p-7 lg:p-8">
+      <div className="ink-climax mt-10 bg-ink-bg px-5 py-6 text-ink-fg sm:px-8 sm:py-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-center">
           <div className="md:col-span-4">
             <div className="font-mono text-[11px] tracking-[0.095em] text-ink-fg-muted uppercase">
@@ -150,7 +150,7 @@ export function Playbook() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {TIER_EMPIRICAL.map((t) => {
           const m = META[t.id];
           const parts = [
@@ -163,7 +163,7 @@ export function Playbook() {
               key={t.id}
               padding="md"
               className="grid h-full grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0"
-              style={{ borderTopWidth: "3px", borderTopColor: m.accent }}
+              style={{ borderTopWidth: "2px", borderTopColor: m.accent }}
             >
               <div>
                 <span

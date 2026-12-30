@@ -27,7 +27,7 @@ export function SectionHeading({
 }: Props) {
   return (
     <header className={cn("w-full", className)}>
-      <div className="double-rule flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 pt-3.5 pb-4 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-ink/85 border-b border-line py-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
         <div className="flex min-w-0 items-baseline gap-2.5">
           <span className="shrink-0 font-semibold whitespace-nowrap text-ink tnum">§ {index}</span>
           <span aria-hidden="true" className="shrink-0 text-ink-3">
@@ -38,22 +38,22 @@ export function SectionHeading({
           </span>
         </div>
         {folio && (
-          <span className="font-mono text-[11px] tracking-[0.075em] text-ink-3 tnum">
+          <span className="font-mono text-[11px] tracking-[0.065em] text-ink-3 tnum">
             {folio}
           </span>
         )}
       </div>
 
-      <div className="mt-3 grid items-start gap-5 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-12 lg:gap-12">
         <div className={lead ? "lg:col-span-7" : "lg:col-span-10"}>
-          <h2 className="font-display font-display-tight text-[length:var(--text-h2)] leading-[1.08] font-normal tracking-[-0.022em] text-balance text-ink">
+          <h2 className="font-display font-display-tight text-[length:var(--text-h2)] leading-[1.07] font-medium tracking-[-0.025em] text-balance text-ink">
             {title}
           </h2>
         </div>
 
         {lead && (
-          <div className="lg:col-span-5 lg:pt-1">
-            <p className="border-line text-[15px] leading-[1.64] text-pretty text-ink-2 sm:text-base lg:border-s lg:ps-6">
+          <div className="lg:col-span-5 lg:pt-1.5">
+            <p className="text-[15px] leading-[1.66] text-pretty text-ink-2 sm:text-[15.5px]">
               {lead}
             </p>
           </div>

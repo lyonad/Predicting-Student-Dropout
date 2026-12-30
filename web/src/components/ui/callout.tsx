@@ -77,7 +77,7 @@ export function Callout({
   return (
     <div
       className={cn(
-        "rounded-e-sm py-3 ps-4 pe-4 text-sm leading-relaxed",
+        "py-2.5 ps-4 pe-3 text-sm leading-relaxed",
         styles.wrap,
         className,
       )}

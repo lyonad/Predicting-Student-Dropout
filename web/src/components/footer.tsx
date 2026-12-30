@@ -15,16 +15,15 @@ export function Footer() {
               <BeaconMark variant="dark" className="h-4 w-4" />
               <span>Colophon · Beacon Research Companion</span>
             </div>
-            <h2 className="font-display font-display-tight text-[clamp(2rem,1.5rem+1.65vw,3rem)] leading-[1.08] font-normal tracking-[-0.022em] text-balance text-ink-fg">
-              Scores flag risk; <span className="italic text-ink-fg-2">advisors</span> change
-              outcomes.
+            <h2 className="font-display font-display-tight text-[clamp(2rem,1.5rem+1.65vw,3rem)] leading-[1.07] font-medium tracking-[-0.025em] text-balance text-ink-fg">
+              Scores flag risk; advisors change outcomes.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-fg-2 sm:text-[15px]">
               Statistical rankings tell institutions where to open a conversation first. Retention
               decisions belong with faculty advisors, counsellors, and students.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-4 lg:justify-end">
             <Link
               href="/#radar"
               className={buttonClasses({ variant: "ink-primary", size: "md", className: "group" })}
@@ -39,12 +38,12 @@ export function Footer() {
               href={PUBLICATION.doiUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClasses({ variant: "ink-outline", size: "md", className: "group" })}
+              className="group inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ink-fg-2 underline decoration-ink-border-strong underline-offset-[5px] transition-colors hover:text-ink-fg hover:decoration-ink-fg sm:min-h-10"
             >
               JISI DOI
               <span className="sr-only"> (opens in new tab)</span>
               <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </a>

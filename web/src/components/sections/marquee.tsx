@@ -33,7 +33,7 @@ export function Marquee() {
   return (
     <section
       aria-label="Top consensus predictive signals"
-      className="mt-4 border-y border-line bg-bg-band py-10 sm:mt-6 sm:py-12 xl:mt-8 xl:py-14"
+      className="border-y border-line bg-bg-band py-12 sm:py-14 xl:py-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3.5 sm:mb-7">

@@ -254,7 +254,7 @@ function TrajectorySlopegraph({
   }
 
   return (
-    <div className="rounded-sm border border-line bg-surface-chart p-3.5">
+    <div className="border-t border-line bg-surface-chart px-3 pt-3 pb-2.5">
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.1em] text-ink-3 uppercase">
         <span>Sem 1 → Sem 2 Grade</span>
         <span className="flex items-center gap-2 tnum">
@@ -495,7 +495,7 @@ function TrajectorySlopegraph({
 
 function ProbBar({ probs }: { probs: readonly number[] }) {
   return (
-    <div className="flex h-7 w-full overflow-hidden rounded-sm border border-line bg-bg-2">
+    <div className="flex h-7 w-full overflow-hidden border border-line bg-bg-2">
       {CLASSES.map((c, i) => (
         <motion.div
           key={c}
@@ -613,7 +613,7 @@ function Detail({
               id="compare-student-select"
               value={compareSpecimen ? compareSpecimen.id : ""}
               onChange={(e) => onChangeCompareId(e.target.value)}
-              className="min-h-11 w-full max-w-full cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:w-auto sm:py-1 sm:text-[11px]"
+              className="min-h-11 w-full max-w-full cursor-pointer border border-line-strong bg-transparent px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:w-auto sm:py-1 sm:text-[11px]"
             >
               <option value="">Compare slope…</option>
               {UNIQUE_SPECIMENS.filter((x) => x.id !== s.id).map((x) => (
@@ -689,7 +689,7 @@ function Detail({
           onClearCompare={() => onChangeCompareId("")}
         />
 
-        <div className="flex flex-col justify-between rounded-sm border border-line bg-bg/60 p-4">
+        <div className="flex flex-col justify-between border-t border-line pt-3.5">
           <div className="border-b border-line pb-3.5">
             <div className="flex items-baseline justify-between text-xs">
               <span className="font-mono text-[11px] tracking-[0.11em] text-ink-3 uppercase">
@@ -948,7 +948,7 @@ export function Students() {
             flash && "ring-2 ring-catboost/60",
           )}
         >
-          <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-line bg-bg-2/45 p-3 lg:flex-col lg:overflow-visible lg:border-e lg:border-b-0">
+          <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto border-b border-line py-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:divide-y lg:divide-line/70 lg:border-e lg:border-b-0 lg:pe-4">
             {list.map((s) => {
               const active = s.id === current.id;
               const color = CLASS_META[s.trueClass as OutcomeClass].color;
@@ -961,10 +961,10 @@ export function Students() {
                   aria-pressed={active}
                   onClick={() => setSel(s.id)}
                   className={cn(
-                    "flex shrink-0 snap-start cursor-pointer items-center justify-between gap-3 rounded-sm border px-3 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px]",
+                    "flex shrink-0 snap-start cursor-pointer items-center justify-between gap-3 border-s-2 px-3 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px]",
                     active
-                      ? "border-ink bg-surface text-ink shadow-xs"
-                      : "border-transparent text-ink-2 hover:bg-surface/80",
+                      ? "border-s-ink bg-bg/70 text-ink"
+                      : "border-s-transparent text-ink-2 hover:bg-bg/40 hover:text-ink",
                   )}
                 >
                   <span className="flex items-center gap-2.5">
@@ -1000,7 +1000,7 @@ export function Students() {
             })}
           </div>
 
-          <div className="@container p-4 sm:p-6 lg:p-7">
+          <div className="@container py-5 lg:py-6 lg:ps-7">
             <AnimatePresence mode="wait">
               <Detail
                 s={current}

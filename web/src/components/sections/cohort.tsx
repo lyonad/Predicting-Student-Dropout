@@ -62,7 +62,7 @@ function Waffle({
                 if (e.pointerType !== "touch") onHover(c);
               }}
               onClick={() => onToggleLock(c)}
-              className="block aspect-square cursor-pointer rounded-xs transition-[opacity,transform] duration-150 ease-out"
+              className="block aspect-square cursor-pointer transition-[opacity,transform] duration-150 ease-out"
               style={{
                 background: CLASS_META[c].color,
                 opacity: dimmed ? 0.14 : 1,
@@ -104,7 +104,7 @@ function Waffle({
               >
                 <span
                   aria-hidden="true"
-                  className="h-3 w-3 shrink-0 rounded-xs"
+                  className="h-2.5 w-2.5 shrink-0"
                   style={{ background: meta.color }}
                 />
                 <span className="flex-1">
@@ -208,10 +208,10 @@ function Contrast({
           const cellBorder = cn(
             mi < 2 && "border-b border-line",
             mi === 2 && "border-b border-line sm:border-b-0",
-            mi % 2 === 0 && "sm:border-e sm:border-line",
+            mi % 2 === 0 ? "sm:border-e sm:border-line sm:pe-7" : "sm:ps-7",
           );
           return (
-            <div key={m.label} className={cn("p-5 sm:p-7", cellBorder)}>
+            <div key={m.label} className={cn("py-5 sm:py-6", cellBorder)}>
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-medium text-ink">{m.label}</h3>
                 <span className="font-mono text-[11px] text-ink-3 tnum">{m.deltaTag}</span>
@@ -231,7 +231,7 @@ function Contrast({
                       onBlur={() => onHover(null)}
                       onClick={() => onToggleLock(cls)}
                       className={cn(
-                        "block min-h-11 w-full cursor-pointer rounded-sm px-1.5 py-2 text-start transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
+                        "block min-h-11 w-full cursor-pointer px-1.5 py-2 text-start transition-[opacity,background-color] duration-150 sm:min-h-0 sm:py-1.5",
                         isFocused && "bg-bg-2/80",
                         isDimmed && "opacity-30",
                       )}
@@ -297,7 +297,7 @@ export function Cohort() {
         lead="Polytechnic Institute of Portalegre (Portugal): 4,424 undergraduates across 17 degree programmes, split 80/20 stratified before any feature generation."
       />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <FigurePlate className="h-full">
             <FigureHeader
@@ -306,7 +306,7 @@ export function Cohort() {
               title="Outcome mix per 100 students"
               meta={activeCls ? CLASS_META[activeCls].label : "100-student unit grid"}
             />
-            <div className="p-5 sm:p-7">
+            <div className="py-6">
               <Waffle
                 active={activeCls}
                 locked={lockedCls}
@@ -318,7 +318,7 @@ export function Cohort() {
         </div>
 
         <div className="lg:col-span-5">
-          <Card padding="lg" className="flex h-full flex-col justify-between">
+          <Card padding="lg" className="flex h-full flex-col justify-between border-t-ink/85">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
@@ -411,7 +411,7 @@ export function Cohort() {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-10">
         <Contrast active={activeCls} onHover={setHoverCls} onToggleLock={toggleLock} />
       </div>
     </SectionBand>

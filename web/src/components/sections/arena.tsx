@@ -4,7 +4,7 @@ import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { Callout } from "@/components/ui/callout";
-import { Card, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
+import { Card, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import { SignalCurves } from "@/components/sections/signal-curves";
@@ -29,7 +29,7 @@ function ModelPillSwitcher({
   onSelect: (m: ModelName) => void;
 }) {
   return (
-    <div className="flex items-center gap-0.5 rounded-sm border border-line bg-bg-2/80 p-0.5">
+    <div className="flex items-center gap-3">
       {MODELS.map((m) => {
         const active = m === model;
         return (
@@ -39,22 +39,15 @@ function ModelPillSwitcher({
             aria-pressed={active}
             onClick={() => onSelect(m)}
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-medium transition-colors sm:min-h-7 sm:px-2",
-              active ? "bg-ink text-bg" : "text-ink-3 hover:text-ink",
+              "inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium underline-offset-4 transition-colors sm:min-h-7",
+              active ? "text-ink underline" : "text-ink-3 hover:text-ink",
             )}
           >
             <span
               aria-hidden="true"
-              className={cn(
-                "inline-flex shrink-0 items-center justify-center rounded-xs",
-                active && "bg-surface p-[1.5px]",
-              )}
-            >
-              <span
-                className="block h-1.5 w-1.5 rounded-xs"
-                style={{ background: MODEL_META[m].color }}
-              />
-            </span>
+              className="block h-1.5 w-1.5 shrink-0"
+              style={{ background: MODEL_META[m].color }}
+            />
             {m === "CatBoost" ? "CB" : m === "XGBoost" ? "XGB" : "LGB"}
           </button>
         );
@@ -118,13 +111,13 @@ function MetricExplorer({
             <span>Zoom axis</span>
             <span
               className={cn(
-                "relative h-5 w-9 rounded-sm border transition-colors duration-150",
+                "relative h-5 w-9 border transition-colors duration-150",
                 zoom ? "border-ink bg-ink" : "border-line-strong bg-bg-2",
               )}
             >
               <span
                 className={cn(
-                  "absolute top-0.5 left-0.5 h-3.5 w-3.5 rounded-xs transition-transform duration-150",
+                  "absolute top-0.5 left-0.5 h-3.5 w-3.5 transition-transform duration-150",
                   zoom ? "translate-x-4 bg-bg" : "bg-ink-2",
                 )}
               />
@@ -259,7 +252,7 @@ function OperationalFrontier({
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-sm border border-line bg-surface-chart p-2">
+        <div className="overflow-hidden bg-surface-chart p-2">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"
@@ -593,17 +586,14 @@ function Confusion({
   /* exception: EX-04 | Dense analytical confusion matrix uses compact tabular grid scale */
   return (
     <FigurePlate id="fig-03" className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
-          Fig. 03 | Confusion matrix ({model})
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-2.5">
+        <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
+          Fig. 03. <span className="font-normal text-ink-2 normal-case tracking-normal">Confusion matrix ({model})</span>
         </span>
-        <div className="flex items-center gap-1.5">
-          <ModelPillSwitcher model={model} onSelect={onSelect} />
-          <FigurePermalink anchorId="fig-03" label="Fig. 03" />
-        </div>
+        <ModelPillSwitcher model={model} onSelect={onSelect} />
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="py-5">
         <div className="grid grid-cols-[auto_1fr] gap-x-2">
           <div />
           <div className="mb-1.5 grid grid-cols-3 gap-1.5 text-center font-mono text-[11px] text-ink-3">
@@ -651,7 +641,7 @@ function Confusion({
                       setPinnedCell((cur) => (cur?.[0] === r && cur?.[1] === c ? null : [r, c]))
                     }
                     className={cn(
-                      "relative flex min-h-[78px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm border px-1 py-1.5 transition-colors duration-150 sm:aspect-square sm:min-h-0",
+                      "relative flex min-h-[78px] cursor-pointer flex-col items-center justify-center gap-0.5 border px-1 py-1.5 transition-colors duration-150 sm:aspect-square sm:min-h-0",
                       isActive && "z-10 ring-2 ring-ink",
                     )}
                     style={{
@@ -688,7 +678,7 @@ function Confusion({
         {info ? (
           <div
             className={cn(
-              "mt-4 flex items-start justify-between gap-3 rounded-sm border p-3 text-xs leading-relaxed text-ink-2",
+              "mt-4 flex items-start justify-between gap-3 border-s-2 py-2 ps-3.5 pe-2 text-xs leading-relaxed text-ink-2",
               info.tone,
             )}
           >
@@ -709,7 +699,7 @@ function Confusion({
             )}
           </div>
         ) : (
-          <div className="mt-4 rounded-sm border border-dropout/35 bg-dropout/[0.06] p-3 text-xs leading-relaxed text-ink-2">
+          <div className="mt-4 border-s-2 border-dropout bg-dropout/[0.045] py-2 ps-3.5 pe-2 text-xs leading-relaxed text-ink-2">
             <span className="font-semibold text-dropout tnum">
               {cm.dropoutAsGraduateCount}/{cm.dropoutSupport} dropouts ({(miss * 100).toFixed(2)}%)
             </span>{" "}
@@ -734,17 +724,14 @@ function PerClass({
   const pc = MASTER_METRICS[model].perClass;
   return (
     <FigurePlate id="table-02" className="h-full">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
-          Table 02 | Per-class holdout performance ({model})
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-2.5">
+        <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
+          Table 02. <span className="font-normal text-ink-2 normal-case tracking-normal">Per-class holdout performance ({model})</span>
         </span>
-        <div className="flex items-center gap-1.5">
-          <ModelPillSwitcher model={model} onSelect={onSelect} />
-          <FigurePermalink anchorId="table-02" label="Table 02" />
-        </div>
+        <ModelPillSwitcher model={model} onSelect={onSelect} />
       </div>
 
-      <div className="p-4 sm:p-6 lg:p-7">
+      <div className="py-5 sm:py-6">
         <h3 className="font-display text-2xl font-normal tracking-[-0.015em] text-ink">
           Strong at the extremes; <span className="italic text-enrolled">ambiguous</span> in the
           middle.
@@ -889,7 +876,7 @@ function EquivalenceForestSvg({
   const ticks = [-0.04, -0.025, 0, 0.025, 0.04];
 
   return (
-    <div className="overflow-hidden rounded-sm border border-line bg-surface p-3">
+    <div className="overflow-hidden bg-surface p-3">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full select-none"
@@ -1128,18 +1115,17 @@ function Verdict() {
     [],
   );
 
-  /* exception: EX-02 | Archival Thesis Plate (warm parchment ground, double-rule, mounted SVG mat, dark takeaway) breaking §03 Arena monotony */
+  /* exception: EX-02 | Archival Thesis Plate (vellum ground, crisp top ink rule, dark takeaway) breaking §03 Arena monotony */
   return (
     <FigurePlate
       id="verdict"
-      className="double-rule plate-ticks border-t-0 bg-surface-chart p-4 sm:p-6 lg:p-8"
-      style={{ "--band-bg": "var(--surface-chart)" } as React.CSSProperties}
+      className="border-t-2 border-t-ink bg-bg-band px-5 py-6 sm:px-8 sm:py-8"
+      style={{ "--band-bg": "var(--bg-band)" } as React.CSSProperties}
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
-            <span>Statistical verdict · N&nbsp;=&nbsp;885 · B&nbsp;=&nbsp;10,000 resamples</span>
-            <FigurePermalink anchorId="verdict" label="Statistical Verdict" />
+          <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+            Statistical verdict · N&nbsp;=&nbsp;885 · B&nbsp;=&nbsp;10,000 resamples
           </div>
           <h3 className="font-display font-display-tight mt-1.5 text-[clamp(1.65rem,1.25rem+1.1vw,2.2rem)] leading-[1.1] font-normal tracking-[-0.02em] text-ink">
             No statistically detectable <span className="italic">winner</span> across architectures.
@@ -1211,21 +1197,21 @@ function Verdict() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-1.5 text-center font-mono text-xs tnum">
-                    <div className="rounded-xs border border-graduate/30 bg-graduate/[0.08] p-2.5">
+                    <div className="border border-graduate/30 bg-graduate/[0.08] p-2.5">
                       <div className="text-[11px] text-ink-3">Both right (a)</div>
                       <div className="mt-0.5 text-base font-semibold text-graduate">
                         {pair.bothCorrect}
                       </div>
                     </div>
-                    <div className="rounded-xs border border-line bg-bg/70 p-2.5">
+                    <div className="border border-line bg-surface/80 p-2.5">
                       <div className="text-[11px] text-ink-3">{pair.modelA} only (b)</div>
                       <div className="mt-0.5 text-base font-semibold text-ink">{pair.aOnly}</div>
                     </div>
-                    <div className="rounded-xs border border-line bg-bg/70 p-2.5">
+                    <div className="border border-line bg-surface/80 p-2.5">
                       <div className="text-[11px] text-ink-3">{pair.modelB} only (c)</div>
                       <div className="mt-0.5 text-base font-semibold text-ink">{pair.bOnly}</div>
                     </div>
-                    <div className="rounded-xs border border-dropout/30 bg-dropout/[0.07] p-2.5">
+                    <div className="border border-dropout/30 bg-dropout/[0.07] p-2.5">
                       <div className="text-[11px] text-ink-3">Both wrong (d)</div>
                       <div className="mt-0.5 text-base font-semibold text-dropout">
                         {pair.bothIncorrect}
@@ -1353,8 +1339,8 @@ export function Arena() {
         lead="Tuned via Optuna TPE on identical 41-feature inputs and stratified folds, comparing holdout accuracy, ranking, calibration, and runtime."
       />
 
-      {/* Single-column through 768px tablet, 3-column CSS Subgrid from 1024px+ with locked baselines */}
-      <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {/* Single-column through 768px tablet, 3-column CSS Subgrid from 1024px+ with open top-ruled columns */}
+      <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3 lg:gap-9">
         {MODELS.map((m) => {
           const meta = MODEL_META[m];
           const active = m === selected;
@@ -1365,12 +1351,12 @@ export function Arena() {
               onClick={() => setSelected(m)}
               aria-pressed={active}
               className={cn(
-                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] p-5 text-start lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
+                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] px-3 py-5 text-start transition-colors lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
                 active
-                  ? "border-ink bg-surface ring-1 ring-ink/15"
-                  : "hover:border-line-strong hover:bg-surface/80",
+                  ? "border-b-ink bg-bg-band/60"
+                  : "hover:bg-bg-band/30",
               )}
-              style={{ borderTopWidth: "3px", borderTopColor: meta.color }}
+              style={{ borderTopWidth: "2px", borderTopColor: meta.color }}
             >
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -1408,7 +1394,7 @@ export function Arena() {
         })}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <MetricExplorer selected={selected} onSelect={setSelected} />
         </div>
@@ -1417,7 +1403,7 @@ export function Arena() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Confusion model={selected} onSelect={setSelected} />
         </div>
@@ -1426,11 +1412,11 @@ export function Arena() {
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-10">
         <SignalCurves model={selected} onSelect={setSelected} />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-10">
         <Verdict />
       </div>
     </SectionBand>

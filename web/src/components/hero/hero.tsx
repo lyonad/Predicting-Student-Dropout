@@ -3,7 +3,6 @@
 import { ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FlowCanvas } from "@/components/hero/flow-canvas";
-import { FigurePermalink } from "@/components/ui/card";
 import { CLASS_META, PUBLICATION, type OutcomeClass } from "@/lib/beacon";
 import { CLASS_DISTRIBUTION, COHORT_PROFILE, MASTER_METRICS } from "@/data/extractedData";
 import { cn } from "@/lib/utils";
@@ -122,7 +121,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1280px] px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:px-8 lg:pt-6 lg:pb-11 xl:pt-7 xl:pb-12"
+      className="mx-auto flex max-w-[1280px] flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0"
     >
       {/* Classic publication folio masthead (crisp hairline rules, generous spacing) */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink/85 border-b border-line py-2 font-mono text-[11px] tracking-[0.065em] text-ink-3 uppercase">
@@ -157,8 +156,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* exception: EX-01 | Asymmetric 42/58 open-canvas spread balanced across 100%, 125%, 150% & mobile */}
-      <div className="grid items-start gap-7 pt-5 sm:gap-8 sm:pt-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-7 xl:gap-14 xl:pt-9">
+      {/* exception: EX-01 | Asymmetric 42/58 open-canvas spread vertically centered inside the first viewport */}
+      <div className="my-auto grid items-start gap-7 py-6 sm:gap-8 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-6 xl:gap-14 xl:py-8">
         {/* Left editorial column (5 cols) */}
         <div className="lg:col-span-5">
           <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.04] font-medium tracking-[-0.028em] text-balance text-ink">
@@ -266,11 +265,10 @@ export function Hero() {
                   aria-hidden="true"
                 />
               </button>
-              <FigurePermalink anchorId="fig-01" label="Fig. 1" />
             </div>
           </div>
 
-          <div className="relative mt-1.5 h-[228px] w-full sm:h-[268px] lg:h-[282px] xl:h-[304px]">
+          <div className="relative mt-1.5 h-[228px] w-full sm:h-[268px] lg:h-[286px] xl:h-[320px] 2xl:h-[344px]">
             <FlowCanvas
               className="block h-full w-full"
               activeClass={activeCls}
@@ -373,8 +371,8 @@ export function Hero() {
         </figure>
       </div>
 
-      {/* Borderless 4-KPI typographic band: hairline top/bottom rules only, zero dots or vertical dividers */}
-      <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-ink/85 border-b border-line py-5 sm:mt-9 sm:gap-x-8 sm:py-5 lg:mt-9 lg:grid-cols-4 lg:gap-x-8 xl:mt-11 xl:gap-x-10 xl:py-6">
+      {/* Borderless 4-KPI typographic band anchored cleanly to the bottom of the opening viewport */}
+      <dl className="mt-2 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-ink/85 border-b border-line py-5 sm:gap-x-8 lg:mt-0 lg:grid-cols-4 lg:gap-x-8 xl:gap-x-10 xl:py-6">
         {ledger.map((item) => (
           <div key={item.label} className="min-w-0">
             <a href={item.href} className="group block">

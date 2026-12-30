@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, FilterChip } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
+import { FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import { CLASS_META, MODELS, MODEL_META, showBeaconToast, type ModelName } from "@/lib/beacon";
@@ -152,7 +152,7 @@ function TradeoffCurve({
   };
 
   return (
-    <div className="mt-4 overflow-hidden rounded-sm border border-line bg-surface-chart px-3 pt-2.5 pb-2">
+    <div className="mt-4 overflow-hidden bg-surface-chart px-3 pt-2.5 pb-2">
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px]">
         <div className="flex flex-wrap items-center gap-3.5 font-mono tnum">
           <span className="flex items-center gap-1.5 text-dropout">
@@ -524,7 +524,7 @@ function CohortRadarCanvas({
   return (
     <div
       ref={wrapRef}
-      className="relative w-full overflow-hidden rounded-sm border border-line bg-surface-chart"
+      className="relative w-full overflow-hidden bg-surface-chart"
     >
       <canvas
         ref={canvasRef}
@@ -556,7 +556,7 @@ function CohortRadarCanvas({
       {hoverIdx !== null && tipPos !== null && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute z-20 hidden rounded-sm border border-ink bg-surface/96 px-2.5 py-1.5 font-mono text-[11px] shadow-md sm:block"
+          className="pointer-events-none absolute z-20 hidden border border-ink bg-surface px-2.5 py-1.5 font-mono text-[11px] sm:block"
           style={{
             left: Math.min(Math.max(8, tipPos.x + 14), Math.max(8, tipPos.w - 220)),
             top: tipPos.y > 76 ? tipPos.y - 64 : tipPos.y + 14,
@@ -719,14 +719,11 @@ export function Radar() {
       />
 
       <div className="mt-10">
-        <FigurePlate id="fig-05" className="p-4 sm:p-6 lg:p-7">
+        <FigurePlate id="fig-05" className="py-5 sm:py-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-            <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
-                Fig. 05 | Holdout risk ranking (N = {TOTAL})
-              </span>
-              <FigurePermalink anchorId="fig-05" label="Fig. 05" />
-            </div>
+            <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
+              Fig. 05. <span className="font-normal text-ink-2 normal-case tracking-normal">Holdout risk ranking (N = {TOTAL})</span>
+            </span>
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="ghost"
@@ -844,7 +841,7 @@ export function Radar() {
                 onSelectIdx={setPinnedIdx}
               />
 
-              <div className="mt-2.5 flex min-h-[40px] flex-wrap items-center justify-between gap-2 rounded-sm border border-line bg-bg/70 px-3.5 py-2 text-xs">
+              <div className="mt-2.5 flex min-h-[34px] flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5 text-xs">
                 {activeIdx !== null ? (
                   <>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tnum">
@@ -919,9 +916,9 @@ export function Radar() {
               </div>
             </div>
 
-            <div className="space-y-4">
-              <div className="rounded-sm border border-line bg-bg/70 p-4">
-                <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+            <div className="divide-y divide-line border-t border-line">
+              <div className="py-4">
+                <div className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
                   Students flagged
                 </div>
                 <div className="mt-1 flex items-baseline gap-2">
@@ -932,14 +929,14 @@ export function Radar() {
                 </div>
               </div>
 
-              <div className="space-y-4 rounded-sm border border-line bg-bg/70 p-4">
+              <div className="space-y-4 py-4">
                 <Meter
                   title="Dropout recall"
                   value={recall}
                   color={CLASS_META.Dropout.color}
                   caption={`${tp} of ${DROPOUTS} dropouts captured`}
                 />
-                <div className="border-t border-line pt-4">
+                <div className="border-t border-line/70 pt-4">
                   <Meter
                     title="Alert precision"
                     value={precision}
@@ -949,16 +946,16 @@ export function Radar() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-4 pt-4">
                 <button
                   type="button"
                   aria-pressed={lens === "missed"}
                   onClick={() => setLens((cur) => (cur === "missed" ? "all" : "missed"))}
                   className={cn(
-                    "tactile-press cursor-pointer rounded-sm border p-3.5 text-left transition-colors",
+                    "tactile-press cursor-pointer border-t-2 py-2.5 text-left transition-colors",
                     lens === "missed"
-                      ? "border-dropout bg-dropout/[0.12] ring-1 ring-dropout/40"
-                      : "border-dropout/35 bg-dropout/[0.05] hover:border-dropout",
+                      ? "border-t-dropout bg-dropout/[0.08] px-2.5"
+                      : "border-t-dropout/45 hover:border-t-dropout",
                   )}
                 >
                   <div className="font-display text-3xl font-normal text-dropout tnum">
@@ -976,10 +973,10 @@ export function Radar() {
                     setLens((cur) => (cur === "false_alarms" ? "all" : "false_alarms"))
                   }
                   className={cn(
-                    "tactile-press cursor-pointer rounded-sm border p-3.5 text-left transition-colors",
+                    "tactile-press cursor-pointer border-t-2 py-2.5 text-left transition-colors",
                     lens === "false_alarms"
-                      ? "border-enrolled bg-enrolled/[0.12] ring-1 ring-enrolled/40"
-                      : "border-enrolled/40 bg-enrolled/[0.05] hover:border-enrolled",
+                      ? "border-t-enrolled bg-enrolled/[0.08] px-2.5"
+                      : "border-t-enrolled/45 hover:border-t-enrolled",
                   )}
                 >
                   <div className="font-display text-3xl font-normal text-enrolled tnum">

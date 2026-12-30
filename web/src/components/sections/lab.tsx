@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
-import { FigureHeader, FigurePermalink, FigurePlate, SectionBand } from "@/components/ui/card";
+import { FigureHeader, FigurePlate, SectionBand } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Segmented } from "@/components/ui/segmented";
 import {
@@ -78,17 +78,14 @@ export function Lab() {
         lead="Computed strictly row-wise as alternative representations of existing records (zero external data, zero leakage), lifting Enrolled F1 up to +4.73 pts."
       />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between p-4 sm:p-6 lg:p-7">
+          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between py-5 sm:py-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
-                    Fig. 07 | 36 raw vs. 41 engineered features
-                  </span>
-                  <FigurePermalink anchorId="fig-07" label="Fig. 07" />
-                </div>
+                <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
+                  Fig. 07. <span className="font-normal text-ink-2 normal-case tracking-normal">36 raw vs. 41 engineered features</span>
+                </span>
                 <Segmented
                   size="sm"
                   ariaLabel="Metric"
@@ -209,7 +206,7 @@ export function Lab() {
                           tone: "info",
                         });
                       }}
-                      className="group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-bg-2/45"
+                      className="group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-bg-2/35"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 font-display text-base font-medium text-ink group-hover:underline">
@@ -234,7 +231,7 @@ export function Lab() {
                 ))}
               </ul>
             </div>
-            <p className="border-t border-line bg-bg-2/45 px-5 py-3 font-mono text-[11px] text-ink-3">
+            <p className="border-t border-line py-3 font-mono text-[11px] text-ink-3">
               Consensus gain rank across all 3 models · &ldquo;{prettyFeature(topFeature)}&rdquo;
               leads #1.
             </p>

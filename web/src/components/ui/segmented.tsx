@@ -49,7 +49,7 @@ export function Segmented<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex max-w-full flex-wrap gap-0.5 rounded-sm border border-line bg-bg-2/90 p-0.5",
+        "inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 border-b border-line",
         className,
       )}
     >
@@ -69,35 +69,29 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              "tactile-press relative inline-flex min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm font-medium whitespace-nowrap transition-colors duration-150 sm:min-w-0",
+              "relative -mb-px inline-flex min-w-11 cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 sm:min-w-0",
               size === "sm"
-                ? "min-h-11 px-2.5 py-1.5 text-xs sm:min-h-8 sm:py-1"
-                : "min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5",
-              active ? "text-bg" : "text-ink-2 hover:text-ink",
+                ? "min-h-11 px-0.5 py-2 text-xs sm:min-h-8 sm:py-1.5"
+                : "min-h-11 px-0.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5",
+              active ? "text-ink" : "text-ink-3 hover:text-ink",
             )}
           >
             {active && (
               <motion.span
                 layoutId={`seg-ink-${groupId}`}
                 aria-hidden="true"
-                transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                className="absolute inset-0 rounded-sm bg-ink shadow-sm"
+                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                className="absolute inset-x-0 bottom-0 h-[2px]"
+                style={{ backgroundColor: o.color ?? "var(--ink)" }}
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5">
               {o.color && (
                 <span
                   aria-hidden="true"
-                  className={cn(
-                    "inline-flex shrink-0 items-center justify-center rounded-xs",
-                    active ? "bg-surface p-[1.5px]" : "",
-                  )}
-                >
-                  <span
-                    className={cn("block rounded-xs", active ? "h-1.5 w-1.5" : "h-2 w-2")}
-                    style={{ background: o.color }}
-                  />
-                </span>
+                  className="inline-block h-1.5 w-1.5 shrink-0"
+                  style={{ background: o.color }}
+                />
               )}
               {o.label}
             </span>

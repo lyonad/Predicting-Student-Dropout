@@ -1,24 +1,20 @@
-"use client";
-
-import { Check, Link2 } from "lucide-react";
-import { useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
-import { showBeaconToast } from "@/lib/beacon";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type CardPadding = "none" | "sm" | "md" | "lg";
 
 const PADDING_MAP: Record<CardPadding, string> = {
   none: "",
-  sm: "p-4",
-  md: "p-4 sm:p-5",
-  lg: "p-4 sm:p-6 lg:p-7",
+  sm: "py-4",
+  md: "py-5",
+  lg: "py-5 sm:py-6",
 };
 
 export type CardProps = HTMLAttributes<HTMLDivElement> & {
   padding?: CardPadding;
 };
 
-/** Archival paper card | crisp 1px border, subtle print elevation. */
+/** Open-canvas editorial card block | crisp hairline top/bottom rules, zero shadows. */
 export function Card({ padding = "none", className, children, ...rest }: CardProps) {
   return (
     <div className={cn("card", PADDING_MAP[padding], className)} {...rest}>
@@ -27,55 +23,12 @@ export function Card({ padding = "none", className, children, ...rest }: CardPro
   );
 }
 
-/** Academic figure/table plate with 2px top ink rule and hairline frame. */
+/** Academic figure/table anchor with top ink rule and bottom hairline. */
 export function FigurePlate({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn("figure-frame scroll-mt-20", className)} {...rest}>
       {children}
     </div>
-  );
-}
-
-/** Quiet scholarly permalink button for copying deterministic #fig-XX / #table-XX URLs. */
-export function FigurePermalink({ anchorId, label }: { anchorId: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#${anchorId}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      window.history.replaceState(null, "", `#${anchorId}`);
-      setCopied(true);
-      showBeaconToast({
-        message: `Copied permalink for ${label}`,
-        detail: `#${anchorId}`,
-        tone: "success",
-      });
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.hash = anchorId;
-      showBeaconToast({
-        message: `Updated URL to #${anchorId}`,
-        detail: "Copy the address bar to share this figure.",
-        tone: "info",
-      });
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={copyLink}
-      aria-label={`Copy permalink to ${label}`}
-      title={`Copy link (#${anchorId})`}
-      className="print-hide tactile-press inline-grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-3 transition-colors hover:bg-bg-2 hover:text-ink sm:h-7 sm:w-7"
-    >
-      {copied ? (
-        <Check className="h-3.5 w-3.5 text-graduate" aria-hidden="true" />
-      ) : (
-        <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-      )}
-    </button>
   );
 }
 
@@ -87,26 +40,23 @@ export type FigureHeaderProps = {
   className?: string;
 };
 
-/** Standardized header bar for figures and tables | wraps cleanly on 320px viewports. */
+/** Open-canvas publication header bar for figures and tables | borderless hairline separation. */
 export function FigureHeader({ label, title, meta, anchorId, className }: FigureHeaderProps) {
   return (
     <div
       id={anchorId}
       className={cn(
-        "flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line bg-bg-2/45 px-4 py-2 sm:px-5",
+        "flex scroll-mt-20 flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-b border-line py-2.5",
         className,
       )}
     >
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5 py-0.5">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
-          {label}
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
+          {label}.
         </span>
-        {title && <span className="text-xs font-medium text-ink-2">{title}</span>}
+        {title && <span className="text-[13px] text-ink-2">{title}</span>}
       </div>
-      <div className="flex items-center gap-2">
-        {meta && <div className="font-mono text-[11px] text-ink-3 tnum">{meta}</div>}
-        {anchorId && <FigurePermalink anchorId={anchorId} label={label} />}
-      </div>
+      {meta && <div className="font-mono text-[11px] text-ink-3 tnum">{meta}</div>}
     </div>
   );
 }

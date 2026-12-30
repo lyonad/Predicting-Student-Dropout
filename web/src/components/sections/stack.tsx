@@ -126,10 +126,10 @@ function ConfigPanel() {
   };
 
   return (
-    <FigurePlate className="p-4 sm:p-6 lg:p-7">
+    <FigurePlate className="py-5 sm:py-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
+          <div className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
             Selected hyperparameters
           </div>
           <h3 className="font-display mt-1 text-2xl font-normal text-ink">
@@ -148,7 +148,7 @@ function ConfigPanel() {
         />
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-sm border border-ink-border bg-ink-surface text-ink-fg">
+      <div className="mt-5 overflow-hidden border border-ink-border bg-ink-surface text-ink-fg">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-border px-4 py-2">
           <div className="flex items-center gap-2.5 font-mono text-[11px]">
             <span
@@ -309,7 +309,7 @@ function PublicationPanel() {
     <div id="publication" className="mt-14 scroll-mt-20">
       <FigurePlate
         className={cn(
-          "p-4 transition-shadow duration-200 sm:p-6 lg:p-7",
+          "py-5 transition-shadow duration-200 sm:py-6",
           flash && "ring-2 ring-catboost/60",
         )}
       >
@@ -433,7 +433,7 @@ function PublicationPanel() {
             />
           </div>
 
-          <div className="mt-3 overflow-hidden rounded-sm border border-ink-border bg-ink-surface text-ink-fg">
+          <div className="mt-3 overflow-hidden border border-ink-border bg-ink-surface text-ink-fg">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-border px-4 py-2">
               <span className="font-mono text-[11px] text-ink-fg-muted">
                 {fmt === "bibtex" ? "djuanda2026comparison.bib" : `citation.${fmt}.txt`}
@@ -533,7 +533,7 @@ function LiteraturePanel() {
     <div id="references" className="mt-14 scroll-mt-20">
       <FigurePlate
         className={cn(
-          "p-4 transition-shadow duration-200 sm:p-6 lg:p-7",
+          "py-5 transition-shadow duration-200 sm:py-6",
           flash && "ring-2 ring-catboost/60",
         )}
       >
@@ -678,12 +678,13 @@ export function Stack() {
               <div
                 key={s.n}
                 className={cn(
-                  "p-5",
+                  "py-5",
                   i < 6 && "border-b border-line",
                   i === 6 && "border-b border-line sm:border-b-0",
                   i >= 4 && "lg:border-b-0",
-                  i % 2 === 0 && "sm:border-e sm:border-line",
-                  i % 4 !== 3 && "lg:border-e lg:border-line",
+                  i % 2 === 0 ? "sm:border-e sm:border-line sm:pe-5" : "sm:ps-5",
+                  i % 4 !== 3 && "lg:border-e lg:border-line lg:pe-5",
+                  i % 4 !== 0 && "lg:ps-5",
                 )}
               >
                 <div className="font-mono text-[11px] font-semibold text-ink-3 tnum">{s.n}</div>
@@ -691,7 +692,7 @@ export function Stack() {
                 <p className="mt-1 text-xs leading-relaxed text-ink-2 sm:text-[13px]">{s.d}</p>
               </div>
             ))}
-            <div className="flex flex-col justify-center bg-bg-2/45 p-5">
+            <div className="flex flex-col justify-center bg-bg-band/60 p-5">
               <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink-3 uppercase">
                 Verified runtime
               </div>
@@ -734,10 +735,10 @@ export function Stack() {
               <div
                 key={l.t}
                 className={cn(
-                  "p-6",
+                  "py-6",
                   i < 2 && "border-b border-line",
                   i === 2 && "border-b border-line sm:border-b-0",
-                  i % 2 === 0 && "sm:border-e sm:border-line",
+                  i % 2 === 0 ? "sm:border-e sm:border-line sm:pe-7" : "sm:ps-7",
                 )}
               >
                 <div className="font-mono text-[11px] font-semibold tracking-[0.09em] text-dropout uppercase">

@@ -6,7 +6,7 @@ import { line } from "d3-shape";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { FilterChip } from "@/components/ui/button";
-import { FigurePermalink, FigurePlate } from "@/components/ui/card";
+import { FigurePlate } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/segmented";
 import {
   CLASSES,
@@ -160,14 +160,10 @@ function RocView({ model }: { model: ModelName }) {
           onChange={setClsFilter}
           options={CLASS_TABS}
         />
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tnum">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tnum">
           <span
-            className="rounded-sm border px-2.5 py-1 font-semibold"
-            style={{
-              borderColor: hexWithAlpha(MODEL_META[model].color, 0.38),
-              background: hexWithAlpha(MODEL_META[model].color, 0.08),
-              color: MODEL_META[model].color,
-            }}
+            className="font-semibold"
+            style={{ color: MODEL_META[model].color }}
           >
             Macro AUC {activeData.macroAuc.toFixed(4)}
           </span>
@@ -175,7 +171,7 @@ function RocView({ model }: { model: ModelName }) {
             <span
               key={c}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
+                "inline-flex items-center gap-1.5 transition-opacity",
                 clsFilter !== "all" && clsFilter !== c && "opacity-35",
               )}
               style={{ color: CLASS_META[c].color }}
@@ -187,7 +183,7 @@ function RocView({ model }: { model: ModelName }) {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-sm border border-line bg-surface-chart p-3 sm:p-4">
+      <div className="relative overflow-hidden bg-surface-chart p-3 sm:p-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full select-none"
@@ -380,7 +376,7 @@ function RocView({ model }: { model: ModelName }) {
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 text-xs">
         {hoverFpr !== null ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="text-ink-2">
@@ -480,14 +476,10 @@ function CalibrationView({ model }: { model: ModelName }) {
           }}
           options={CLASS_TABS}
         />
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tnum">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tnum">
           <span
-            className="rounded-sm border px-2.5 py-1 font-semibold"
-            style={{
-              borderColor: hexWithAlpha(MODEL_META[model].color, 0.38),
-              background: hexWithAlpha(MODEL_META[model].color, 0.08),
-              color: MODEL_META[model].color,
-            }}
+            className="font-semibold"
+            style={{ color: MODEL_META[model].color }}
           >
             Mean Brier {activeData.meanBrier.toFixed(4)}
           </span>
@@ -495,7 +487,7 @@ function CalibrationView({ model }: { model: ModelName }) {
             <span
               key={c}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg/70 px-2 py-1 transition-opacity",
+                "inline-flex items-center gap-1.5 transition-opacity",
                 clsFilter !== "all" && clsFilter !== c && "opacity-35",
               )}
               style={{ color: CLASS_META[c].color }}
@@ -507,7 +499,7 @@ function CalibrationView({ model }: { model: ModelName }) {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-sm border border-line bg-surface-chart p-3 sm:p-4">
+      <div className="relative overflow-hidden bg-surface-chart p-3 sm:p-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full select-none"
@@ -683,7 +675,7 @@ function CalibrationView({ model }: { model: ModelName }) {
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 text-xs">
         {active ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="font-semibold" style={{ color: CLASS_META[active.cls].color }}>
@@ -787,7 +779,7 @@ function StabilityView({
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-sm border border-line bg-surface-chart p-3 sm:p-4">
+      <div className="relative overflow-hidden bg-surface-chart p-3 sm:p-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full select-none"
@@ -931,7 +923,7 @@ function StabilityView({
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line bg-bg/70 px-4 py-2 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 text-xs">
         {hoverFold !== null ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tnum">
             <span className="font-semibold text-ink">Fold {hoverFold + 1}</span>
@@ -965,12 +957,11 @@ export function SignalCurves({
   const [view, setView] = useState<ViewMode>("roc");
 
   return (
-    <FigurePlate id="fig-04" className="p-4 sm:p-6 lg:p-7">
+    <FigurePlate id="fig-04" className="py-5 sm:py-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <div>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
-            <span>Fig. 04 | Ranking, calibration &amp; fold stability ({model})</span>
-            <FigurePermalink anchorId="fig-04" label="Fig. 04" />
+          <div className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
+            <strong className="font-semibold text-ink">Fig. 04.</strong> Ranking, calibration &amp; fold stability ({model})
           </div>
           <h3 className="font-display mt-1 text-2xl font-normal tracking-[-0.015em] text-ink">
             Signal diagnostics across thresholds and folds
