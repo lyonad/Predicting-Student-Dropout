@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .bg { fill: #f5f2eb; stroke: #171614; }
+    .bg { fill: #fafaf8; stroke: #111111; }
     .grad { fill: #196b4d; }
     .enr { fill: #945c07; }
     .drop { fill: #b83227; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #1f1e1a; stroke: #f5f2eb; }
+      .bg { fill: #1a1917; stroke: #fafaf8; }
       .grad { fill: #6cd3a8; }
       .enr { fill: #f2c679; }
       .drop { fill: #e46c60; }

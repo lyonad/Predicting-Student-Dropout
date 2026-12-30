@@ -5,23 +5,23 @@
 import type { ModelName, OutcomeClass } from "@/data/extractedData";
 
 export const SURFACE = {
-  paper: "#f5f2eb",
-  band: "#ede8dc",
-  card: "#fbf9f4",
-  chart: "#f7f4ec",
-  canvas: "#f2ede3",
+  paper: "#fafaf8",
+  band: "#f2f1ed",
+  card: "#ffffff",
+  chart: "#f6f5f1",
+  canvas: "#fafaf8",
 } as const;
 
 export const INK = {
-  primary: "#171614",
-  secondary: "#44413b",
-  muted: "#5d584f",
-  line: "#d6cebe",
-  lineStrong: "#b0a693",
-  grid: "rgba(23,22,20,0.085)",
-  gridSoft: "rgba(23,22,20,0.05)",
-  axis: "rgba(23,22,20,0.28)",
-  guide: "rgba(23,22,20,0.32)",
+  primary: "#111111",
+  secondary: "#3a3936",
+  muted: "#595752",
+  line: "#e2e0da",
+  lineStrong: "#beb9ae",
+  grid: "rgba(17,17,17,0.075)",
+  gridSoft: "rgba(17,17,17,0.045)",
+  axis: "rgba(17,17,17,0.28)",
+  guide: "rgba(17,17,17,0.32)",
 } as const;
 
 export const DARK_ACCENT = {

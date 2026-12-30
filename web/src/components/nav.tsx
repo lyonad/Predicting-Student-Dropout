@@ -1,25 +1,30 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BeaconMark } from "@/components/ui/beacon-mark";
-import { buttonClasses } from "@/components/ui/button";
 import { EASE_EDITORIAL } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 
-const LINKS = [
-  { id: "cohort", num: "01", label: "Cohort" },
-  { id: "students", num: "02", label: "Cases" },
-  { id: "arena", num: "03", label: "Models" },
-  { id: "radar", num: "04", label: "Radar" },
-  { id: "sandbox", num: "05", label: "Sandbox" },
-  { id: "drivers", num: "06", label: "Drivers" },
-  { id: "lab", num: "07", label: "Ablation" },
-  { id: "playbook", num: "08", label: "Playbook" },
-  { id: "stack", num: "09", label: "Methods" },
+const CHAPTERS = [
+  { id: "cohort", num: "01", label: "Cohort", desc: "4,424 entrants & 80/20 split" },
+  { id: "students", num: "02", label: "Cases", desc: "16 holdout student dossiers" },
+  { id: "arena", num: "03", label: "Models", desc: "Benchmark, ROC & McNemar" },
+  { id: "radar", num: "04", label: "Radar", desc: "885-student threshold field" },
+  { id: "sandbox", num: "05", label: "Sandbox", desc: "Counterfactual profile test" },
+  { id: "drivers", num: "06", label: "Drivers", desc: "41 signals & correlation map" },
+  { id: "lab", num: "07", label: "Ablation", desc: "36 raw vs. 41 engineered" },
+  { id: "playbook", num: "08", label: "Playbook", desc: "Empirical 4-tier outreach" },
+  { id: "stack", num: "09", label: "Methods", desc: "Protocol, paper & 40 sources" },
+] as const;
+
+const PRIMARY_ANCHORS: { id: string; label: string; match: ReadonlySet<string> }[] = [
+  { id: "arena", label: "Models", match: new Set(["arena", "lab", "drivers"]) },
+  { id: "radar", label: "Interactive", match: new Set(["radar", "sandbox", "students"]) },
+  { id: "publication", label: "Paper", match: new Set(["stack", "playbook"]) },
 ];
 
 export function Nav() {
@@ -27,15 +32,18 @@ export function Nav() {
   const isHome = pathname === "/";
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const contentsBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let rafPending = false;
     let currentActive = "";
     let currentScrolled = false;
+    let currentPastHero = false;
+
     const update = () => {
       rafPending = false;
       const doc = document.documentElement;
@@ -46,18 +54,24 @@ export function Nav() {
         setScrolled(nextScrolled);
       }
 
+      const nextPastHero = isHome && window.scrollY > 420;
+      if (nextPastHero !== currentPastHero) {
+        currentPastHero = nextPastHero;
+        setPastHero(nextPastHero);
+      }
+
       let next = "";
       if (!isHome) {
         next = "";
       } else if (window.scrollY < 160) {
         next = "";
       } else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
-        next = LINKS[LINKS.length - 1].id;
+        next = CHAPTERS[CHAPTERS.length - 1].id;
       } else {
-        for (const l of LINKS) {
-          const el = document.getElementById(l.id);
+        for (const ch of CHAPTERS) {
+          const el = document.getElementById(ch.id);
           if (el && el.getBoundingClientRect().top <= 140) {
-            next = l.id;
+            next = ch.id;
           }
         }
       }
@@ -66,6 +80,7 @@ export function Nav() {
         setActive(next);
       }
     };
+
     const onScroll = () => {
       if (!rafPending) {
         rafPending = true;
@@ -100,12 +115,12 @@ export function Nav() {
         return;
       }
       e.preventDefault();
-      const idx = LINKS.findIndex((l) => l.id === active);
+      const idx = CHAPTERS.findIndex((c) => c.id === active);
       const nextIdx =
         e.key === "]"
           ? idx < 0
             ? 0
-            : Math.min(LINKS.length - 1, idx + 1)
+            : Math.min(CHAPTERS.length - 1, idx + 1)
           : idx <= 0
             ? -1
             : idx - 1;
@@ -113,7 +128,7 @@ export function Nav() {
       if (nextIdx < 0) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        const el = document.getElementById(LINKS[nextIdx].id);
+        const el = document.getElementById(CHAPTERS[nextIdx].id);
         el?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     };
@@ -121,12 +136,13 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onChapterKey);
   }, [active, isHome]);
 
+  // Contents drawer keyboard trap, Escape close, and outside-click dismissal
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        menuBtnRef.current?.focus();
+        contentsBtnRef.current?.focus();
       } else if (e.key === "Tab" && drawerRef.current) {
         const focusables = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button");
         if (focusables.length === 0) return;
@@ -146,222 +162,259 @@ export function Nav() {
         setOpen(false);
       }
     };
-    const mqDesktop = window.matchMedia("(min-width: 1280px)");
-    const onDesktopEnter = (e: MediaQueryListEvent) => {
-      if (e.matches) setOpen(false);
-    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
-    mqDesktop.addEventListener("change", onDesktopEnter);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onClick);
-      mqDesktop.removeEventListener("change", onDesktopEnter);
     };
   }, [open]);
 
   const openPalette = () => {
+    setOpen(false);
     window.dispatchEvent(new Event("beacon:open-palette"));
   };
 
-  const activeLink = LINKS.find((l) => l.id === active);
+  const activeChapter = CHAPTERS.find((c) => c.id === active);
+
+  const brandContent = (
+    <>
+      <BeaconMark className="h-[18px] w-[18px]" />
+      <span className="font-display text-[1.35rem] leading-none font-medium tracking-[-0.025em] text-ink">
+        Beacon
+      </span>
+      <span className="hidden font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase sm:inline">
+        JISI 2026
+      </span>
+    </>
+  );
 
   return (
-    <header
-      ref={headerRef}
-      className={cn(
-        "print-hide sticky top-0 z-[var(--z-nav)] border-b bg-bg/95 backdrop-blur-xs transition-[border-color,box-shadow] duration-200",
-        scrolled ? "border-line-strong/80 shadow-xs" : "border-line",
-      )}
-    >
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+    <>
+      <header
+        ref={headerRef}
+        className={cn(
+          "print-hide sticky top-0 z-[var(--z-nav)] border-b bg-bg transition-colors duration-150",
+          scrolled || open ? "border-line-strong/75" : "border-line",
+        )}
       >
-        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          {isHome ? (
-            <a
-              href="#top"
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2"
-              aria-label="Beacon | home"
-            >
-              <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
-              <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
-                Beacon
-              </span>
-              <span
-                className="hidden h-3 w-px bg-line-strong sm:inline-block"
-                aria-hidden="true"
-              />
-              <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
-                JISI 2026 · Portalegre
-              </span>
-            </a>
-          ) : (
-            <Link
-              href="/"
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2"
-              aria-label="Beacon | return to monograph home"
-            >
-              <BeaconMark className="h-[19px] w-[19px] transition-transform duration-150 group-hover:scale-[1.03]" />
-              <span className="font-display text-[1.32rem] leading-none font-medium tracking-[-0.025em] text-ink">
-                Beacon
-              </span>
-              <span
-                className="hidden h-3 w-px bg-line-strong sm:inline-block"
-                aria-hidden="true"
-              />
-              <span className="hidden font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase sm:inline">
-                JISI 2026 · Portalegre
-              </span>
-            </Link>
-          )}
-
-          {/* Live chapter indicator on mobile & tablet */}
-          {activeLink && (
-            <span className="inline-flex items-center gap-1.5 truncate rounded-sm border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-2 xl:hidden">
-              <span className="font-semibold text-ink tnum">§{activeLink.num}</span>
-              <span className="truncate">{activeLink.label}</span>
-            </span>
-          )}
-        </div>
-
-        <ul className="hidden items-center gap-0.5 xl:flex">
-          {LINKS.map((l) => {
-            const isActive = isHome && active === l.id;
-            const linkClass = cn(
-              "relative inline-flex h-14 items-center gap-1 px-2.5 text-xs whitespace-nowrap transition-colors duration-150",
-              isActive ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
-            );
-            const content = (
-              <>
-                <span
-                  className={cn(
-                    "font-mono text-[11px] tnum transition-colors",
-                    isActive ? "text-ink" : "text-ink-3",
-                  )}
-                >
-                  {l.num}
-                </span>
-                <span>{l.label}</span>
-                {isActive && (
-                  <motion.span
-                    layoutId="beacon-nav-active"
-                    aria-hidden="true"
-                    transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                    className="absolute right-2 bottom-0 left-2 h-[2px] bg-ink"
-                  />
-                )}
-              </>
-            );
-            return (
-              <li key={l.id} className="relative">
-                {isHome ? (
-                  <a
-                    href={`#${l.id}`}
-                    aria-current={isActive ? "true" : undefined}
-                    className={linkClass}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <Link href={`/#${l.id}`} className={linkClass}>
-                    {content}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={openPalette}
-            aria-label="Open quick index"
-            className={buttonClasses({
-              variant: "secondary",
-              size: "touch",
-              className: "h-11 min-w-11 px-2.5 sm:h-9 sm:min-w-0 sm:px-3",
-            })}
-          >
-            <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Index</span>
-            <kbd className="hidden rounded-xs border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-3 sm:inline">
-              ⌘K
-            </kbd>
-          </button>
-          <button
-            ref={menuBtnRef}
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls={open ? "mobile-nav" : undefined}
-            className={buttonClasses({
-              variant: "icon",
-              size: "touch",
-              className: "h-11 w-11 text-ink xl:hidden",
-            })}
-          >
-            {open ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            {isHome ? (
+              <a
+                href="#top"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
+                aria-label="Beacon | home"
+              >
+                {brandContent}
+              </a>
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Link
+                href="/"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
+                aria-label="Beacon | return to monograph home"
+              >
+                {brandContent}
+              </Link>
             )}
-          </button>
-        </div>
-      </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            ref={drawerRef}
-            id="mobile-nav"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
-            exit={{ opacity: 0, y: -4, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
-            className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto overscroll-contain border-t border-line bg-surface shadow-md xl:hidden"
-          >
-            <ul className="mx-auto grid max-w-[1280px] grid-cols-2 gap-px bg-line sm:grid-cols-3">
-              {LINKS.map((l, idx) => (
-                <li
-                  key={l.id}
-                  className={cn(
-                    "bg-surface",
-                    idx === LINKS.length - 1 && LINKS.length % 2 === 1 && "col-span-2 sm:col-span-1",
-                  )}
-                >
-                  {isHome ? (
-                    <a
-                      href={`#${l.id}`}
-                      onClick={() => setOpen(false)}
+            {activeChapter && (
+              <span className="hidden items-center gap-1.5 truncate font-mono text-[11px] text-ink-3 sm:inline-flex">
+                <span aria-hidden="true">/</span>
+                <span className="font-medium text-ink tnum">§{activeChapter.num}</span>
+                <span className="truncate text-ink-2">{activeChapter.label}</span>
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-5">
+            <ul className="hidden items-center gap-7 md:flex">
+              {PRIMARY_ANCHORS.map((anchor) => {
+                const isGroupActive = isHome && active !== "" && anchor.match.has(active);
+                const anchorClass = cn(
+                  "inline-flex min-h-11 items-center text-[13px] tracking-[-0.005em] underline-offset-[6px] transition-colors hover:text-ink hover:underline sm:min-h-9",
+                  isGroupActive ? "font-medium text-ink underline" : "text-ink-2",
+                );
+                return (
+                  <li key={anchor.id}>
+                    {isHome ? (
+                      <a href={`#${anchor.id}`} className={anchorClass}>
+                        {anchor.label}
+                      </a>
+                    ) : (
+                      <Link href={`/#${anchor.id}`} className={anchorClass}>
+                        {anchor.label}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <span className="hidden h-3.5 w-px bg-line md:block" aria-hidden="true" />
+
+            <button
+              ref={contentsBtnRef}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls={open ? "contents-drawer" : undefined}
+              className={cn(
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2.5 text-[13px] font-medium transition-colors sm:min-h-9 sm:px-2",
+                open ? "text-ink underline underline-offset-[6px]" : "text-ink-2 hover:text-ink",
+              )}
+            >
+              <span>Contents</span>
+              {open ? (
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5 text-ink-3" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Open quick index"
+              className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-2.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg sm:h-8 sm:min-w-0 sm:px-3"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Index</span>
+              <kbd className="hidden font-mono text-[11px] leading-none opacity-70 sm:inline">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+        </nav>
+
+        {/* Sleek editorial Contents drawer housing all 9 monograph chapters */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              ref={drawerRef}
+              id="contents-drawer"
+              aria-label="Monograph table of contents"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.16, ease: EASE_EDITORIAL } }}
+              exit={{ opacity: 0, y: -4, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
+              className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg"
+            >
+              <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
+                  <span>Monograph contents · 9 sections</span>
+                  <span className="hidden sm:inline">Press [ or ] to step between chapters</span>
+                </div>
+                <ol className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                  {CHAPTERS.map((ch) => {
+                    const isCurrent = isHome && active === ch.id;
+                    const itemClass = cn(
+                      "group flex min-h-11 items-baseline gap-3 border-b border-line/70 py-2.5 transition-colors hover:border-ink",
+                      isCurrent && "border-ink",
+                    );
+                    const inner = (
+                      <>
+                        <span
+                          className={cn(
+                            "font-mono text-[11px] tnum",
+                            isCurrent ? "font-semibold text-ink" : "text-ink-3 group-hover:text-ink",
+                          )}
+                        >
+                          {ch.num}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={cn(
+                              "block text-[14px] leading-snug group-hover:text-ink group-hover:underline underline-offset-4",
+                              isCurrent ? "font-medium text-ink" : "text-ink-2",
+                            )}
+                          >
+                            {ch.label}
+                          </span>
+                          <span className="block truncate text-xs text-ink-3">{ch.desc}</span>
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li key={ch.id}>
+                        {isHome ? (
+                          <a
+                            href={`#${ch.id}`}
+                            aria-current={isCurrent ? "true" : undefined}
+                            onClick={() => setOpen(false)}
+                            className={itemClass}
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          <Link
+                            href={`/#${ch.id}`}
+                            onClick={() => setOpen(false)}
+                            className={itemClass}
+                          >
+                            {inner}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Minimal scroll side-rail chapter index (desktop margin only, appears below hero) */}
+      {isHome && (
+        <aside
+          aria-label="Section index"
+          className={cn(
+            "print-hide fixed top-1/2 right-3 z-[var(--z-sticky)] hidden -translate-y-1/2 flex-col items-end gap-0.5 transition-opacity duration-200 xl:flex 2xl:right-6",
+            pastHero ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
+        >
+          <ol className="flex flex-col items-end">
+            {CHAPTERS.map((ch) => {
+              const isCurrent = active === ch.id;
+              return (
+                <li key={ch.id} className="group relative flex items-center justify-end">
+                  <a
+                    href={`#${ch.id}`}
+                    aria-label={`Section ${ch.num}: ${ch.label}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    tabIndex={pastHero ? 0 : -1}
+                    className="flex h-7 items-center gap-2 py-1 ps-2 pe-0.5 text-end"
+                  >
+                    <span className="pointer-events-none absolute right-full me-2 border border-line bg-bg px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+                      {ch.num} · {ch.label}
+                    </span>
+                    <span
                       className={cn(
-                        "flex min-h-11 items-center gap-2 px-4 py-3 text-sm transition-colors sm:px-5",
-                        active === l.id
-                          ? "bg-bg-2 font-medium text-ink"
-                          : "text-ink-2 hover:bg-bg-2/45 hover:text-ink",
+                        "font-mono text-[11px] leading-none tnum transition-colors",
+                        isCurrent ? "font-semibold text-ink" : "text-ink-3 group-hover:text-ink",
                       )}
                     >
-                      <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
-                      <span>{l.label}</span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={`/#${l.id}`}
-                      onClick={() => setOpen(false)}
-                      className="flex min-h-11 items-center gap-2 px-4 py-3 text-sm text-ink-2 transition-colors hover:bg-bg-2/45 hover:text-ink sm:px-5"
-                    >
-                      <span className="font-mono text-[11px] text-ink-3 tnum">{l.num}</span>
-                      <span>{l.label}</span>
-                    </Link>
-                  )}
+                      {ch.num}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "block h-px transition-[width,background-color] duration-200",
+                        isCurrent
+                          ? "w-4 bg-ink"
+                          : "w-2 bg-line-strong group-hover:w-3.5 group-hover:bg-ink",
+                      )}
+                    />
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+              );
+            })}
+          </ol>
+        </aside>
+      )}
+    </>
   );
 }

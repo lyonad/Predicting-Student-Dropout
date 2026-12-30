@@ -72,8 +72,8 @@ export const COHORT_STRATUM: readonly [
 ];
 
 /** Vertical fractional anchors for Dropout (bottom), Enrolled (mid), Graduate (top). */
-export const TARGET_Y_FRAC: readonly [number, number, number] = [0.77, 0.53, 0.25];
-export const GATE_Y_FRAC = 0.53;
+export const TARGET_Y_FRAC: readonly [number, number, number] = [0.78, 0.52, 0.24];
+export const GATE_Y_FRAC = 0.52;
 
 export const CLASS_HEX: readonly [string, string, string] = [
   CLASS_INK.Dropout,
@@ -188,12 +188,12 @@ export type FlowGeometry = {
 };
 
 export function computeFlowGeometry(w: number, h: number): FlowGeometry {
-  const compact = w < 430;
-  const sx = Math.round(compact ? Math.max(12, w * 0.045) : Math.max(16, w * 0.04));
-  const fx = Math.round(compact ? w * 0.48 : w * 0.435);
-  const tx = Math.round(compact ? w * 0.905 : Math.min(w - 104, w * 0.785));
-  const topPad = 34;
-  const bottomPad = 16;
+  const compact = w < 460;
+  const sx = Math.round(compact ? Math.max(8, w * 0.025) : Math.max(6, w * 0.012));
+  const fx = Math.round(compact ? w * 0.48 : w * 0.405);
+  const tx = Math.round(compact ? w * 0.93 : Math.min(w - 152, w * 0.745));
+  const topPad = 32;
+  const bottomPad = 14;
   const gateY = h * GATE_Y_FRAC;
 
   // Unified cohort vertical aperture: 42% height at ENTRY, compressing cleanly to 9.6% at SEM 2 GATE

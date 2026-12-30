@@ -11,8 +11,8 @@ import {
   CLASS_DISPLAY_LABELS,
   CLASS_HEX,
   CLASS_RGB_TUPLES,
-  CLASS_SHORT_LABELS,
   CLS_TO_IDX,
+  COHORT_COUNTS,
   COHORT_PCT_LABEL,
   computeFlowGeometry,
   dampFactor,
@@ -349,10 +349,8 @@ export function FlowCanvas({
       gateEnergy *= Math.exp(-FLOW_PHYSICS.dampGateEcho * dt);
       if (gateEnergy < 0.002) gateEnergy = 0;
 
-      // ── 0. Archival canvas ground ────────────────────────────────
+      // ── 0. Transparent open-canvas ground (floats directly on page paper) ──
       ctx.clearRect(0, 0, geo.w, geo.h);
-      ctx.fillStyle = SURFACE.canvas;
-      ctx.fillRect(0, 0, geo.w, geo.h);
 
       // ── 1. Horizontal target baselines & entry aperture rule ─────
       if (gridProg > 0.01) {
@@ -500,7 +498,7 @@ export function FlowCanvas({
 
           if (sDraw >= sGate) {
             const { y: gateCrossY } = sampleLUTAtX(ribbon.center, geo.fx);
-            ctx.fillStyle = SURFACE.canvas;
+            ctx.fillStyle = SURFACE.paper;
             ctx.strokeStyle = CLASS_HEX[c];
             ctx.lineWidth = 1.45;
             ctx.beginPath();
@@ -712,7 +710,7 @@ export function FlowCanvas({
           blendInkRgb(c, refract, rgbMid);
 
           const pinAlpha = Math.min(0.92, caliperAlpha * (0.45 + 0.52 * Math.min(1, wCur)));
-          ctx.fillStyle = SURFACE.canvas;
+          ctx.fillStyle = SURFACE.paper;
           ctx.strokeStyle = `rgba(${rgbMid[0]},${rgbMid[1]},${rgbMid[2]},${pinAlpha.toFixed(3)})`;
           ctx.lineWidth = focus === c ? 1.5 : 1.15;
           ctx.beginPath();
@@ -909,11 +907,11 @@ export function FlowCanvas({
     }
   };
 
-  // Exact subpixel plumb line: OUTCOME header at tx+13px, button at tx+7px with px-1.5 (6px) => text at tx+13px
-  const sxStyle = layout ? `${layout.sx}px` : "4%";
-  const fxStyle = layout ? `${layout.fx}px` : "43.5%";
-  const txHeaderLeft = layout ? `${layout.tx + 13}px` : "calc(78.5% + 13px)";
-  const txButtonLeft = layout ? `${layout.tx + 7}px` : "calc(78.5% + 7px)";
+  // Exact subpixel plumb line: OUTCOME header at tx+16px, button at tx+10px with px-1.5 (6px) => text at tx+16px
+  const sxStyle = layout ? `${layout.sx}px` : "1.2%";
+  const fxStyle = layout ? `${layout.fx}px` : "40.5%";
+  const txHeaderLeft = layout ? `${layout.tx + 16}px` : "calc(74.5% + 16px)";
+  const txButtonLeft = layout ? `${layout.tx + 10}px` : "calc(74.5% + 10px)";
   const isCompact = layout ? layout.compact : false;
 
   return (
@@ -967,7 +965,7 @@ export function FlowCanvas({
         )}
       </div>
 
-      {/* Layer 2b: Accessible right-edge outcome anchor buttons (plumb-aligned with OUTCOME) */}
+      {/* Layer 2b: Accessible right-edge outcome anchor buttons (integrated % and n= counts) */}
       {!isCompact && (
         <div className="pointer-events-none absolute inset-0">
           {VISUAL_ORDER.map((c, visualIdx) => {
@@ -984,7 +982,7 @@ export function FlowCanvas({
                 }}
                 type="button"
                 aria-pressed={pinnedClass === cls}
-                aria-label={`${CLASS_DISPLAY_LABELS[c]}: ${COHORT_PCT_LABEL[c]}. Select to isolate cohort profile.`}
+                aria-label={`${CLASS_DISPLAY_LABELS[c]}: ${COHORT_PCT_LABEL[c]}, ${COHORT_COUNTS[c].toLocaleString("en-US")} students. Select to isolate cohort profile.`}
                 onPointerEnter={(e) => {
                   if (e.pointerType !== "touch") onHoverClass?.(cls);
                 }}
@@ -997,23 +995,31 @@ export function FlowCanvas({
                 onKeyDown={(e) => handleOutcomeKeyDown(visualIdx, e)}
                 style={{ left: txButtonLeft, top: topPos }}
                 className={cn(
-                  "pointer-events-auto absolute -translate-y-1/2 cursor-pointer rounded-xs px-1.5 py-1 text-start transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-                  isDimmed ? "opacity-35" : "opacity-100",
+                  "group pointer-events-auto absolute -translate-y-1/2 cursor-pointer px-1.5 py-1 text-start transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                  isDimmed ? "opacity-30" : "opacity-100",
                 )}
               >
                 <span
-                  className="block font-mono text-[10px] leading-tight font-semibold tracking-[0.07em] uppercase"
+                  className={cn(
+                    "block font-mono text-[10px] leading-tight font-semibold tracking-[0.07em] uppercase",
+                    pinnedClass === cls && "underline underline-offset-4",
+                  )}
                   style={{ color: CLASS_HEX[c] }}
                 >
-                  {CLASS_SHORT_LABELS[c]}
+                  {CLASS_DISPLAY_LABELS[c]}
                 </span>
                 <span
                   ref={(el) => {
                     pctSpanRefs.current[c] = el;
                   }}
-                  className="block min-w-[44px] font-mono text-[12.5px] leading-tight font-semibold text-ink tnum"
+                  className="mt-0.5 flex items-baseline gap-2 whitespace-nowrap"
                 >
-                  {COHORT_PCT_LABEL[c]}
+                  <span className="font-display text-[1.2rem] leading-none font-normal text-ink tnum">
+                    {COHORT_PCT_LABEL[c]}
+                  </span>
+                  <span className="font-mono text-[11px] leading-none text-ink-3 tnum">
+                    n={COHORT_COUNTS[c].toLocaleString("en-US")}
+                  </span>
                 </span>
               </button>
             );

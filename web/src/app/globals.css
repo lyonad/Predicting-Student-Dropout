@@ -5,34 +5,34 @@
 /*  BEACON DESIGN SYSTEM | Archival Paper & Lithographic Print Tokens  */
 /* ================================================================== */
 :root {
-  /* ── Light Paper Surface Scale ──────────────────────────────────── */
-  --bg: #f5f2eb;
-  --bg-band: #ede8dc;
-  --bg-2: #e7e1d3;
-  --surface: #fbf9f4;
-  --surface-chart: #f7f4ec;
-  --surface-canvas: #f2ede3;
-  --surface-2: #efeae0;
+  /* ── Light Paper Surface Scale (crisp archival cotton, print-grade contrast) ── */
+  --bg: #fafaf8;
+  --bg-band: #f2f1ed;
+  --bg-2: #eae8e2;
+  --surface: #ffffff;
+  --surface-chart: #f6f5f1;
+  --surface-canvas: #fafaf8;
+  --surface-2: #f1efe9;
 
   /* ── Borders ────────────────────────────────────────────────────── */
-  --line: #d6cebe;
-  --line-strong: #b0a693;
-  --line-ink: #171614;
+  --line: #e2e0da;
+  --line-strong: #beb9ae;
+  --line-ink: #111111;
 
-  /* ── Light-Surface Ink Hierarchy (WCAG AA/AAA on #f5f2eb & #ede8dc) */
-  --ink: #171614;
-  --ink-2: #44413b;
-  --ink-3: #5d584f;
+  /* ── Light-Surface Ink Hierarchy (WCAG AA/AAA on #fafaf8 & #f2f1ed) */
+  --ink: #111111;
+  --ink-2: #3a3936;
+  --ink-3: #595752;
 
   /* ── Inverted Dark Archival Surfaces (Climax Plates, Code, Footer)  */
-  --ink-bg: #171614;
-  --ink-surface: #1f1e1a;
-  --ink-surface-2: #2a2823;
-  --ink-border: #33302a;
-  --ink-border-strong: #4e4a41;
-  --ink-fg: #f5f2eb;
-  --ink-fg-2: #dbd5c9;
-  --ink-fg-muted: #aca598;
+  --ink-bg: #111111;
+  --ink-surface: #1a1917;
+  --ink-surface-2: #252420;
+  --ink-border: #2e2d28;
+  --ink-border-strong: #4a4841;
+  --ink-fg: #fafaf8;
+  --ink-fg-2: #dcdad3;
+  --ink-fg-muted: #aaa79e;
   --ink-accent-emerald: #6cd3a8;
   --ink-accent-blue: #90baf7;
   --ink-accent-amber: #f2c679;
@@ -72,8 +72,8 @@
   --space-macro-airy: clamp(4rem, 2.8rem + 3.5vw, 6rem);         /* 64–96px */
 
   /* ── Fluid Modular Type Scale (Newsreader display tiers) ────────── */
-  /* exception: EX-01 | Hero display uses bespoke fluid lockup scale (34.4px@360 -> 64.8px@1440) */
-  --text-hero: clamp(2.15rem, 1.48rem + 2.85vw, 4.05rem);
+  /* exception: EX-01 | Hero display uses bespoke fluid lockup scale */
+  --text-hero: clamp(2.3rem, 1.55rem + 2.75vw, 3.85rem);
   --text-h2: clamp(1.65rem, 1.18rem + 1.85vw, 2.85rem);
   --text-h3: clamp(1.3rem, 1.12rem + 0.55vw, 1.625rem);
 
@@ -107,22 +107,23 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Progressive perceptually uniform OKLCH warm-stone neutral ramp (H = 82°–90°, natural chroma taper) */
-@supports (color: oklch(0.96 0.01 87)) {
+/* Progressive perceptually uniform OKLCH crisp archival paper ramp */
+@supports (color: oklch(0.98 0.003 95)) {
   :root {
-    --surface: oklch(0.982 0.007 89);
-    --surface-chart: oklch(0.967 0.011 90);
-    --bg: oklch(0.962 0.010 87);
-    --bg-band: oklch(0.932 0.017 88);
-    --bg-2: oklch(0.911 0.020 88);
-    --line: oklch(0.853 0.023 85);
-    --line-strong: oklch(0.728 0.029 84);
-    --ink-3: oklch(0.462 0.016 82);
-    --ink-2: oklch(0.376 0.011 84);
-    --ink: oklch(0.201 0.004 85);
-    --ink-bg: oklch(0.201 0.004 85);
-    --ink-surface: oklch(0.236 0.007 88);
-    --ink-surface-2: oklch(0.278 0.009 86);
+    --surface: oklch(1 0 0);
+    --surface-chart: oklch(0.971 0.004 92);
+    --surface-canvas: oklch(0.985 0.003 95);
+    --bg: oklch(0.985 0.003 95);
+    --bg-band: oklch(0.957 0.005 90);
+    --bg-2: oklch(0.931 0.007 88);
+    --line: oklch(0.903 0.007 88);
+    --line-strong: oklch(0.785 0.011 86);
+    --ink-3: oklch(0.456 0.007 85);
+    --ink-2: oklch(0.344 0.005 85);
+    --ink: oklch(0.178 0 0);
+    --ink-bg: oklch(0.178 0 0);
+    --ink-surface: oklch(0.214 0.003 88);
+    --ink-surface-2: oklch(0.258 0.005 86);
   }
 }
 
@@ -222,7 +223,7 @@ body::before {
   inset: 0;
   z-index: var(--z-grain);
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 220px 220px;

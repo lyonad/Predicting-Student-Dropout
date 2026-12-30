@@ -3,10 +3,8 @@
 import { ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FlowCanvas } from "@/components/hero/flow-canvas";
-import { buttonClasses } from "@/components/ui/button";
-import { FigurePermalink, FigurePlate } from "@/components/ui/card";
-import { CLASS_META, MODEL_META, PUBLICATION, type OutcomeClass } from "@/lib/beacon";
-import { INK } from "@/lib/tokens";
+import { FigurePermalink } from "@/components/ui/card";
+import { CLASS_META, PUBLICATION, type OutcomeClass } from "@/lib/beacon";
 import { CLASS_DISTRIBUTION, COHORT_PROFILE, MASTER_METRICS } from "@/data/extractedData";
 import { cn } from "@/lib/utils";
 
@@ -14,12 +12,8 @@ export function Hero() {
   const [hoverCls, setHoverCls] = useState<OutcomeClass | null>(null);
   const [pinnedCls, setPinnedCls] = useState<OutcomeClass | null>(null);
   const [replayNonce, setReplayNonce] = useState(0);
-  const [indicatorState, setIndicatorState] = useState<{ idx: number; glide: boolean }>({
-    idx: 0,
-    glide: false,
-  });
   const [liveStatus, setLiveStatus] = useState("");
-  const legendBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileLegendRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeCls = hoverCls ?? pinnedCls;
 
   const full = CLASS_DISTRIBUTION.full.classes;
@@ -34,28 +28,13 @@ export function Hero() {
     { key: "Dropout" as const, data: full.find((c) => c.cls === "Dropout")! },
   ];
 
-  const laneIdxFor = (cls: OutcomeClass) => lanes.findIndex((l) => l.key === cls);
   const activeProfile = activeCls ? COHORT_PROFILE.find((c) => c.cls === activeCls) : null;
 
-  const syncIndicator = (cls: OutcomeClass | null) => {
-    if (!cls) return;
-    const nextIdx = laneIdxFor(cls);
-    if (nextIdx < 0) return;
-    setIndicatorState({ idx: nextIdx, glide: activeCls !== null });
-  };
-
   const handleHover = (cls: OutcomeClass | null) => {
-    if (cls) {
-      syncIndicator(cls);
-    } else if (pinnedCls) {
-      const pinIdx = laneIdxFor(pinnedCls);
-      if (pinIdx >= 0) setIndicatorState({ idx: pinIdx, glide: true });
-    }
     setHoverCls(cls);
   };
 
   const togglePin = (cls: OutcomeClass) => {
-    syncIndicator(cls);
     setPinnedCls((cur) => {
       const next = cur === cls ? null : cls;
       if (next) {
@@ -94,19 +73,19 @@ export function Hero() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [pinnedCls, fullTotal]);
 
-  const handleLegendKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+  const handleMobileLegendKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      legendBtnRefs.current[(idx + 1) % lanes.length]?.focus();
+      mobileLegendRefs.current[(idx + 1) % lanes.length]?.focus();
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      legendBtnRefs.current[(idx + lanes.length - 1) % lanes.length]?.focus();
+      mobileLegendRefs.current[(idx + lanes.length - 1) % lanes.length]?.focus();
     } else if (e.key === "Home") {
       e.preventDefault();
-      legendBtnRefs.current[0]?.focus();
+      mobileLegendRefs.current[0]?.focus();
     } else if (e.key === "End") {
       e.preventDefault();
-      legendBtnRefs.current[lanes.length - 1]?.focus();
+      mobileLegendRefs.current[lanes.length - 1]?.focus();
     } else if (e.key === "Escape" && pinnedCls) {
       e.preventDefault();
       clearIsolation();
@@ -118,28 +97,24 @@ export function Hero() {
       value: `${(cat.accuracy * 100).toFixed(2)}%`,
       label: "Top holdout accuracy",
       sub: "CatBoost · 3 classes · McNemar p ≥ 0.28",
-      color: MODEL_META.CatBoost.color,
       href: "#arena",
     },
     {
       value: xgb.rocAuc.toFixed(4),
       label: "Peak macro ROC-AUC",
       sub: "XGBoost · one-vs-rest ranking",
-      color: MODEL_META.XGBoost.color,
       href: "#arena",
     },
     {
       value: testTotal.toLocaleString("en-US"),
       label: "Sealed holdout students",
       sub: "Stratified 20% split · seed 42",
-      color: INK.primary,
       href: "#radar",
     },
     {
       value: `${cat.inferTimeMean.toFixed(4)} ms`,
       label: "Batch scoring latency",
       sub: "Per student · 2.8× faster than XGB",
-      color: MODEL_META.LightGBM.color,
       href: "#arena",
     },
   ];
@@ -147,20 +122,18 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1280px] px-4 pt-6 pb-10 sm:px-6 sm:pt-7 sm:pb-12 lg:px-8"
+      className="mx-auto max-w-[1280px] px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8"
     >
-      {/* Broadsheet masthead rule */}
-      <div className="double-rule flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line pt-2.5 pb-2.5 font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {/* Classic publication folio masthead (crisp hairline rules, generous spacing) */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1.5 border-t border-ink/85 border-b border-line py-2.5 font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-semibold text-ink">{PUBLICATION.journalShort}</span>
-          <span aria-hidden="true" className="text-ink-3">
-            ·
-          </span>
+          <span aria-hidden="true">·</span>
           <span>
             Vol.&nbsp;{PUBLICATION.volume}, No.&nbsp;{PUBLICATION.issue} (
             {PUBLICATION.month.slice(0, 3)}&nbsp;{PUBLICATION.year}) · pp.&nbsp;{PUBLICATION.pages}
           </span>
-          <span aria-hidden="true" className="hidden text-ink-3 sm:inline">
+          <span aria-hidden="true" className="hidden sm:inline">
             ·
           </span>
           {/* exception: EX-05 | Inline masthead DOI link uses 24px WCAG 2.2 AA target spacing */}
@@ -168,7 +141,7 @@ export function Hero() {
             href={PUBLICATION.doiUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-6 items-center gap-0.5 py-1 tracking-[0.02em] text-catboost normal-case underline-offset-4 hover:underline"
+            className="group inline-flex min-h-6 items-center gap-0.5 py-0.5 tracking-[0.015em] text-ink-2 normal-case underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
           >
             doi:{PUBLICATION.doi}
             <span className="sr-only"> (opens in new tab)</span>
@@ -177,40 +150,40 @@ export function Hero() {
               aria-hidden="true"
             />
           </a>
-        </span>
-        <span className="hidden tnum md:inline">
+        </div>
+        <div className="hidden tnum md:block">
           Portalegre Cohort · N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")} ·{" "}
           {PUBLICATION.license}
-        </span>
+        </div>
       </div>
 
-      {/* exception: EX-01 | Bespoke fluid Hero display lockup & 1280x720 fold framing */}
-      <div className="grid items-start gap-8 pt-6 sm:pt-7 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="lg:col-span-6">
-          <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.03] font-normal tracking-[-0.026em] text-balance text-ink">
-            Predicting student dropout before{" "}
-            <span className="whitespace-nowrap italic">year two.</span>
+      {/* exception: EX-01 | Asymmetric 42/58 open-canvas monograph spread calibrated for 1440x900 */}
+      <div className="grid items-start gap-10 pt-8 sm:pt-10 lg:grid-cols-12 lg:gap-14 lg:pt-11">
+        {/* Left editorial column (5 cols) */}
+        <div className="lg:col-span-5">
+          <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.03] font-medium tracking-[-0.03em] text-balance text-ink">
+            Predicting student dropout before year two.
           </h1>
 
-          {/* Author & institutional provenance */}
-          <div className="mt-3.5 border-s-2 border-ink ps-3.5 font-mono text-[11px] leading-relaxed text-ink-3">
-            <div className="font-medium text-ink">{PUBLICATION.authorsShort}</div>
-            <div className="flex flex-wrap items-center gap-x-2">
+          {/* Restrained journal byline (no decorative vertical accent bar) */}
+          <div className="mt-5 space-y-0.5">
+            <div className="font-mono text-[11.5px] font-medium tracking-[0.08em] text-ink uppercase">
+              {PUBLICATION.authorsShort}
+            </div>
+            <div className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-ink-3">
               <span>{PUBLICATION.institution}</span>
-              <span aria-hidden="true" className="text-ink-3">
-                ·
-              </span>
+              <span aria-hidden="true">·</span>
               <a
                 href="#publication"
                 data-beacon-cta="hero-publication"
-                className="inline-flex min-h-6 items-center py-0.5 whitespace-nowrap text-catboost underline-offset-4 hover:underline"
+                className="inline-flex min-h-6 items-center py-0.5 text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
               >
                 Extended companion
               </a>
             </div>
           </div>
 
-          <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.64] text-ink-2 sm:text-base">
+          <p className="mt-6 max-w-[46ch] text-[15.5px] leading-[1.68] text-ink-2">
             A rigorous benchmark of <strong className="font-medium text-ink">CatBoost</strong>,{" "}
             <strong className="font-medium text-ink">XGBoost</strong>, and{" "}
             <strong className="font-medium text-ink">LightGBM</strong> across{" "}
@@ -219,14 +192,14 @@ export function Hero() {
             and year-one progression velocity tell the real story.
           </p>
 
-          {/* Editorial action bar */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Editorial CTA hierarchy: one sharp primary action + clean underlined typographic links */}
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href="#radar"
               data-beacon-cta="hero-radar"
-              className={buttonClasses({ variant: "primary", size: "md", className: "group" })}
+              className="group inline-flex min-h-11 items-center gap-2 bg-ink px-5 py-2.5 text-[13px] font-medium text-bg transition-colors hover:bg-ink-2 sm:min-h-10"
             >
-              Explore Risk Radar
+              <span>Explore Risk Radar</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -235,7 +208,7 @@ export function Hero() {
             <a
               href="#arena"
               data-beacon-cta="hero-benchmark"
-              className={buttonClasses({ variant: "secondary", size: "md" })}
+              className="inline-flex min-h-11 items-center text-[13px] font-medium text-ink underline decoration-line-strong underline-offset-[5px] transition-colors hover:decoration-ink sm:min-h-10"
             >
               Model benchmark
             </a>
@@ -244,9 +217,9 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               data-beacon-cta="hero-pdf"
-              className="group inline-flex min-h-11 items-center gap-1 px-1 text-[13px] font-medium whitespace-nowrap text-catboost underline-offset-4 hover:text-ink hover:underline sm:min-h-10 sm:border-s sm:border-line sm:ps-3.5"
+              className="group inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ink-2 underline decoration-line-strong underline-offset-[5px] transition-colors hover:text-ink hover:decoration-ink sm:min-h-10"
             >
-              Read PDF
+              <span>Read PDF</span>
               <span className="sr-only"> (opens in new tab)</span>
               <ArrowUpRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -256,216 +229,165 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Framed Figure 01: Direct-Labeled & Linked-Brushing Cohort Outcome Flow */}
-        <figure className="lg:col-span-6">
-          <FigurePlate id="fig-01" className="plate-ticks">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg-2/45 px-4 py-2 font-mono text-[11px] tracking-[0.09em] text-ink-3 uppercase">
-              <span className="font-semibold text-ink">Fig. 01 | First-year cohort flow</span>
-              <div className="flex items-center gap-1">
-                <span className="me-0.5 tnum">
-                  {activeCls ? (
-                    <button
-                      type="button"
-                      onClick={clearIsolation}
-                      className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-ink"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-xs"
-                        style={{ backgroundColor: CLASS_META[activeCls].color }}
-                      />
-                      <span>{CLASS_META[activeCls].label}</span>
-                      <span aria-hidden="true" className="text-ink-3">
-                        ·
-                      </span>
-                      <span className="underline decoration-line-strong underline-offset-2 hover:decoration-ink">
-                        Reset
-                      </span>
-                    </button>
-                  ) : (
-                    <>N&nbsp;=&nbsp;{fullTotal.toLocaleString("en-US")}</>
-                  )}
-                </span>
+        {/* Right open-canvas Figure 1 (7 cols): borderless editorial illustration floating on paper */}
+        <figure
+          id="fig-01"
+          className="@container scroll-mt-20 border-t border-ink/85 pt-3 lg:col-span-7"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="text-[13px] leading-snug text-ink-2">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-ink uppercase">
+                Fig. 1.
+              </span>{" "}
+              <span>First-year cohort flow across {fullTotal.toLocaleString("en-US")} entrants</span>
+            </div>
+            <div className="flex items-center gap-1 font-mono text-[11px] text-ink-3">
+              {activeCls && (
                 <button
                   type="button"
-                  onClick={triggerReplay}
-                  aria-label="Replay cohort flow animation"
-                  title="Replay animation"
-                  className="print-hide tactile-press inline-grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-3 transition-colors hover:bg-bg-2 hover:text-ink sm:h-7 sm:w-7"
+                  onClick={clearIsolation}
+                  className="me-1 inline-flex cursor-pointer items-center gap-1.5 font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
                 >
-                  <RotateCw
-                    key={replayNonce}
-                    className={cn("h-3.5 w-3.5", replayNonce > 0 && "fig01-replay-spin")}
-                    aria-hidden="true"
-                  />
+                  <span>{CLASS_META[activeCls].label}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Reset</span>
                 </button>
-                <FigurePermalink anchorId="fig-01" label="Fig. 01" />
-              </div>
+              )}
+              <button
+                type="button"
+                onClick={triggerReplay}
+                aria-label="Replay cohort flow animation"
+                title="Replay animation"
+                className="print-hide inline-grid h-11 w-11 shrink-0 cursor-pointer place-items-center text-ink-3 transition-colors hover:text-ink sm:h-7 sm:w-7"
+              >
+                <RotateCw
+                  key={replayNonce}
+                  className={cn("h-3.5 w-3.5", replayNonce > 0 && "fig01-replay-spin")}
+                  aria-hidden="true"
+                />
+              </button>
+              <FigurePermalink anchorId="fig-01" label="Fig. 1" />
             </div>
+          </div>
 
-            <div className="relative h-[248px] w-full bg-surface-canvas sm:h-[278px]">
-              <FlowCanvas
-                className="block h-full w-full"
-                activeClass={activeCls}
-                pinnedClass={pinnedCls}
-                replayNonce={replayNonce}
-                onHoverClass={handleHover}
-                onSelectClass={togglePin}
-                onClearPin={clearIsolation}
-              />
-            </div>
+          <div className="relative mt-2 h-[268px] w-full sm:h-[304px] lg:h-[322px]">
+            <FlowCanvas
+              className="block h-full w-full"
+              activeClass={activeCls}
+              pinnedClass={pinnedCls}
+              replayNonce={replayNonce}
+              onHoverClass={handleHover}
+              onSelectClass={togglePin}
+              onClearPin={clearIsolation}
+            />
+          </div>
 
-            {/* Interactive linked-brushing legend bar with gliding architectural ink rule */}
-            <figcaption
-              className="relative grid grid-cols-3 divide-x divide-line border-t border-line bg-surface"
-              onMouseLeave={() => handleHover(null)}
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 z-10 h-[2px] w-1/3"
-                style={{
-                  backgroundColor: activeCls ? CLASS_META[activeCls].color : "transparent",
-                  opacity: activeCls ? 1 : 0,
-                  transform: `translateX(${indicatorState.idx * 100}%)`,
-                  transitionProperty: indicatorState.glide
-                    ? "transform, opacity, background-color"
-                    : "opacity, background-color",
-                  transitionDuration: "320ms, 180ms, 200ms",
-                  transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1), ease, ease",
-                }}
-              />
-              {lanes.map((l, idx) => {
-                const meta = CLASS_META[l.key];
-                const isSelected = activeCls === l.key;
-                const isDimmed = activeCls !== null && !isSelected;
-                return (
-                  /* exception: EX-06 | Inset focus ring on edge-flush legend cell */
-                  <button
-                    key={l.key}
-                    ref={(el) => {
-                      legendBtnRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    aria-pressed={pinnedCls === l.key}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "touch") handleHover(l.key);
-                    }}
-                    onFocus={() => handleHover(l.key)}
-                    onBlur={() => handleHover(null)}
-                    onClick={() => togglePin(l.key)}
-                    onKeyDown={(e) => handleLegendKeyDown(idx, e)}
-                    className={cn(
-                      "cursor-pointer px-2.5 py-2.5 text-start transition-[background-color,opacity] duration-150 focus-visible:outline-offset-[-2px] sm:px-4",
-                      isSelected ? "bg-bg-2/80" : "hover:bg-bg-2/45",
-                      isDimmed && "opacity-65",
-                    )}
-                  >
-                    <div className="flex items-center gap-1 text-[11px] font-medium text-ink-2 sm:gap-1.5">
-                      <span
-                        aria-hidden="true"
-                        className="h-2 w-2 shrink-0 rounded-xs"
-                        style={{ background: meta.color }}
-                      />
-                      <span className="truncate">{meta.label}</span>
-                    </div>
-                    <div className="mt-0.5 flex items-baseline justify-between gap-2">
-                      <span
-                        className="font-display text-lg font-medium tnum sm:text-xl"
-                        style={{ color: meta.color }}
-                      >
-                        {l.data.pct.toFixed(1)}%
-                      </span>
-                      <span className="hidden font-mono text-[11px] text-ink-3 tnum sm:inline">
-                        n={l.data.count.toLocaleString("en-US")}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </figcaption>
-
-            {/* Context-sensitive empirical readout ribbon */}
-            <div className="flex min-h-[36px] items-center border-t border-line bg-bg/70 px-4 py-1.5 font-mono text-[11px] text-ink-2 tnum">
-              <span className="sr-only" aria-live="polite" aria-atomic="true">
-                {liveStatus}
-              </span>
-              {activeProfile ? (
-                <div
-                  key={activeProfile.cls}
-                  className="fig01-readout-enter flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5"
+          {/* Compact mobile-only borderless typographic legend synced 1:1 with FlowCanvas compact (<460px) */}
+          <div
+            className="mt-2 grid grid-cols-3 gap-4 border-t border-line pt-3 @[460px]:hidden"
+            onMouseLeave={() => handleHover(null)}
+          >
+            {lanes.map((l, idx) => {
+              const meta = CLASS_META[l.key];
+              const isSelected = activeCls === l.key;
+              const isDimmed = activeCls !== null && !isSelected;
+              return (
+                <button
+                  key={l.key}
+                  ref={(el) => {
+                    mobileLegendRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  aria-pressed={pinnedCls === l.key}
+                  onFocus={() => handleHover(l.key)}
+                  onBlur={() => handleHover(null)}
+                  onClick={() => togglePin(l.key)}
+                  onKeyDown={(e) => handleMobileLegendKeyDown(idx, e)}
+                  className={cn(
+                    "min-h-11 cursor-pointer py-1 text-start transition-opacity duration-150",
+                    isDimmed && "opacity-40",
+                  )}
                 >
                   <span
-                    className="font-semibold"
-                    style={{ color: CLASS_META[activeProfile.cls].color }}
-                  >
-                    {CLASS_META[activeProfile.cls].label}
-                  </span>
-                  <span className="flex flex-wrap items-center gap-x-1.5">
-                    <span>
-                      Pass <b className="text-ink">{activeProfile.overallPassRatePct}%</b>{" "}
-                      <span aria-hidden="true">·</span> Sem-2{" "}
-                      <b className="text-ink">{activeProfile.sem2ApprovedMean}</b> units{" "}
-                      <span aria-hidden="true">·</span> Arrears{" "}
-                      <b className="text-ink">{activeProfile.tuitionArrearsPct}%</b>
-                    </span>
-                    {pinnedCls && (
-                      <span className="hidden text-ink-3 sm:inline">
-                        <span aria-hidden="true">·</span> Esc to reset
-                      </span>
+                    className={cn(
+                      "block font-mono text-[10px] font-semibold tracking-[0.07em] uppercase",
+                      pinnedCls === l.key && "underline underline-offset-4",
                     )}
+                    style={{ color: meta.color }}
+                  >
+                    {meta.label}
                   </span>
-                </div>
-              ) : (
-                <div
-                  key="resting"
-                  className="fig01-readout-enter flex w-full flex-wrap items-center justify-between gap-2 text-ink-3"
+                  <span className="font-display mt-0.5 block text-lg leading-tight font-normal text-ink tnum">
+                    {l.data.pct.toFixed(1)}%
+                  </span>
+                  <span className="block font-mono text-[11px] text-ink-3 tnum">
+                    n={l.data.count.toLocaleString("en-US")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Clean academic figure footnote & live cohort readout (borderless, no shaded box) */}
+          <figcaption className="mt-2 flex min-h-[28px] items-baseline border-t border-line pt-2.5">
+            <span className="sr-only" aria-live="polite" aria-atomic="true">
+              {liveStatus}
+            </span>
+            {activeProfile ? (
+              <div
+                key={activeProfile.cls}
+                className="fig01-readout-enter flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[11.5px] text-ink-2 tnum"
+              >
+                <span
+                  className="font-semibold"
+                  style={{ color: CLASS_META[activeProfile.cls].color }}
                 >
-                  <span>Select any stream to isolate its cohort profile.</span>
-                  <span className="hidden sm:inline">41 predictors · 0 missing</span>
-                </div>
-              )}
-            </div>
-          </FigurePlate>
+                  {CLASS_META[activeProfile.cls].label}
+                </span>
+                <span className="flex flex-wrap items-baseline gap-x-2">
+                  <span>
+                    Pass <strong className="font-semibold text-ink">{activeProfile.overallPassRatePct}%</strong>{" "}
+                    <span aria-hidden="true">·</span> Sem-2{" "}
+                    <strong className="font-semibold text-ink">{activeProfile.sem2ApprovedMean}</strong>{" "}
+                    units <span aria-hidden="true">·</span> Arrears{" "}
+                    <strong className="font-semibold text-ink">{activeProfile.tuitionArrearsPct}%</strong>
+                  </span>
+                  {pinnedCls && (
+                    <span className="hidden text-ink-3 sm:inline">
+                      <span aria-hidden="true">·</span> Esc to reset
+                    </span>
+                  )}
+                </span>
+              </div>
+            ) : (
+              <p
+                key="resting"
+                className="fig01-readout-enter font-display text-[13.5px] leading-snug text-ink-3 italic"
+              >
+                Select any stream to isolate its cohort profile. 41 predictors across 17 degree
+                programmes, zero missing values.
+              </p>
+            )}
+          </figcaption>
         </figure>
       </div>
 
-      {/* Ruled 4-column Key Findings Ledger | 2x2 on phones, 4-col on desktop; framed inside 1280x720 */}
-      <dl className="double-rule mt-7 grid grid-cols-2 border-b border-line-strong sm:mt-8 lg:grid-cols-4">
-        {ledger.map((item, i) => (
-          <div
-            key={item.label}
-            className={cn(
-              i % 2 === 0 ? "pe-1.5 sm:pe-2" : "border-s border-line ps-1.5 sm:ps-2",
-              i >= 2 && "border-t border-line lg:border-t-0",
-              i === 0
-                ? "lg:ps-0 lg:pe-2"
-                : i === 3
-                  ? "lg:border-s lg:border-line lg:ps-2 lg:pe-0"
-                  : "lg:border-s lg:border-line lg:px-2",
-            )}
-          >
-            <a
-              href={item.href}
-              className="editorial-rule-hover group block px-2 py-3.5 transition-colors duration-150 hover:bg-surface/80 sm:py-4 lg:px-3"
-            >
-              <dt className="flex items-start justify-between gap-1.5 text-[11px] leading-snug font-medium text-ink-2 sm:items-center sm:text-xs">
-                <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-xs"
-                    style={{ background: item.color }}
-                  />
-                  <span>{item.label}</span>
-                </span>
+      {/* Borderless 4-KPI typographic band: hairline top/bottom rules only, zero dots or vertical dividers */}
+      <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-ink/85 border-b border-line py-6 sm:mt-14 sm:py-7 lg:grid-cols-4 lg:gap-x-10">
+        {ledger.map((item) => (
+          <div key={item.label}>
+            <a href={item.href} className="group block">
+              <dt className="flex items-baseline justify-between gap-2 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-3 uppercase">
+                <span>{item.label}</span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="reveal-on-fine-hover hidden h-3.5 w-3.5 shrink-0 text-ink-3 sm:block"
+                  className="reveal-on-fine-hover hidden h-3 w-3 shrink-0 text-ink-3 sm:block"
                 />
               </dt>
-              <dd className="font-display mt-1.5 text-2xl font-normal tracking-[-0.02em] text-ink tnum sm:text-[2.1rem]">
+              <dd className="font-display mt-2 text-[2rem] leading-[1.04] font-normal tracking-[-0.025em] text-ink tnum underline-offset-[6px] group-hover:underline sm:text-[2.35rem]">
                 {item.value}
               </dd>
-              <div className="mt-0.5 font-mono text-[11px] leading-snug text-ink-3">{item.sub}</div>
+              <div className="mt-1.5 text-[12px] leading-snug text-ink-3">{item.sub}</div>
             </a>
           </div>
         ))}
