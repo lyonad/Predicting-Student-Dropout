@@ -14,7 +14,7 @@ export type CalloutTone =
 
 const TONE_MAP: Record<CalloutTone, { wrap: string; kicker: string; body: string }> = {
   ink: {
-    wrap: "border-s-2 border-ink bg-surface/80",
+    wrap: "border-s-2 border-ink bg-ink/[0.03]",
     kicker: "text-ink",
     body: "text-ink-2",
   },

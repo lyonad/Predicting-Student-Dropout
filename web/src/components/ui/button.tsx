@@ -51,6 +51,7 @@ export function buttonClasses({
     "tactile-press inline-flex shrink-0 cursor-pointer items-center justify-center rounded-none font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45",
     VARIANT_STYLES[variant],
     variant === "icon" ? ICON_SIZE_STYLES[size] : SIZE_STYLES[size],
+    variant === "ghost" && "px-0",
     className,
   );
 }

@@ -221,7 +221,7 @@ export function Playbook() {
         })}
       </div>
 
-      <p className="mt-4 text-center font-mono text-[11px] text-ink-3">
+      <p className="mt-4 text-start font-mono text-[11px] text-ink-3">
         Illustrative policy thresholds | validate and recalibrate locally before operational
         enforcement.
       </p>

@@ -88,7 +88,7 @@ function MetricExplorer({
   const fmt = (v: number) => (def.pct ? `${(v * 100).toFixed(2)}%` : v.toFixed(4));
 
   return (
-    <Card padding="lg" className="flex h-full flex-col">
+    <Card padding="lg" className="flex flex-col">
       <div>
         <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
           Holdout discrimination · N = 885
@@ -241,7 +241,7 @@ function OperationalFrontier({
   };
 
   return (
-    <Card padding="lg" className="flex h-full flex-col">
+    <Card padding="lg" className="flex flex-col">
       <div>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">

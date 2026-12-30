@@ -621,7 +621,7 @@ function Detail({
               id="compare-student-select"
               value={compareSpecimen ? compareSpecimen.id : ""}
               onChange={(e) => onChangeCompareId(e.target.value)}
-              className="min-h-11 w-full max-w-full cursor-pointer border border-line-strong bg-transparent px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:w-auto sm:py-1 sm:text-[11px]"
+              className="min-h-11 w-full max-w-full cursor-pointer border border-line-strong bg-transparent px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:h-8 sm:min-h-0 sm:w-auto sm:py-0 sm:text-[11px]"
             >
               <option value="">Compare slope…</option>
               {UNIQUE_SPECIMENS.filter((x) => x.id !== s.id).map((x) => (
@@ -697,7 +697,7 @@ function Detail({
           onClearCompare={() => onChangeCompareId("")}
         />
 
-        <div className="flex flex-col justify-between border-t border-line pt-3.5">
+        <div className="flex flex-col justify-between pt-1">
           <div className="border-b border-line pb-3.5">
             <div className="flex items-baseline justify-between text-xs">
               <span className="font-mono text-[11px] tracking-[0.11em] text-ink-3 uppercase">

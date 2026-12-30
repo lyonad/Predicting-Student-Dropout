@@ -373,7 +373,7 @@ export function CommandPalette() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.16 } }}
           exit={{ opacity: 0, transition: { duration: 0.1 } }}
-          className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-ink/40 px-4 pt-[min(8dvh,2.5rem)] backdrop-blur-[2px] sm:pt-[min(12dvh,6rem)]"
+          className="fixed inset-0 z-[var(--z-modal)] flex items-start justify-center bg-ink/45 px-4 pt-[min(8dvh,2.5rem)] backdrop-blur-[2px] sm:pt-[min(12dvh,6rem)]"
           onClick={() => setOpen(false)}
           onKeyDown={handleDialogKeyDown}
         >
@@ -383,7 +383,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
             exit={{ opacity: 0, y: -5, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-md border border-line-strong border-t-2 border-t-ink bg-surface shadow-modal"
+            className="w-full max-w-xl overflow-hidden rounded-none border border-ink bg-surface"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 py-3 transition-colors focus-within:border-ink">
               <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
@@ -411,7 +411,7 @@ export function CommandPalette() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close index"
-                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-sm border border-line text-ink-3 transition-colors hover:border-ink hover:bg-bg-2 hover:text-ink sm:h-8 sm:w-8"
+                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-none border border-line text-ink-3 transition-colors hover:border-ink hover:bg-bg-2 hover:text-ink sm:h-8 sm:w-8"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -481,7 +481,7 @@ export function CommandPalette() {
                             onPointerEnter={() => setCursor(index)}
                             onClick={() => go(item)}
                             className={cn(
-                              "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-start transition-colors",
+                              "flex w-full cursor-pointer items-center gap-3 rounded-none px-3 py-2 text-start transition-colors",
                               active ? "bg-bg-2 text-ink" : "text-ink-2 hover:bg-bg-2/45",
                             )}
                           >

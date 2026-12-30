@@ -335,7 +335,7 @@ export function Simulator() {
               type="button"
               onClick={() => setLoadedFrom(null)}
               aria-label="Dismiss loaded student badge"
-              className="cursor-pointer rounded-sm p-0.5 hover:bg-catboost/15"
+              className="cursor-pointer rounded-none p-0.5 hover:bg-catboost/15"
             >
               <X className="h-3 w-3" aria-hidden="true" />
             </button>
@@ -370,10 +370,10 @@ export function Simulator() {
         </Button>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left: tactile inputs | 1:3 Gestalt label-to-track vs row-to-row bonding */}
         <FigurePlate className="py-5 lg:col-span-5">
-          <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
+          <div className="mb-4 font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
             Student profile inputs
           </div>
           <div className="space-y-6">

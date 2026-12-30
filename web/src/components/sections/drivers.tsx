@@ -337,8 +337,8 @@ export function Drivers() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
-          <FigurePlate id="fig-06" className="py-5 sm:py-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
+          <FigurePlate id="fig-06" className="pt-2.5 pb-5 sm:pt-3 sm:pb-6">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-3">
               <div>
                 <div
                   aria-live="polite"
@@ -606,6 +606,7 @@ export function Drivers() {
                     <FilterChip
                       active={domainFilter === null}
                       onClick={() => setDomainFilter(null)}
+                      className="px-2"
                     >
                       All domains
                     </FilterChip>
@@ -615,6 +616,7 @@ export function Drivers() {
                         active={domainFilter === d}
                         dotColor={c}
                         onClick={() => setDomainFilter((cur) => (cur === d ? null : d))}
+                        className="px-2"
                       >
                         {d === "Engineered Velocity" ? "Engineered" : d}
                       </FilterChip>

@@ -80,9 +80,9 @@ export function Lab() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between py-5 sm:py-6">
+          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between pt-2.5 pb-5 sm:pt-3 sm:pb-6">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-2.5">
                 <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
                   Fig. 07. <span className="font-normal text-ink-2 normal-case tracking-normal">36 raw vs. 41 engineered features</span>
                 </span>

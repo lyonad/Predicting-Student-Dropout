@@ -134,8 +134,8 @@ function ConfigPanel() {
   };
 
   return (
-    <FigurePlate className="py-5 sm:py-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+    <FigurePlate className="pt-2.5 pb-5 sm:pt-3 sm:pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3">
         <div>
           <div className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
             Selected hyperparameters
@@ -317,10 +317,10 @@ function PublicationPanel() {
   };
 
   return (
-    <div id="publication" className="mt-14 scroll-mt-6">
+    <div id="publication" className="mt-10 scroll-mt-6">
       <FigurePlate
         className={cn(
-          "py-5 transition-shadow duration-200 sm:py-6",
+          "pt-3 pb-5 transition-shadow duration-200 sm:pt-3.5 sm:pb-6",
           flash && "ring-2 ring-catboost/60",
         )}
       >
@@ -539,14 +539,14 @@ function LiteraturePanel() {
   const shown = expanded || query.trim() ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
-    <div id="references" className="mt-14 scroll-mt-6">
+    <div id="references" className="mt-10 scroll-mt-6">
       <FigurePlate
         className={cn(
-          "py-5 transition-shadow duration-200 sm:py-6",
+          "pt-2.5 pb-5 transition-shadow duration-200 sm:pt-3 sm:pb-6",
           flash && "ring-2 ring-catboost/60",
         )}
       >
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3">
           <div>
             <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
               Bibliography · {FULL_REFERENCES.length} peer-reviewed sources
@@ -727,7 +727,7 @@ export function Stack() {
         </FigurePlate>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-10">
         <ConfigPanel />
       </div>
 

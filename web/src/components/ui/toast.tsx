@@ -88,8 +88,7 @@ export function ToastProvider() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
             exit={{ opacity: 0, y: -5, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
-            style={{ boxShadow: "var(--shadow-md), var(--shadow-ink-specular)" }}
-            className="pointer-events-auto flex items-start gap-2.5 rounded-sm border border-ink-border-strong bg-ink-bg px-3.5 py-2.5 text-ink-fg"
+            className="pointer-events-auto flex items-start gap-2.5 rounded-none border border-ink-border-strong bg-ink-bg px-3.5 py-2.5 text-ink-fg"
           >
             <span
               aria-hidden="true"
@@ -107,7 +106,7 @@ export function ToastProvider() {
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Dismiss notification"
-              className="-me-1 grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-fg-muted transition-colors hover:bg-ink-surface-2 hover:text-ink-fg sm:h-7 sm:w-7"
+              className="-me-1 grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-none text-ink-fg-muted transition-colors hover:bg-ink-surface-2 hover:text-ink-fg sm:h-7 sm:w-7"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

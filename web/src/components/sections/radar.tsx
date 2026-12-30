@@ -727,8 +727,8 @@ export function Radar() {
       />
 
       <div className="mt-10">
-        <FigurePlate id="fig-05" className="py-5 sm:py-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+        <FigurePlate id="fig-05" className="pt-2.5 pb-5 sm:pt-3 sm:pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
             <span className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
               Fig. 05. <span className="font-normal text-ink-2 normal-case tracking-normal">Holdout risk ranking (N = {TOTAL})</span>
             </span>

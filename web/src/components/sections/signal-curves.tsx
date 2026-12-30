@@ -957,8 +957,8 @@ export function SignalCurves({
   const [view, setView] = useState<ViewMode>("roc");
 
   return (
-    <FigurePlate id="fig-04" className="py-5 sm:py-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+    <FigurePlate id="fig-04" className="pt-2.5 pb-5 sm:pt-3 sm:pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3">
         <div>
           <div className="font-mono text-[11px] tracking-[0.085em] text-ink-3 uppercase">
             <strong className="font-semibold text-ink">Fig. 04.</strong> Ranking, calibration &amp; fold stability ({model})
