@@ -603,7 +603,7 @@ function Confusion({
         </div>
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         <div className="grid grid-cols-[auto_1fr] gap-x-2">
           <div />
           <div className="mb-1.5 grid grid-cols-3 gap-1.5 text-center font-mono text-[11px] text-ink-3">
@@ -651,7 +651,7 @@ function Confusion({
                       setPinnedCell((cur) => (cur?.[0] === r && cur?.[1] === c ? null : [r, c]))
                     }
                     className={cn(
-                      "relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm border px-1 py-1.5 transition-colors duration-150",
+                      "relative flex min-h-[78px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm border px-1 py-1.5 transition-colors duration-150 sm:aspect-square sm:min-h-0",
                       isActive && "z-10 ring-2 ring-ink",
                     )}
                     style={{
@@ -744,7 +744,7 @@ function PerClass({
         </div>
       </div>
 
-      <div className="p-6 sm:p-7">
+      <div className="p-4 sm:p-6 lg:p-7">
         <h3 className="font-display text-2xl font-normal tracking-[-0.015em] text-ink">
           Strong at the extremes; <span className="italic text-enrolled">ambiguous</span> in the
           middle.
@@ -1132,7 +1132,7 @@ function Verdict() {
   return (
     <FigurePlate
       id="verdict"
-      className="double-rule plate-ticks border-t-0 bg-surface-chart p-6 sm:p-8"
+      className="double-rule plate-ticks border-t-0 bg-surface-chart p-4 sm:p-6 lg:p-8"
       style={{ "--band-bg": "var(--surface-chart)" } as React.CSSProperties}
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">

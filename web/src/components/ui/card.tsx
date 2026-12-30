@@ -10,8 +10,8 @@ export type CardPadding = "none" | "sm" | "md" | "lg";
 const PADDING_MAP: Record<CardPadding, string> = {
   none: "",
   sm: "p-4",
-  md: "p-5",
-  lg: "p-6 sm:p-7",
+  md: "p-4 sm:p-5",
+  lg: "p-4 sm:p-6 lg:p-7",
 };
 
 export type CardProps = HTMLAttributes<HTMLDivElement> & {

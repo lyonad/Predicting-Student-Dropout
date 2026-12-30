@@ -361,7 +361,7 @@ export function Simulator() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
         {/* Left: tactile inputs | 1:3 Gestalt label-to-track vs row-to-row bonding */}
-        <FigurePlate className="p-5 lg:col-span-5">
+        <FigurePlate className="p-4 sm:p-5 lg:col-span-5">
           <div className="mb-5 border-b border-line pb-2.5 font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
             Student profile inputs
           </div>
@@ -526,7 +526,7 @@ export function Simulator() {
                   className={cn(
                     "rounded-sm border p-2.5",
                     r.highlight
-                      ? "border-engineered/50 bg-engineered/[0.08]"
+                      ? "col-span-2 border-engineered/50 bg-engineered/[0.08] @md:col-span-1"
                       : "border-line bg-bg/70",
                   )}
                 >

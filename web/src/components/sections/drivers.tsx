@@ -334,7 +334,7 @@ export function Drivers() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <FigurePlate id="fig-06" className="p-5 sm:p-7">
+          <FigurePlate id="fig-06" className="p-4 sm:p-6 lg:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
               <div>
                 <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
@@ -484,10 +484,10 @@ export function Drivers() {
                               onClick={() =>
                                 setExpandedFeature((cur) => (cur === r.feature ? null : r.feature))
                               }
-                              className="w-full cursor-pointer space-y-1.5 px-2.5 py-2.5 text-left sm:grid sm:grid-cols-[26px_228px_1fr_54px_18px] sm:items-center sm:gap-3 sm:space-y-0"
+                              className="w-full cursor-pointer space-y-1.5 px-2.5 py-2.5 text-left md:grid md:grid-cols-[24px_minmax(152px,208px)_1fr_52px_16px] md:items-center md:gap-3 md:space-y-0"
                             >
-                              <div className="flex items-center justify-between gap-2 sm:contents">
-                                <div className="flex min-w-0 items-center gap-2 sm:contents">
+                              <div className="flex items-center justify-between gap-2 md:contents">
+                                <div className="flex min-w-0 items-center gap-2 md:contents">
                                   <span className="font-mono text-[11px] text-ink-3 tnum">
                                     {String(i + 1).padStart(2, "0")}
                                   </span>
@@ -504,7 +504,7 @@ export function Drivers() {
                                   </span>
                                 </div>
                                 <span
-                                  className="shrink-0 font-mono text-xs tnum sm:hidden"
+                                  className="shrink-0 font-mono text-xs tnum md:hidden"
                                   style={{ color: accent }}
                                 >
                                   {(r.v * 100).toFixed(1)}%
@@ -522,7 +522,7 @@ export function Drivers() {
                               </div>
 
                               <span
-                                className="hidden text-right font-mono text-xs font-medium tnum sm:block"
+                                className="hidden text-right font-mono text-xs font-medium tnum md:block"
                                 style={{ color: accent }}
                               >
                                 {(r.v * 100).toFixed(1)}%
@@ -530,7 +530,7 @@ export function Drivers() {
                               <ChevronDown
                                 aria-hidden="true"
                                 className={cn(
-                                  "hidden h-3.5 w-3.5 text-ink-3 transition-transform duration-150 sm:block",
+                                  "hidden h-3.5 w-3.5 text-ink-3 transition-transform duration-150 md:block",
                                   isExpanded && "rotate-180 text-ink",
                                 )}
                               />

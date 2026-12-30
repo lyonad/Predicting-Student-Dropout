@@ -719,7 +719,7 @@ export function Radar() {
       />
 
       <div className="mt-10">
-        <FigurePlate id="fig-05" className="p-5 sm:p-7">
+        <FigurePlate id="fig-05" className="p-4 sm:p-6 lg:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
             <div className="flex items-center gap-1.5">
               <span className="font-mono text-[11px] font-semibold tracking-[0.095em] text-ink uppercase">
@@ -829,7 +829,7 @@ export function Radar() {
             </span>
           </div>
 
-          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_310px]">
+          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_276px] xl:grid-cols-[minmax(0,1fr)_310px]">
             <div className="min-w-0">
               <CohortRadarCanvas
                 cls={prep.cls}

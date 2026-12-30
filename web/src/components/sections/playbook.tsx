@@ -65,7 +65,7 @@ export function Playbook() {
       />
 
       {/* exception: EX-03 | Inverted dark archival climax plate highlighting 87.0% Tier 1-3 capture */}
-      <div className="ink-climax mt-10 rounded-sm border border-ink-border bg-ink-bg p-6 text-ink-fg shadow-xs sm:p-8">
+      <div className="ink-climax mt-10 rounded-sm border border-ink-border bg-ink-bg p-5 text-ink-fg shadow-xs sm:p-7 lg:p-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-center">
           <div className="md:col-span-4">
             <div className="font-mono text-[11px] tracking-[0.095em] text-ink-fg-muted uppercase">
@@ -179,7 +179,7 @@ export function Playbook() {
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
                   <div
-                    className="font-display text-4xl font-normal tracking-[-0.02em] tnum"
+                    className="font-display text-3xl font-normal tracking-[-0.02em] tnum xl:text-4xl"
                     style={{ color: m.accent }}
                   >
                     <CountUp to={t.dropoutRatePct} decimals={1} suffix="%" />

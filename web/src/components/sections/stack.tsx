@@ -126,7 +126,7 @@ function ConfigPanel() {
   };
 
   return (
-    <FigurePlate className="p-5 sm:p-7">
+    <FigurePlate className="p-4 sm:p-6 lg:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
           <div className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
@@ -309,7 +309,7 @@ function PublicationPanel() {
     <div id="publication" className="mt-14 scroll-mt-20">
       <FigurePlate
         className={cn(
-          "p-5 transition-shadow duration-200 sm:p-7",
+          "p-4 transition-shadow duration-200 sm:p-6 lg:p-7",
           flash && "ring-2 ring-catboost/60",
         )}
       >
@@ -533,7 +533,7 @@ function LiteraturePanel() {
     <div id="references" className="mt-14 scroll-mt-20">
       <FigurePlate
         className={cn(
-          "p-5 transition-shadow duration-200 sm:p-7",
+          "p-4 transition-shadow duration-200 sm:p-6 lg:p-7",
           flash && "ring-2 ring-catboost/60",
         )}
       >
@@ -695,7 +695,7 @@ export function Stack() {
               <div className="mb-2.5 font-mono text-[11px] font-semibold tracking-[0.09em] text-ink-3 uppercase">
                 Verified runtime
               </div>
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] tnum">
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] tnum lg:grid-cols-1 xl:grid-cols-2">
                 {runtimeSpecs.map(([k, v]) => (
                   <div
                     key={k}

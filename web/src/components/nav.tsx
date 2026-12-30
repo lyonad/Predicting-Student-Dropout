@@ -200,13 +200,13 @@ export function Nav() {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+          className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8"
         >
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {isHome ? (
               <a
                 href="#top"
-                className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5"
                 aria-label="Beacon | home"
               >
                 {brandContent}
@@ -214,7 +214,7 @@ export function Nav() {
             ) : (
               <Link
                 href="/"
-                className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5"
                 aria-label="Beacon | return to monograph home"
               >
                 {brandContent}
@@ -222,15 +222,15 @@ export function Nav() {
             )}
 
             {activeChapter && (
-              <span className="hidden items-center gap-1.5 truncate font-mono text-[11px] text-ink-3 sm:inline-flex">
+              <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] text-ink-3">
                 <span aria-hidden="true">/</span>
-                <span className="font-medium text-ink tnum">§{activeChapter.num}</span>
-                <span className="truncate text-ink-2">{activeChapter.label}</span>
+                <span className="shrink-0 font-medium text-ink tnum">§{activeChapter.num}</span>
+                <span className="hidden truncate text-ink-2 sm:inline">{activeChapter.label}</span>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-4 lg:gap-5">
             <ul className="hidden items-center gap-7 md:flex">
               {PRIMARY_ANCHORS.map((anchor) => {
                 const isGroupActive = isHome && active !== "" && anchor.match.has(active);
@@ -367,12 +367,12 @@ export function Nav() {
         </AnimatePresence>
       </header>
 
-      {/* Minimal scroll side-rail chapter index (desktop margin only, appears below hero) */}
+      {/* Minimal scroll side-rail chapter index (appears only when outer margin >= 70px, never overlaps 1280px/150% scale) */}
       {isHome && (
         <aside
           aria-label="Section index"
           className={cn(
-            "print-hide fixed top-1/2 right-3 z-[var(--z-sticky)] hidden -translate-y-1/2 flex-col items-end gap-0.5 transition-opacity duration-200 xl:flex 2xl:right-6",
+            "print-hide fixed top-1/2 right-3 z-[var(--z-sticky)] hidden -translate-y-1/2 flex-col items-end gap-0.5 transition-opacity duration-200 min-[1420px]:flex 2xl:right-6",
             pastHero ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >

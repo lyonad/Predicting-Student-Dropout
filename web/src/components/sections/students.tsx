@@ -604,8 +604,8 @@ function Detail({
           </div>
         </div>
 
-        <div className="print-hide flex flex-wrap items-center gap-2">
-          <div className="relative">
+        <div className="print-hide flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="relative w-full sm:w-auto">
             <label htmlFor="compare-student-select" className="sr-only">
               Compare slope with another holdout student
             </label>
@@ -613,7 +613,7 @@ function Detail({
               id="compare-student-select"
               value={compareSpecimen ? compareSpecimen.id : ""}
               onChange={(e) => onChangeCompareId(e.target.value)}
-              className="min-h-11 cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:py-1 sm:text-[11px]"
+              className="min-h-11 w-full max-w-full cursor-pointer rounded-sm border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-base font-medium text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-8 sm:w-auto sm:py-1 sm:text-[11px]"
             >
               <option value="">Compare slope…</option>
               {UNIQUE_SPECIMENS.filter((x) => x.id !== s.id).map((x) => (
@@ -944,7 +944,7 @@ export function Students() {
           onKeyDown={handlePanelKeyDown}
           aria-label="Holdout case browser. Use left and right arrow keys to switch cases."
           className={cn(
-            "grid gap-0 transition-shadow duration-200 lg:grid-cols-[240px_1fr]",
+            "grid gap-0 transition-shadow duration-200 lg:grid-cols-[216px_1fr] xl:grid-cols-[236px_1fr]",
             flash && "ring-2 ring-catboost/60",
           )}
         >
@@ -1000,7 +1000,7 @@ export function Students() {
             })}
           </div>
 
-          <div className="@container p-5 sm:p-7">
+          <div className="@container p-4 sm:p-6 lg:p-7">
             <AnimatePresence mode="wait">
               <Detail
                 s={current}

@@ -33,10 +33,10 @@ export function Marquee() {
   return (
     <section
       aria-label="Top consensus predictive signals"
-      className="mt-6 border-y border-line bg-bg-band py-12 sm:mt-10 sm:py-16"
+      className="mt-4 border-y border-line bg-bg-band py-10 sm:mt-6 sm:py-12 xl:mt-8 xl:py-14"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3.5">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3.5 sm:mb-7">
           <div className="space-y-1">
             <div className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
               Leading retention signals
@@ -54,7 +54,7 @@ export function Marquee() {
           </a>
         </div>
 
-        <ol className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid grid-cols-1 gap-x-7 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:gap-x-8">
           {top5.map((it) => (
             <li key={it.raw}>
               <button

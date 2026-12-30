@@ -965,7 +965,7 @@ export function SignalCurves({
   const [view, setView] = useState<ViewMode>("roc");
 
   return (
-    <FigurePlate id="fig-04" className="p-5 sm:p-7">
+    <FigurePlate id="fig-04" className="p-4 sm:p-6 lg:p-7">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <div>
           <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">

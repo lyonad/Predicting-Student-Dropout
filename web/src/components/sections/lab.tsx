@@ -80,7 +80,7 @@ export function Lab() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between p-5 sm:p-7">
+          <FigurePlate id="fig-07" className="flex h-full flex-col justify-between p-4 sm:p-6 lg:p-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
                 <div className="flex items-center gap-1.5">
