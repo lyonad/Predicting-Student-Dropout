@@ -948,7 +948,7 @@ export function Students() {
             flash && "ring-2 ring-catboost/60",
           )}
         >
-          <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto border-b border-line py-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:divide-y lg:divide-line/70 lg:border-e lg:border-b-0 lg:pe-4">
+          <div className="grid grid-cols-2 gap-1.5 border-b border-line py-3 sm:grid-cols-4 lg:flex lg:flex-col lg:gap-0 lg:divide-y lg:divide-line/70 lg:border-e lg:border-b-0 lg:pe-4">
             {list.map((s) => {
               const active = s.id === current.id;
               const color = CLASS_META[s.trueClass as OutcomeClass].color;
@@ -961,23 +961,23 @@ export function Students() {
                   aria-pressed={active}
                   onClick={() => setSel(s.id)}
                   className={cn(
-                    "flex shrink-0 snap-start cursor-pointer items-center justify-between gap-3 border-s-2 px-3 py-2.5 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px]",
+                    "flex min-w-0 cursor-pointer items-center justify-between gap-2 border-s-2 px-2.5 py-2 text-start transition-colors duration-150 focus-visible:outline-offset-[-2px] lg:gap-3 lg:px-3 lg:py-2.5",
                     active
-                      ? "border-s-ink bg-bg/70 text-ink"
+                      ? "border-s-ink bg-bg/80 text-ink"
                       : "border-s-transparent text-ink-2 hover:bg-bg/40 hover:text-ink",
                   )}
                 >
-                  <span className="flex items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2 lg:gap-2.5">
                     <span
                       aria-hidden="true"
                       className="h-2.5 w-2.5 shrink-0 rounded-xs"
                       style={{ background: color }}
                     />
-                    <span>
-                      <span className="block font-mono text-xs font-semibold text-ink">
+                    <span className="min-w-0">
+                      <span className="block truncate font-mono text-xs font-semibold text-ink">
                         {s.id}
                       </span>
-                      <span className="block font-mono text-[11px] text-ink-3 tnum">
+                      <span className="block truncate font-mono text-[10.5px] text-ink-3 tnum sm:text-[11px]">
                         {s.profile.overallPassRatePct.toFixed(0)}% pass · {s.trueClass}
                       </span>
                     </span>

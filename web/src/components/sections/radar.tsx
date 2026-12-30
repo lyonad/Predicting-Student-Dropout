@@ -771,9 +771,9 @@ export function Radar() {
                   {t}%
                 </span>
               </label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap">
                 {PRESETS.map((p) => (
-                  <FilterChip key={p.label} active={t === p.t} onClick={() => setT(p.t)}>
+                  <FilterChip key={p.label} active={t === p.t} onClick={() => setT(p.t)} className="justify-center">
                     {p.label}
                   </FilterChip>
                 ))}
@@ -781,7 +781,7 @@ export function Radar() {
                   tone="catboost"
                   active={t === prep.optimalT}
                   onClick={() => setT(prep.optimalT)}
-                  className="tnum"
+                  className="justify-center tnum"
                 >
                   Optimal F1 ({prep.optimalT}%)
                 </FilterChip>

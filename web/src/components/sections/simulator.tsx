@@ -305,17 +305,20 @@ export function Simulator() {
       />
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
-        {PRESETS.map((p) => (
-          <Button
-            key={p.id}
-            variant={activePreset === p.id ? "primary" : "secondary"}
-            size="sm"
-            aria-pressed={activePreset === p.id}
-            onClick={() => applyPreset(p.id)}
-          >
-            {p.label}
-          </Button>
-        ))}
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+          {PRESETS.map((p) => (
+            <Button
+              key={p.id}
+              variant={activePreset === p.id ? "primary" : "secondary"}
+              size="sm"
+              aria-pressed={activePreset === p.id}
+              onClick={() => applyPreset(p.id)}
+              className="w-full sm:w-auto"
+            >
+              {p.label}
+            </Button>
+          ))}
+        </div>
 
         {loadedFrom && (
           <Badge tone="catboost" className="gap-1.5 py-1">

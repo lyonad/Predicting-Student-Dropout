@@ -33,6 +33,7 @@ export function Nav() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [nearFooter, setNearFooter] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -43,6 +44,7 @@ export function Nav() {
     let currentActive = "";
     let currentScrolled = false;
     let currentPastHero = false;
+    let currentNearFooter = false;
 
     const update = () => {
       rafPending = false;
@@ -58,6 +60,13 @@ export function Nav() {
       if (nextPastHero !== currentPastHero) {
         currentPastHero = nextPastHero;
         setPastHero(nextPastHero);
+      }
+
+      const footer = document.querySelector("footer");
+      const nextNearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.72 : false;
+      if (nextNearFooter !== currentNearFooter) {
+        currentNearFooter = nextNearFooter;
+        setNearFooter(nextNearFooter);
       }
 
       let next = "";
@@ -290,7 +299,7 @@ export function Nav() {
           </div>
         </nav>
 
-        {/* Sleek editorial Contents drawer housing all 9 monograph chapters */}
+        {/* Sleek editorial Contents drawer overlaid below nav (absolute so opening/closing never shifts scroll targets) */}
         <AnimatePresence>
           {open && (
             <motion.div
@@ -300,7 +309,7 @@ export function Nav() {
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 0.16, ease: EASE_EDITORIAL } }}
               exit={{ opacity: 0, y: -4, transition: { duration: 0.11, ease: EASE_EDITORIAL } }}
-              className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line border-b border-b-ink/85 bg-bg"
             >
               <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
                 <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
@@ -367,13 +376,13 @@ export function Nav() {
         </AnimatePresence>
       </header>
 
-      {/* Minimal scroll side-rail chapter index (appears only when outer margin >= 70px, never overlaps 1280px/150% scale) */}
+      {/* Minimal scroll side-rail chapter index (hidden on Hero, narrow viewports, and dark Footer) */}
       {isHome && (
         <aside
           aria-label="Section index"
           className={cn(
             "print-hide fixed top-1/2 right-3 z-[var(--z-sticky)] hidden -translate-y-1/2 flex-col items-end gap-0.5 transition-opacity duration-200 min-[1420px]:flex 2xl:right-6",
-            pastHero ? "opacity-100" : "pointer-events-none opacity-0",
+            pastHero && !nearFooter ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >
           <ol className="flex flex-col items-end">
@@ -385,7 +394,7 @@ export function Nav() {
                     href={`#${ch.id}`}
                     aria-label={`Section ${ch.num}: ${ch.label}`}
                     aria-current={isCurrent ? "true" : undefined}
-                    tabIndex={pastHero ? 0 : -1}
+                    tabIndex={pastHero && !nearFooter ? 0 : -1}
                     className="flex h-7 items-center gap-2 py-1 ps-2 pe-0.5 text-end"
                   >
                     <span className="pointer-events-none absolute right-full me-2 border border-line bg-bg px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">

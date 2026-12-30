@@ -306,7 +306,7 @@ function PublicationPanel() {
   };
 
   return (
-    <div id="publication" className="mt-14 scroll-mt-20">
+    <div id="publication" className="mt-14 scroll-mt-6">
       <FigurePlate
         className={cn(
           "py-5 transition-shadow duration-200 sm:py-6",
@@ -530,7 +530,7 @@ function LiteraturePanel() {
   const shown = expanded || query.trim() ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
-    <div id="references" className="mt-14 scroll-mt-20">
+    <div id="references" className="mt-14 scroll-mt-6">
       <FigurePlate
         className={cn(
           "py-5 transition-shadow duration-200 sm:py-6",

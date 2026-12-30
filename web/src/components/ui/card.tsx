@@ -26,7 +26,7 @@ export function Card({ padding = "none", className, children, ...rest }: CardPro
 /** Academic figure/table anchor with top ink rule and bottom hairline. */
 export function FigurePlate({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("figure-frame scroll-mt-20", className)} {...rest}>
+    <div className={cn("figure-frame scroll-mt-6", className)} {...rest}>
       {children}
     </div>
   );
@@ -46,7 +46,7 @@ export function FigureHeader({ label, title, meta, anchorId, className }: Figure
     <div
       id={anchorId}
       className={cn(
-        "flex scroll-mt-20 flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-b border-line py-2.5",
+        "flex scroll-mt-6 flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-b border-line py-2.5",
         className,
       )}
     >
@@ -105,7 +105,7 @@ export function SectionBand({
       data-tone={tone}
       style={bandStyle}
       className={cn(
-        "section-frame scroll-mt-16",
+        "section-frame",
         tone === "vellum" ? "border-y border-line/85 bg-bg-band" : "bg-bg",
         compact ? "py-10 sm:py-14" : RHYTHM_STYLE[rhythm],
         className,

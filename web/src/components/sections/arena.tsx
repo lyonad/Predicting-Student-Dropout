@@ -88,7 +88,7 @@ function MetricExplorer({
   const fmt = (v: number) => (def.pct ? `${(v * 100).toFixed(2)}%` : v.toFixed(4));
 
   return (
-    <Card padding="lg" className="flex h-full flex-col justify-between">
+    <Card padding="lg" className="flex h-full flex-col">
       <div>
         <div className="mb-3 font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
           Holdout discrimination · N = 885
@@ -235,13 +235,13 @@ function OperationalFrontier({
     ModelName,
     { dx: number; dy: number; anchor: "start" | "end"; tag: string }
   > = {
-    LightGBM: { dx: 13, dy: -11, anchor: "start", tag: "Fastest retrain" },
-    CatBoost: { dx: 20, dy: -2, anchor: "start", tag: "Fastest batch scoring" },
-    XGBoost: { dx: -12, dy: 18, anchor: "end", tag: "Peak ROC-AUC" },
+    LightGBM: { dx: 13, dy: -13, anchor: "start", tag: "Fastest retrain" },
+    CatBoost: { dx: 20, dy: -4, anchor: "start", tag: "Fastest batch scoring" },
+    XGBoost: { dx: -12, dy: 16, anchor: "end", tag: "Peak ROC-AUC" },
   };
 
   return (
-    <Card padding="lg" className="flex h-full flex-col justify-between">
+    <Card padding="lg" className="flex h-full flex-col">
       <div>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-mono text-[11px] tracking-[0.095em] text-ink-3 uppercase">
@@ -435,7 +435,7 @@ function OperationalFrontier({
                   </text>
                   <text
                     x={cx + lo.dx}
-                    y={cy + lo.dy + 11}
+                    y={cy + lo.dy + 14.5}
                     textAnchor={lo.anchor}
                     fill={INK.muted}
                     className="font-mono text-[9.5px]"
@@ -1351,12 +1351,12 @@ export function Arena() {
               onClick={() => setSelected(m)}
               aria-pressed={active}
               className={cn(
-                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] px-3 py-5 text-start transition-colors lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
+                "tactile-press card grid h-full w-full cursor-pointer grid-rows-[1fr_auto] px-0 py-5 text-start transition-[border-color,opacity] duration-150 lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-0",
                 active
-                  ? "border-b-ink bg-bg-band/60"
-                  : "hover:bg-bg-band/30",
+                  ? "border-b-2 border-b-ink opacity-100"
+                  : "border-b border-b-line opacity-80 hover:border-b-line-strong hover:opacity-100",
               )}
-              style={{ borderTopWidth: "2px", borderTopColor: meta.color }}
+              style={{ borderTopWidth: active ? "3px" : "2px", borderTopColor: meta.color }}
             >
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

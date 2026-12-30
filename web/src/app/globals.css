@@ -201,7 +201,7 @@ html {
   font-kerning: normal;
   font-synthesis: none;
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 3.5rem;
   scrollbar-gutter: stable;
 }
 
@@ -707,6 +707,79 @@ input[type="range"].beacon-range:focus-visible {
 
 .fig01-replay-spin {
   animation: fig01-replay-turn 520ms cubic-bezier(0.19, 1, 0.22, 1) 1;
+}
+
+/* Height-aware opening spread calibration for 125% (1536×735) & 150% (1280×610) desktop scales */
+@media screen and (min-width: 1024px) and (max-height: 820px) {
+  .hero-section {
+    padding-top: 0.875rem;
+    padding-bottom: 1rem;
+  }
+  .hero-spread {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 1.3rem + 1.85vw, 3.05rem);
+  }
+  .hero-meta {
+    margin-top: 0.75rem;
+  }
+  .hero-abstract {
+    margin-top: 0.75rem;
+    font-size: 0.90625rem;
+    line-height: 1.56;
+  }
+  .hero-cta {
+    margin-top: 1rem;
+  }
+  .hero-canvas {
+    height: 256px;
+  }
+  .hero-ledger {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  .hero-ledger-val {
+    margin-top: 0.25rem;
+    font-size: 1.85rem;
+  }
+}
+
+@media screen and (min-width: 1024px) and (max-height: 670px) {
+  .hero-section {
+    padding-top: 0.5rem;
+    padding-bottom: 0.625rem;
+  }
+  .hero-spread {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .hero-title {
+    font-size: clamp(1.85rem, 1.2rem + 1.6vw, 2.55rem);
+  }
+  .hero-meta {
+    margin-top: 0.5rem;
+  }
+  .hero-abstract {
+    margin-top: 0.5rem;
+    font-size: 0.84375rem;
+    line-height: 1.5;
+  }
+  .hero-cta {
+    margin-top: 0.75rem;
+  }
+  .hero-canvas {
+    height: 212px;
+  }
+  .hero-ledger {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+  .hero-ledger-val {
+    margin-top: 0.125rem;
+    font-size: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

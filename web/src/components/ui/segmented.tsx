@@ -49,7 +49,7 @@ export function Segmented<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 border-b border-line",
+        "inline-flex max-w-full flex-wrap items-center gap-x-3.5 gap-y-1 border-b border-line sm:gap-x-5",
         className,
       )}
     >
@@ -69,10 +69,10 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              "relative -mb-px inline-flex min-w-11 cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 sm:min-w-0",
+              "relative -mb-px inline-flex cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150",
               size === "sm"
-                ? "min-h-11 px-0.5 py-2 text-xs sm:min-h-8 sm:py-1.5"
-                : "min-h-11 px-0.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5",
+                ? "min-h-11 px-0.5 py-2 text-[11.5px] sm:min-h-8 sm:py-1.5 sm:text-xs"
+                : "min-h-11 px-0.5 py-2 text-[12.5px] sm:min-h-9 sm:py-1.5 sm:text-[13px]",
               active ? "text-ink" : "text-ink-3 hover:text-ink",
             )}
           >

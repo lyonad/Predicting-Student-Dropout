@@ -70,7 +70,7 @@ export function Footer() {
               </a>{" "}
               <span aria-hidden="true">·</span>{" "}
               <Link
-                className="text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+                className="inline-flex min-h-8 items-center px-0.5 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
                 href="/#publication"
               >
                 Cite
@@ -121,7 +121,7 @@ export function Footer() {
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+              className="inline-flex min-h-8 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
             >
               Open Access ({PUBLICATION.license})
               <span className="sr-only"> (opens in new tab)</span>
@@ -129,7 +129,7 @@ export function Footer() {
             <span aria-hidden="true">·</span>
             <Link
               href="/#boundaries"
-              className="inline-flex min-h-6 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
+              className="inline-flex min-h-8 items-center py-1 text-ink-fg-2 underline underline-offset-2 hover:text-ink-fg"
             >
               Scope &amp; terms of use
             </Link>

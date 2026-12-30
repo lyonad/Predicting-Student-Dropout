@@ -121,7 +121,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto flex max-w-[1280px] flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0"
+      className="hero-section mx-auto flex max-w-[1280px] scroll-mt-16 flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0"
     >
       {/* Classic publication folio masthead (crisp hairline rules, generous spacing) */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink/85 border-b border-line py-2 font-mono text-[11px] tracking-[0.065em] text-ink-3 uppercase">
@@ -157,15 +157,15 @@ export function Hero() {
       </div>
 
       {/* exception: EX-01 | Asymmetric 42/58 open-canvas spread vertically centered inside the first viewport */}
-      <div className="my-auto grid items-start gap-7 py-6 sm:gap-8 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-6 xl:gap-14 xl:py-8">
+      <div className="hero-spread my-auto grid items-start gap-7 py-6 sm:gap-8 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-6 xl:gap-14 xl:py-8">
         {/* Left editorial column (5 cols) */}
         <div className="lg:col-span-5">
-          <h1 className="font-display font-display-tight text-[length:var(--text-hero)] leading-[1.04] font-medium tracking-[-0.028em] text-balance text-ink">
+          <h1 className="hero-title font-display font-display-tight text-[length:var(--text-hero)] leading-[1.04] font-medium tracking-[-0.028em] text-balance text-ink">
             Predicting student dropout before year two.
           </h1>
 
           {/* Restrained journal byline (no decorative vertical accent bar) */}
-          <div className="mt-4 space-y-0.5 xl:mt-5">
+          <div className="hero-meta mt-4 space-y-0.5 xl:mt-5">
             <div className="font-mono text-[11px] font-medium tracking-[0.075em] text-ink uppercase sm:text-[11.5px]">
               {PUBLICATION.authorsShort}
             </div>
@@ -182,7 +182,7 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="mt-4 max-w-[46ch] text-[14.5px] leading-[1.64] text-ink-2 sm:text-[15px] xl:mt-5 xl:text-[15.5px] xl:leading-[1.68]">
+          <p className="hero-abstract mt-4 max-w-[46ch] text-[14.5px] leading-[1.64] text-ink-2 sm:text-[15px] xl:mt-5 xl:text-[15.5px] xl:leading-[1.68]">
             A rigorous benchmark of <strong className="font-medium text-ink">CatBoost</strong>,{" "}
             <strong className="font-medium text-ink">XGBoost</strong>, and{" "}
             <strong className="font-medium text-ink">LightGBM</strong> across{" "}
@@ -192,7 +192,7 @@ export function Hero() {
           </p>
 
           {/* Editorial CTA hierarchy: one sharp primary action + clean underlined typographic links */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-x-6 xl:mt-7">
+          <div className="hero-cta mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-x-6 xl:mt-7">
             <a
               href="#radar"
               data-beacon-cta="hero-radar"
@@ -231,7 +231,7 @@ export function Hero() {
         {/* Right open-canvas Figure 1 (7 cols): borderless editorial illustration floating on paper */}
         <figure
           id="fig-01"
-          className="@container scroll-mt-20 border-t border-ink/85 pt-2.5 lg:col-span-7 xl:pt-3"
+          className="@container scroll-mt-6 border-t border-ink/85 pt-2.5 lg:col-span-7 xl:pt-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="text-[12.5px] leading-snug text-ink-2 sm:text-[13px]">
@@ -268,7 +268,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative mt-1.5 h-[228px] w-full sm:h-[268px] lg:h-[286px] xl:h-[320px] 2xl:h-[344px]">
+          <div className="hero-canvas relative mt-1.5 h-[228px] w-full sm:h-[268px] lg:h-[286px] xl:h-[320px] 2xl:h-[344px]">
             <FlowCanvas
               className="block h-full w-full"
               activeClass={activeCls}
@@ -372,7 +372,7 @@ export function Hero() {
       </div>
 
       {/* Borderless 4-KPI typographic band anchored cleanly to the bottom of the opening viewport */}
-      <dl className="mt-2 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-ink/85 border-b border-line py-5 sm:gap-x-8 lg:mt-0 lg:grid-cols-4 lg:gap-x-8 xl:gap-x-10 xl:py-6">
+      <dl className="hero-ledger mt-2 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-ink/85 border-b border-line py-5 sm:gap-x-8 lg:mt-0 lg:grid-cols-4 lg:gap-x-8 xl:gap-x-10 xl:py-6">
         {ledger.map((item) => (
           <div key={item.label} className="min-w-0">
             <a href={item.href} className="group block">
@@ -383,7 +383,7 @@ export function Hero() {
                   className="reveal-on-fine-hover hidden h-3 w-3 shrink-0 text-ink-3 sm:block"
                 />
               </dt>
-              <dd className="font-display mt-1.5 text-[1.6rem] leading-[1.06] font-normal tracking-[-0.025em] whitespace-nowrap text-ink tnum underline-offset-[5px] group-hover:underline sm:text-[2rem] xl:mt-2 xl:text-[2.25rem]">
+              <dd className="hero-ledger-val font-display mt-1.5 text-[1.6rem] leading-[1.06] font-normal tracking-[-0.025em] whitespace-nowrap text-ink tnum underline-offset-[5px] group-hover:underline sm:text-[2rem] xl:mt-2 xl:text-[2.25rem]">
                 {item.value}
               </dd>
               <div className="mt-1 text-[11.5px] leading-snug text-ink-3 sm:text-[12px]">

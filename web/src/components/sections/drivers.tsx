@@ -406,9 +406,9 @@ export function Drivers() {
                     <SearchInput
                       value={searchQuery}
                       onChange={setSearchQuery}
-                      placeholder="Filter 41 signals by name or domain…"
+                      placeholder="Filter 41 signals…"
                       ariaLabel="Filter predictive signals"
-                      className="min-w-[210px] flex-1"
+                      className="min-w-[180px] flex-1"
                     />
                     {!searchQuery.trim() && totalMatching > TOP && (
                       <Button
