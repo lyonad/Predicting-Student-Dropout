@@ -1,4 +1,4 @@
-# Beacon | Student Dropout & Academic Success Benchmark
+# BoostEd | Student Dropout & Academic Success Benchmark
 
 An extended interactive research companion to the published study **"Comparison of XGBoost, LightGBM, and CatBoost Algorithms for Student Dropout and Academic Success Prediction"** (**Lyon Ambrosio Djuanda & Riza Arifudin**, *Journal of Information Systems and Informatics*, Vol.&nbsp;8, No.&nbsp;6, pp.&nbsp;7323–7354, Dec 2026 | [doi:10.63158/journalisi.v8i6.1963](https://doi.org/10.63158/journalisi.v8i6.1963)).
 
@@ -10,7 +10,7 @@ Every number, curve, probability, confusion matrix, correlation value, and stude
 
 - **Article:** Djuanda, L. A., & Arifudin, R. (2026). *Comparison of XGBoost, LightGBM, and CatBoost Algorithms for Student Dropout and Academic Success Prediction*. Journal of Information Systems and Informatics, 8(6), 7323–7354.
 - **DOI:** https://doi.org/10.63158/journalisi.v8i6.1963 · **PDF (Version of Record):** https://journal-isi.org/index.php/isi/article/download/1963/1116
-- **Companion Scope:** All core holdout metrics (`78.53%` / `77.85%` / `77.51%` accuracy, `71.79%` macro F1, `0.8950` ROC-AUC, per-class metrics, 5-fold CV, confusion matrices, and McNemar 2×2 tests) match the published JISI PDF identically. Beacon additionally surfaces extended post-typeset diagnostics (36-vs-41 feature ablation, 95% bootstrap equivalence CIs, 10-bin Brier calibration, 10-run timing benchmarks, and the Vo et al. 2026 baseline comparison), documented transparently in `#publication`.
+- **Companion Scope:** All core holdout metrics (`78.53%` / `77.85%` / `77.51%` accuracy, `71.79%` macro F1, `0.8950` ROC-AUC, per-class metrics, 5-fold CV, confusion matrices, and McNemar 2×2 tests) match the published JISI PDF identically. BoostEd additionally surfaces extended post-typeset diagnostics (36-vs-41 feature ablation, 95% bootstrap equivalence CIs, 10-bin Brier calibration, 10-run timing benchmarks, and the Vo et al. 2026 baseline comparison), documented transparently in `#publication`.
 
 ---
 

@@ -12,8 +12,8 @@ export function Footer() {
         <div className="grid gap-8 border-b border-ink-border pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <div className="mb-3 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.09em] text-ink-fg-muted uppercase">
-              <BeaconMark variant="dark" className="h-4 w-4" />
-              <span>Colophon · Beacon Research Companion</span>
+              <BeaconMark variant="dark" className="h-5 w-[22px]" />
+              <span>Colophon · BoostEd Research Companion</span>
             </div>
             <h2 className="font-display font-display-tight text-[clamp(2rem,1.5rem+1.65vw,3rem)] leading-[1.07] font-medium tracking-[-0.025em] text-balance text-ink-fg">
               Scores flag risk; advisors change outcomes.

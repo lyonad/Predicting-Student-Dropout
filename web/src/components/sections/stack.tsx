@@ -484,7 +484,7 @@ function PublicationPanel() {
         <Callout tone="catboost" kicker="Extended Companion Note" className="mt-5 text-xs sm:text-[13px]">
           All core holdout metrics (accuracy 78.53% / 77.85% / 77.51%, macro F1 71.79%, ROC-AUC
           0.8950, per-class scores, 5-fold CV, confusion matrices, and McNemar 2×2 tests) match the
-          published JISI Version of Record identically. As an extended interactive companion, Beacon
+          published JISI Version of Record identically. As an extended interactive companion, BoostEd
           additionally includes follow-up diagnostic analyses completed after the September 2026
           typeset revision: the 36-vs-41 feature ablation, 95% bootstrap equivalence intervals
           (±2.5%), 10-bin Brier calibration curves, 10-run mean ± SD timing benchmarks (the

@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-**Beacon** (`web/`) is a standalone, static, English-language interactive research companion presenting the published study *"Comparison of XGBoost, LightGBM, and CatBoost Algorithms for Student Dropout and Academic Success Prediction"* (Djuanda & Arifudin, *Journal of Information Systems and Informatics*, Vol. 8, No. 6, pp. 7323–7354, Dec 2026, `doi:10.63158/journalisi.v8i6.1963`; Polytechnic Institute of Portalegre cohort, `N = 4,424`, 41 features, 3 classes). Success means every visual, metric, and argument is natively engineered in the web interface from exact exported research data (never reusing static PNG charts from `outputs/figures/`), so both public visitors and academic experts trust and effortlessly navigate the findings.
+**BoostEd** (`web/`) is a standalone, static, English-language interactive research companion presenting the published study *"Comparison of XGBoost, LightGBM, and CatBoost Algorithms for Student Dropout and Academic Success Prediction"* (Djuanda & Arifudin, *Journal of Information Systems and Informatics*, Vol. 8, No. 6, pp. 7323–7354, Dec 2026, `doi:10.63158/journalisi.v8i6.1963`; Polytechnic Institute of Portalegre cohort, `N = 4,424`, 41 features, 3 classes). Success means every visual, metric, and argument is natively engineered in the web interface from exact exported research data (never reusing static PNG charts from `outputs/figures/`), so both public visitors and academic experts trust and effortlessly navigate the findings.
 
 ## Positioning
 

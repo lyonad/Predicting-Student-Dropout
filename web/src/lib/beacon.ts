@@ -33,7 +33,7 @@ export function getSiteUrl(): string {
   if (process.env.NODE_ENV === "production" && !warnedMissingSiteUrl) {
     warnedMissingSiteUrl = true;
     console.warn(
-      "[Beacon] NEXT_PUBLIC_SITE_URL is unset; canonical, sitemap, and OpenGraph URLs fall back to http://localhost:3000.",
+      "[BoostEd] NEXT_PUBLIC_SITE_URL is unset; canonical, sitemap, and OpenGraph URLs fall back to http://localhost:3000.",
     );
   }
   return "http://localhost:3000";

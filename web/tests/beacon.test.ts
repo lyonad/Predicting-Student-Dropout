@@ -26,7 +26,7 @@ import {
   queueBeaconAction,
 } from "@/lib/beacon";
 
-describe("Beacon Data Integrity", () => {
+describe("BoostEd Data Integrity", () => {
   it("conserves exact 80/20 stratified cohort counts across full, train, and test splits", () => {
     assert.equal(CLASS_DISTRIBUTION.full.total, 4424);
     assert.equal(CLASS_DISTRIBUTION.train.total, 3539);
@@ -118,17 +118,17 @@ describe("FlowCanvas Physics & Geometry Engine", () => {
   });
 });
 
-describe("Beacon Core Utilities", () => {
+describe("BoostEd Core Utilities", () => {
   it("resolves public site origin safely across env overrides and invalid inputs", () => {
     const prevSite = process.env.NEXT_PUBLIC_SITE_URL;
     const prevVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
     try {
-      process.env.NEXT_PUBLIC_SITE_URL = "https://beacon.example.edu/monograph/";
-      assert.equal(getSiteUrl(), "https://beacon.example.edu");
+      process.env.NEXT_PUBLIC_SITE_URL = "https://boosted.example.edu/monograph/";
+      assert.equal(getSiteUrl(), "https://boosted.example.edu");
 
       process.env.NEXT_PUBLIC_SITE_URL = "not a valid url";
-      process.env.VERCEL_PROJECT_PRODUCTION_URL = "beacon-prod.vercel.app";
-      assert.equal(getSiteUrl(), "https://beacon-prod.vercel.app");
+      process.env.VERCEL_PROJECT_PRODUCTION_URL = "boosted-prod.vercel.app";
+      assert.equal(getSiteUrl(), "https://boosted-prod.vercel.app");
 
       delete process.env.NEXT_PUBLIC_SITE_URL;
       delete process.env.VERCEL_PROJECT_PRODUCTION_URL;

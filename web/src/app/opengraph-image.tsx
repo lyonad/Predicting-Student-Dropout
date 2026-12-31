@@ -1,14 +1,18 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { PUBLICATION } from "@/lib/beacon";
 import { CLASS_INK, INK, MODEL_INK, SURFACE } from "@/lib/tokens";
 import { CLASS_DISTRIBUTION, MASTER_METRICS, TIER_EMPIRICAL } from "@/data/extractedData";
 
 export const alt =
-  "Beacon | Student Dropout & Academic Success Benchmark (Djuanda & Arifudin, JISI 2026)";
+  "BoostEd | Student Dropout & Academic Success Benchmark (Djuanda & Arifudin, JISI 2026)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBytes = await readFile(path.join(process.cwd(), "public", "logo.png"));
+  const logoSrc = `data:image/png;base64,${logoBytes.toString("base64")}`;
   const cat = MASTER_METRICS.CatBoost;
   const xgb = MASTER_METRICS.XGBoost;
   const fullTotal = CLASS_DISTRIBUTION.full.total;
@@ -50,24 +54,15 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                gap: 3,
-                width: 26,
-                height: 26,
-                padding: 4,
-                border: `2px solid ${INK.primary}`,
-                background: SURFACE.paper,
-              }}
-            >
-              <div style={{ width: 15, height: 3, background: CLASS_INK.Graduate }} />
-              <div style={{ width: 6, height: 3, background: CLASS_INK.Enrolled }} />
-              <div style={{ width: 10, height: 3, background: CLASS_INK.Dropout }} />
-            </div>
-            <span style={{ fontWeight: 700, color: INK.primary }}>BEACON</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logoSrc}
+              alt=""
+              width={32}
+              height={28}
+              style={{ objectFit: "contain" }}
+            />
+            <span style={{ fontWeight: 700, color: INK.primary }}>BOOSTED</span>
             <span>·</span>
             <span>{`${PUBLICATION.journalShort} VOL. ${PUBLICATION.volume}, NO. ${PUBLICATION.issue} (${PUBLICATION.year})`}</span>
           </div>

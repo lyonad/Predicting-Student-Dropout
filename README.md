@@ -1,6 +1,6 @@
 # Student Dropout & Academic Success | Boosting Comparison
 
-> Proyek perbandingan ilmiah antara **XGBoost**, **LightGBM**, dan **CatBoost** pada dataset [UCI Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) (`N = 4.424`, 41 fitur), dilengkapi aplikasi web penelitian interaktif **Beacon** (`web/`).
+> Proyek perbandingan ilmiah antara **XGBoost**, **LightGBM**, dan **CatBoost** pada dataset [UCI Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) (`N = 4.424`, 41 fitur), dilengkapi aplikasi web penelitian interaktif **BoostEd** (`web/`).
 
 ---
 
@@ -67,16 +67,16 @@ Artikel ilmiah dari proyek ini telah resmi terbit (*Open Access*, CC BY 4.0) pad
 │   ├── export_web_data.py       # Ekstraktor data terverifikasi ke web/src/data/*.ts
 │   ├── generate_flowchart.py    # Generator diagram alur penelitian (00_research_steps.png)
 │   └── README.md                # Dokumentasi lengkap skrip utilitas
-├── web/                         # Aplikasi web interaktif Beacon (Next.js 16 + React 19 + Tailwind v4 + D3)
+├── web/                         # Aplikasi web interaktif BoostEd (Next.js 16 + React 19 + Tailwind v4 + D3)
 │   ├── src/                     # App Router, 9 bab interaktif, UI kit, data terverifikasi, tokens
-│   └── README.md                # Panduan arsitektur, bab interaktif, build & deployment Beacon
+│   └── README.md                # Panduan arsitektur, bab interaktif, build & deployment BoostEd
 ├── outputs/
 │   ├── models/                  # Model terlatih: catboost.cbm, lightgbm.pkl, xgboost.pkl
 │   ├── figures/                 # 13 figur PNG resolusi tinggi untuk analisis & naskah
 │   └── reports/                 # 9 file laporan CSV & JSON (metrik, ablasi, CI, kalibrasi, timing)
 ├── manuscript/                  # Naskah ilmiah JISI, cover letter revisi, & laporan publikasi UNNES
 ├── archives/                    # Arsip snapshot / zip distribusi (diabaikan git)
-├── PRODUCT.md                   # Spesifikasi produk & prinsip dual-audience Beacon
+├── PRODUCT.md                   # Spesifikasi produk & prinsip dual-audience BoostEd
 ├── DESIGN_SYSTEM.md             # Arsitektur desain, token OKLCH, Exception Registry & kontrak cetak
 ├── DESIGN_ROADMAP.md            # Evolution Ledger (Pass 1–6+), scorecard 12 dimensi & anti-regression locks
 ├── DESIGN_QA_CHECKLIST.md       # Daftar cek QA permanen (WCAG, print A4 PDF, pointer, build)
@@ -128,9 +128,9 @@ Untuk menyinkronkan ulang `web/src/data/extractedData.ts` dan `web/src/data/refe
 python scripts/export_web_data.py
 ```
 
-### 3. Aplikasi Web Interaktif Beacon (`web/`)
+### 3. Aplikasi Web Interaktif BoostEd (`web/`)
 
-Beacon adalah monograf riset statis berbahasa Inggris yang dibangun dengan **Next.js 16.5.3 (App Router, Turbopack)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, dan **D3** (tanpa backend dan tanpa data dummy; seluruh visualisasi digambar langsung di browser dari ekspor data nyata).
+BoostEd adalah monograf riset statis berbahasa Inggris yang dibangun dengan **Next.js 16.5.3 (App Router, Turbopack)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, dan **D3** (tanpa backend dan tanpa data dummy; seluruh visualisasi digambar langsung di browser dari ekspor data nyata).
 
 ```bash
 cd web
@@ -232,12 +232,12 @@ data/data.csv (4.424 × 36)
 
 ## Dokumentasi Terkait
 
-- [`web/README.md`](./web/README.md) | Panduan lengkap aplikasi web interaktif Beacon (bab, arsitektur, build, deployment).
+- [`web/README.md`](./web/README.md) | Panduan lengkap aplikasi web interaktif BoostEd (bab, arsitektur, build, deployment).
 - [`scripts/README.md`](./scripts/README.md) | Dokumentasi `export_web_data.py` dan `generate_flowchart.py`.
 - [`data/README.md`](./data/README.md) | Metadata dan kamus lengkap 36 fitur dataset UCI #697.
 - [`PRODUCT.md`](./PRODUCT.md) | Spesifikasi produk dan prinsip desain dual-audience.
-- [`DESIGN_GUARDRAILS.md`](./DESIGN_GUARDRAILS.md) | Ringkasan 1 halaman seluruh aturan anti-regresi & standar kontributor Beacon.
-- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Sistem desain Beacon (token OKLCH, tipografi 2-font, Exception Registry `EX-01`–`EX-07`, kontrak aksesibilitas & cetak A4).
+- [`DESIGN_GUARDRAILS.md`](./DESIGN_GUARDRAILS.md) | Ringkasan 1 halaman seluruh aturan anti-regresi & standar kontributor BoostEd.
+- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Sistem desain BoostEd (token OKLCH, tipografi 2-font, Exception Registry `EX-01`–`EX-07`, kontrak aksesibilitas & cetak A4).
 - [`DESIGN_ROADMAP.md`](./DESIGN_ROADMAP.md) | Evolution Ledger (Pass 1–6+), scorecard 12 dimensi, dan anti-regression locks.
 - [`DESIGN_QA_CHECKLIST.md`](./DESIGN_QA_CHECKLIST.md) | Daftar cek QA permanen sebelum rilis.
 

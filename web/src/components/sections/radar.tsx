@@ -660,7 +660,7 @@ export function Radar() {
 
   const copySummary = async () => {
     const md = [
-      `- **Beacon Risk Radar Snapshot** (N = ${TOTAL} holdout, ${DROPOUTS} observed dropouts)`,
+      `- **BoostEd Risk Radar Snapshot** (N = ${TOTAL} holdout, ${DROPOUTS} observed dropouts)`,
       `- Model: \`${model}\` · Threshold: \`P(dropout) >= ${t}%\``,
       `- Flagged: \`${flagged}/${TOTAL} (${((flagged / TOTAL) * 100).toFixed(1)}%)\` · Captured: \`${tp}/${DROPOUTS} (${(recall * 100).toFixed(1)}% recall)\` · Alert precision: \`${(precision * 100).toFixed(1)}%\` · Missed: \`${missed}\` · False alarms: \`${falseAlarms}\` (${fpE} enrolled, ${fpG} graduate)`,
     ].join("\n");

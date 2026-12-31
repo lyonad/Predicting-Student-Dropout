@@ -1,9 +1,10 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Ownable data-honest brand mark matching app/icon.svg:
- * Three horizontal lithographic bars encode the exact Portalegre cohort outcome mix
- * (Graduate 49.9%, Still enrolled 17.9%, Dropout 32.1%) inside an archival monograph frame.
+ * Exclusive BoostEd brand mark rendered from /logo.png (814×722 RGBA).
+ * On dark surfaces (`variant="dark"`), a crisp archival paper backing preserves
+ * legibility of the logo's deep navy geometry.
  */
 export function BeaconMark({
   variant = "light",
@@ -14,49 +15,24 @@ export function BeaconMark({
 }) {
   const isDark = variant === "dark";
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
+    <span
       aria-hidden="true"
-      className={cn("shrink-0", className)}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center",
+        isDark && "bg-ink-fg p-[2px]",
+        className,
+      )}
     >
-      <rect
-        x="1"
-        y="1"
-        width="22"
-        height="22"
-        rx="1.5"
-        fill={isDark ? "var(--ink-surface)" : "var(--bg)"}
-        stroke={isDark ? "var(--ink-fg)" : "var(--ink)"}
-        strokeWidth="1.5"
+      <Image
+        src="/logo.png"
+        alt=""
+        width={814}
+        height={722}
+        sizes="32px"
+        priority
+        className="h-full w-full object-contain"
       />
-      {/* 49.9% Graduate */}
-      <rect
-        x="4.5"
-        y="5.5"
-        width="14.5"
-        height="2.75"
-        fill={isDark ? "var(--ink-accent-emerald)" : "var(--graduate)"}
-      />
-      {/* 17.9% Still enrolled */}
-      <rect
-        x="4.5"
-        y="10.625"
-        width="5.75"
-        height="2.75"
-        fill={isDark ? "var(--ink-accent-amber)" : "var(--enrolled)"}
-      />
-      {/* 32.1% Dropout */}
-      <rect
-        x="4.5"
-        y="15.75"
-        width="9.5"
-        height="2.75"
-        fill={isDark ? "var(--ink-accent-crimson)" : "var(--dropout)"}
-      />
-    </svg>
+    </span>
   );
 }
 

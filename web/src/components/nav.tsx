@@ -196,9 +196,9 @@ export function Nav() {
 
   const brandContent = (
     <>
-      <BeaconMark className="h-[18px] w-[18px]" />
+      <BeaconMark className="h-[22px] w-[25px]" />
       <span className="font-display text-[1.35rem] leading-none font-medium tracking-[-0.025em] text-ink">
-        Beacon
+        BoostEd
       </span>
       <span className="hidden font-mono text-[11px] tracking-[0.07em] text-ink-3 uppercase sm:inline">
         JISI 2026
@@ -224,7 +224,7 @@ export function Nav() {
               <a
                 href="#top"
                 className="inline-flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5"
-                aria-label="Beacon | home"
+                aria-label="BoostEd | home"
               >
                 {brandContent}
               </a>
@@ -232,7 +232,7 @@ export function Nav() {
               <Link
                 href="/"
                 className="inline-flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5"
-                aria-label="Beacon | return to monograph home"
+                aria-label="BoostEd | return to monograph home"
               >
                 {brandContent}
               </Link>

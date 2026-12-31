@@ -46,7 +46,7 @@ export default function NotFound() {
             </span>
             <span>Missing folio</span>
           </div>
-          <span>Beacon Research Companion</span>
+          <span>BoostEd Research Companion</span>
         </div>
 
         {/* exception: EX-07 | Broadsheet erratum 404 plate preserving open-canvas monograph shell */}

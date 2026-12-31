@@ -16,7 +16,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Beacon render error:", error);
+    console.error("BoostEd render error:", error);
   }, [error]);
 
   return (
@@ -31,8 +31,8 @@ export default function ErrorPage({
             Runtime recovery
           </span>
           <span className="inline-flex items-center gap-1.5 text-ink">
-            <BeaconMark className="h-3.5 w-3.5" />
-            Beacon
+            <BeaconMark className="h-4 w-[18px]" />
+            BoostEd
           </span>
         </div>
 
@@ -41,7 +41,7 @@ export default function ErrorPage({
             A visualization failed to render cleanly.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-pretty text-ink-2 sm:text-[15px]">
-            No data was lost; Beacon is a fully static research companion. Retry rendering this
+            No data was lost; BoostEd is a fully static research companion. Retry rendering this
             view or return to the top of the monograph.
           </p>
 

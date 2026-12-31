@@ -280,7 +280,7 @@ export function Simulator() {
 
   const copySummary = async () => {
     const md = [
-      `- **Beacon Counterfactual Sandbox Profile**`,
+      `- **BoostEd Counterfactual Sandbox Profile**`,
       `- Inputs: S1 ${state.sem1Approved}/${state.sem1Enrolled} u (${state.sem1Grade.toFixed(1)}/20) · S2 ${state.sem2Approved}/${state.sem2Enrolled} u (${state.sem2Grade.toFixed(1)}/20) · Tuition: ${state.tuitionUpToDate ? "Up to date" : "Overdue"} · Scholarship: ${state.scholarship ? "Yes" : "No"}`,
       `- Engineered ratios: AR₁ ${(ratios.ar1 * 100).toFixed(0)}% · AR₂ ${(ratios.ar2 * 100).toFixed(0)}% · Δ Grade ${ratios.gradeDelta >= 0 ? "+" : ""}${ratios.gradeDelta.toFixed(1)} · Total passed ${ratios.totalApproved} · Overall pass rate ${(ratios.overallPassRate * 100).toFixed(0)}%`,
       `- Assigned tier: **${tierMeta.badge} | ${tierMeta.title}** (${tierData.dropoutRatePct.toFixed(1)}% holdout dropout rate, n = ${tierData.total})`,

@@ -25,7 +25,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "Beacon | Student Dropout & Academic Success Benchmark",
+  title: "BoostEd | Student Dropout & Academic Success Benchmark",
+  icons: {
+    icon: [{ url: "/logo.png", type: "image/png" }],
+    apple: "/apple-icon",
+  },
   description:
     "Extended interactive research companion to Djuanda & Arifudin (JISI, Vol. 8, No. 6, 2026) comparing XGBoost, LightGBM, and CatBoost on 4,424 undergraduate records from the Polytechnic Institute of Portalegre.",
   authors: PUBLICATION.authors.map((a) => ({ name: a.name })),
@@ -40,10 +44,10 @@ export const metadata: Metadata = {
     "Journal of Information Systems and Informatics",
   ],
   openGraph: {
-    siteName: "Beacon",
+    siteName: "BoostEd",
     locale: "en_US",
     url: "/",
-    title: "Beacon | Student Dropout & Academic Success Benchmark",
+    title: "BoostEd | Student Dropout & Academic Success Benchmark",
     description:
       "Extended interactive companion to Djuanda & Arifudin (JISI 2026, doi:10.63158/journalisi.v8i6.1963): cohort profiles, holdout cases, ROC/calibration diagnostics, threshold tradeoffs, and intervention tiers.",
     type: "article",
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Beacon | Student Dropout & Academic Success Benchmark",
+    title: "BoostEd | Student Dropout & Academic Success Benchmark",
     description:
       "Interactive GBDT benchmark of CatBoost, XGBoost, and LightGBM on 4,424 undergraduate records (JISI 2026).",
   },

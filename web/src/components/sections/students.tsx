@@ -565,7 +565,7 @@ function Detail({
 
   const copyDossier = async () => {
     const lines = [
-      `- **Beacon Holdout Dossier | Student ${s.id}** (Observed: \`${s.trueClass}\`, Category: ${s.category})`,
+      `- **BoostEd Holdout Dossier | Student ${s.id}** (Observed: \`${s.trueClass}\`, Category: ${s.category})`,
       `- Academic signals: Overall pass rate \`${p.overallPassRatePct.toFixed(1)}%\` · S1 ${p.sem1Approved}/${p.sem1Enrolled} u (${p.sem1Grade.toFixed(1)}/20) → S2 ${p.sem2Approved}/${p.sem2Enrolled} u (${p.sem2Grade.toFixed(1)}/20) · Tuition: ${p.tuitionUpToDate ? "Up to date" : "Overdue"} · Age: ${p.age}`,
       `- Model verdicts (${consensusLabel}): ${MODELS.map((m) => `${m}→${s.preds[m]} (${Math.round(Math.max(...s.probs[m]) * 100)}%)`).join(" · ")}`,
     ];

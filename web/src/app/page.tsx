@@ -21,7 +21,7 @@ const SCHOLARLY_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   headline: PUBLICATION.title,
-  name: "Beacon | Student Dropout & Academic Success Benchmark",
+  name: "BoostEd | Student Dropout & Academic Success Benchmark",
   description:
     "Extended interactive research companion comparing XGBoost, LightGBM, and CatBoost across 4,424 undergraduate records from the Polytechnic Institute of Portalegre.",
   inLanguage: "en",
