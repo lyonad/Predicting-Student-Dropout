@@ -119,10 +119,75 @@ export function Hero() {
   ];
 
   return (
-    <section
-      id="top"
-      className="hero-section mx-auto flex max-w-[1280px] scroll-mt-16 flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0"
-    >
+    <section id="top" className="relative scroll-mt-16 overflow-x-clip">
+      {/* Architectural drafting backdrop: hairline graph grid + slow orbital compass arcs in outer margins */}
+      <div
+        aria-hidden="true"
+        className="print-hide pointer-events-none absolute inset-0 overflow-hidden select-none"
+      >
+        <div className="hero-blueprint-grid absolute inset-0" />
+        <svg
+          viewBox="0 0 1920 920"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          className="absolute inset-0 h-full w-full"
+        >
+          {/* Subtle 1280px reading-sheet vertical margin rails on wide viewports */}
+          <line x1="320" y1="0" x2="320" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.65" />
+          <line x1="1600" y1="0" x2="1600" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.65" />
+
+          {/* Left outer margin: concentric compass & slowly rotating orbital arc */}
+          <g stroke="var(--line-strong)">
+            <circle cx="96" cy="460" r="220" strokeWidth="1" opacity="0.45" />
+            <circle
+              cx="96"
+              cy="460"
+              r="320"
+              strokeWidth="1"
+              strokeDasharray="4 7"
+              opacity="0.62"
+              className="hero-orbit-cw"
+            />
+            <circle cx="96" cy="460" r="430" strokeWidth="0.9" opacity="0.32" />
+          </g>
+
+          {/* Right outer margin: counter-rotating orbital compass arcs */}
+          <g stroke="var(--line-strong)">
+            <circle cx="1824" cy="420" r="205" strokeWidth="1" opacity="0.42" />
+            <circle
+              cx="1824"
+              cy="420"
+              r="310"
+              strokeWidth="1"
+              strokeDasharray="5 8"
+              opacity="0.6"
+              className="hero-orbit-ccw"
+            />
+            <circle cx="1824" cy="420" r="435" strokeWidth="0.9" opacity="0.3" />
+          </g>
+
+          {/* Large subtle sweeping tangent meridian */}
+          <circle
+            cx="960"
+            cy="1180"
+            r="960"
+            stroke="var(--line-strong)"
+            strokeWidth="0.85"
+            strokeDasharray="2 6"
+            opacity="0.34"
+          />
+
+          {/* Cartographic registration crosshairs (+) in outer margins */}
+          <g stroke="var(--ink-3)" strokeWidth="1" opacity="0.35">
+            <path d="M144 184v12M138 190h12" />
+            <path d="M144 724v12M138 730h12" />
+            <path d="M1776 184v12M1770 190h12" />
+            <path d="M1776 724v12M1770 730h12" />
+          </g>
+        </svg>
+      </div>
+
+      <div className="hero-section relative z-10 mx-auto flex max-w-[1280px] flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0">
       {/* Classic publication folio masthead (crisp hairline rules, generous spacing) */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink/85 border-b border-line py-2 font-mono text-[11px] tracking-[0.065em] text-ink-3 uppercase">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:gap-x-2.5">
@@ -393,6 +458,7 @@ export function Hero() {
           </div>
         ))}
       </dl>
+      </div>
     </section>
   );
 }
