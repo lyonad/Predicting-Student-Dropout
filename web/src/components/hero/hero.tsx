@@ -120,11 +120,12 @@ export function Hero() {
 
   return (
     <section id="top" className="relative scroll-mt-16 overflow-x-clip">
-      {/* Architectural drafting backdrop: hairline graph grid + slow orbital compass arcs in outer margins */}
+      {/* Architectural drafting backdrop: soft base behind content + varied-weight bold pattern strictly masked to outer empty gutters */}
       <div
         aria-hidden="true"
         className="print-hide pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
+        {/* Soft ambient base layer everywhere (always gentle behind/near components and text) */}
         <div className="hero-blueprint-grid absolute inset-0" />
         <svg
           viewBox="0 0 1920 920"
@@ -132,59 +133,123 @@ export function Hero() {
           fill="none"
           className="absolute inset-0 h-full w-full"
         >
-          {/* Subtle 1280px reading-sheet vertical margin rails on wide viewports */}
-          <line x1="320" y1="0" x2="320" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.65" />
-          <line x1="1600" y1="0" x2="1600" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.65" />
-
-          {/* Left outer margin: concentric compass & slowly rotating orbital arc */}
-          <g stroke="var(--line-strong)">
-            <circle cx="96" cy="460" r="220" strokeWidth="1" opacity="0.45" />
-            <circle
-              cx="96"
-              cy="460"
-              r="320"
-              strokeWidth="1"
-              strokeDasharray="4 7"
-              opacity="0.62"
-              className="hero-orbit-cw"
-            />
-            <circle cx="96" cy="460" r="430" strokeWidth="0.9" opacity="0.32" />
-          </g>
-
-          {/* Right outer margin: counter-rotating orbital compass arcs */}
-          <g stroke="var(--line-strong)">
-            <circle cx="1824" cy="420" r="205" strokeWidth="1" opacity="0.42" />
-            <circle
-              cx="1824"
-              cy="420"
-              r="310"
-              strokeWidth="1"
-              strokeDasharray="5 8"
-              opacity="0.6"
-              className="hero-orbit-ccw"
-            />
-            <circle cx="1824" cy="420" r="435" strokeWidth="0.9" opacity="0.3" />
-          </g>
-
-          {/* Large subtle sweeping tangent meridian */}
+          <line x1="320" y1="0" x2="320" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.5" />
+          <line x1="1600" y1="0" x2="1600" y2="920" stroke="var(--line)" strokeWidth="1" opacity="0.5" />
           <circle
             cx="960"
             cy="1180"
             r="960"
             stroke="var(--line-strong)"
-            strokeWidth="0.85"
+            strokeWidth="0.9"
             strokeDasharray="2 6"
-            opacity="0.34"
+            opacity="0.28"
           />
-
-          {/* Cartographic registration crosshairs (+) in outer margins */}
-          <g stroke="var(--ink-3)" strokeWidth="1" opacity="0.35">
-            <path d="M144 184v12M138 190h12" />
-            <path d="M144 724v12M138 730h12" />
-            <path d="M1776 184v12M1770 190h12" />
-            <path d="M1776 724v12M1770 730h12" />
-          </g>
         </svg>
+
+        {/* Varied-weight bold pattern strictly masked outside the 1280px reading zone + safety buffer */}
+        <div className="hero-outer-bold-mask absolute inset-0 hidden min-[1400px]:block">
+          <div className="hero-blueprint-grid-bold absolute inset-0" />
+          <svg
+            viewBox="0 0 1920 920"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            className="absolute inset-0 h-full w-full"
+          >
+            {/* Asymmetric varied-weight horizontal & vertical architectural drafting rules */}
+            <line x1="0" y1="144" x2="310" y2="144" stroke="var(--ink-3)" strokeWidth="2.4" opacity="0.42" />
+            <line x1="0" y1="336" x2="264" y2="336" stroke="var(--line-strong)" strokeWidth="1.4" opacity="0.68" />
+            <line x1="0" y1="624" x2="296" y2="624" stroke="var(--ink-3)" strokeWidth="2.8" opacity="0.34" />
+            <line x1="0" y1="768" x2="240" y2="768" stroke="var(--line-strong)" strokeWidth="1.6" opacity="0.6" />
+
+            <line x1="1615" y1="192" x2="1920" y2="192" stroke="var(--ink-3)" strokeWidth="2.6" opacity="0.38" />
+            <line x1="1660" y1="384" x2="1920" y2="384" stroke="var(--line-strong)" strokeWidth="1.3" opacity="0.65" />
+            <line x1="1624" y1="576" x2="1920" y2="576" stroke="var(--ink-3)" strokeWidth="2.1" opacity="0.44" />
+            <line x1="1690" y1="816" x2="1920" y2="816" stroke="var(--ink-3)" strokeWidth="3" opacity="0.32" />
+
+            <line x1="96" y1="0" x2="96" y2="920" stroke="var(--ink-3)" strokeWidth="2.2" opacity="0.32" />
+            <line x1="192" y1="0" x2="192" y2="920" stroke="var(--line-strong)" strokeWidth="1.3" opacity="0.58" />
+            <line x1="1728" y1="0" x2="1728" y2="920" stroke="var(--line-strong)" strokeWidth="1.5" opacity="0.62" />
+            <line x1="1824" y1="0" x2="1824" y2="920" stroke="var(--ink-3)" strokeWidth="2.5" opacity="0.34" />
+
+            {/* Subtle irregular filled micro-tiles at select outer grid cells */}
+            <rect x="48" y="96" width="48" height="48" fill="var(--line)" opacity="0.42" />
+            <rect x="192" y="240" width="48" height="48" fill="var(--line-strong)" opacity="0.22" />
+            <rect x="96" y="672" width="48" height="48" fill="var(--line)" opacity="0.5" />
+            <rect x="1776" y="144" width="48" height="48" fill="var(--line)" opacity="0.46" />
+            <rect x="1680" y="624" width="48" height="48" fill="var(--line-strong)" opacity="0.2" />
+            <rect x="1824" y="720" width="48" height="48" fill="var(--line)" opacity="0.44" />
+
+            {/* Left outer margin: concentric compass with organic varied stroke weights (1.2px to 3.1px) */}
+            <g>
+              <circle cx="88" cy="460" r="148" stroke="var(--ink-3)" strokeWidth="2.6" opacity="0.36" />
+              <circle cx="88" cy="460" r="224" stroke="var(--line-strong)" strokeWidth="1.5" opacity="0.72" />
+              <circle
+                cx="88"
+                cy="460"
+                r="316"
+                stroke="var(--ink-3)"
+                strokeWidth="2.2"
+                strokeDasharray="10 8 2 8"
+                opacity="0.52"
+                className="hero-orbit-cw"
+              />
+              <circle
+                cx="88"
+                cy="460"
+                r="392"
+                stroke="var(--ink-3)"
+                strokeWidth="3.1"
+                strokeDasharray="48 160 18 110"
+                opacity="0.34"
+                className="hero-orbit-ccw"
+              />
+              <circle cx="88" cy="460" r="452" stroke="var(--line-strong)" strokeWidth="1.2" opacity="0.52" />
+            </g>
+
+            {/* Right outer margin: counter-rotating orbital arcs with varied stroke weights */}
+            <g>
+              <circle cx="1832" cy="420" r="136" stroke="var(--line-strong)" strokeWidth="1.7" opacity="0.68" />
+              <circle cx="1832" cy="420" r="212" stroke="var(--ink-3)" strokeWidth="2.9" opacity="0.34" />
+              <circle
+                cx="1832"
+                cy="420"
+                r="304"
+                stroke="var(--ink-3)"
+                strokeWidth="2"
+                strokeDasharray="14 9 3 9"
+                opacity="0.55"
+                className="hero-orbit-ccw"
+              />
+              <circle
+                cx="1832"
+                cy="420"
+                r="386"
+                stroke="var(--ink-3)"
+                strokeWidth="3.2"
+                strokeDasharray="64 180 22 120"
+                opacity="0.32"
+                className="hero-orbit-cw"
+              />
+              <circle cx="1832" cy="420" r="448" stroke="var(--line-strong)" strokeWidth="1.25" opacity="0.5" />
+            </g>
+
+            {/* Varied-weight cartographic registration crosshairs (+) & orbital anchor dots */}
+            <g stroke="var(--ink-3)">
+              <path d="M144 184v14M137 191h14" strokeWidth="2.2" opacity="0.58" />
+              <path d="M48 330v12M42 336h12" strokeWidth="1.4" opacity="0.52" />
+              <path d="M144 718v16M136 726h16" strokeWidth="2.6" opacity="0.5" />
+              <path d="M1776 184v16M1768 192h16" strokeWidth="2.5" opacity="0.54" />
+              <path d="M1872 378v12M1866 384h12" strokeWidth="1.3" opacity="0.5" />
+              <path d="M1776 718v14M1769 725h14" strokeWidth="2" opacity="0.56" />
+            </g>
+            <g fill="var(--ink-3)">
+              <circle cx="96" cy="144" r="3" opacity="0.48" />
+              <circle cx="192" cy="624" r="2.2" opacity="0.44" />
+              <circle cx="1824" cy="192" r="3.2" opacity="0.46" />
+              <circle cx="1728" cy="576" r="2.4" opacity="0.42" />
+            </g>
+          </svg>
+        </div>
       </div>
 
       <div className="hero-section relative z-10 mx-auto flex max-w-[1280px] flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-10 lg:min-h-[min(calc(100svh-3.5rem),980px)] lg:justify-between lg:px-8 lg:pt-6 lg:pb-8 xl:pt-7 xl:pb-10 print:min-h-0">

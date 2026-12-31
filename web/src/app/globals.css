@@ -709,13 +709,13 @@ input[type="range"].beacon-range:focus-visible {
   animation: fig01-replay-turn 520ms cubic-bezier(0.19, 1, 0.22, 1) 1;
 }
 
-/* Architectural graph-paper drafting grid & slow orbital rotation for the opening spread */
+/* Architectural graph-paper drafting grid: soft base everywhere + richer outer-margin grid strictly masked away from content */
 .hero-blueprint-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 44%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 44%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 26%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 26%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 24%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 24%, transparent) 1px, transparent 1px);
   background-size:
     192px 192px,
     192px 192px,
@@ -723,16 +723,52 @@ input[type="range"].beacon-range:focus-visible {
     48px 48px;
   background-position: center top;
   -webkit-mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 48%,
-    rgba(0, 0, 0, 0.2) 0%,
-    rgba(0, 0, 0, 0.56) 56%,
-    rgba(0, 0, 0, 0.94) 100%
+    ellipse 70% 62% at 50% 48%,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.34) 55%,
+    rgba(0, 0, 0, 0.72) 100%
   );
   mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 48%,
-    rgba(0, 0, 0, 0.2) 0%,
-    rgba(0, 0, 0, 0.56) 56%,
-    rgba(0, 0, 0, 0.94) 100%
+    ellipse 70% 62% at 50% 48%,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.34) 55%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.hero-blueprint-grid-bold {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink-3) 56%, transparent) 1.75px, transparent 1.75px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink-3) 48%, transparent) 1.5px, transparent 1.5px),
+    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 78%, transparent) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 72%, transparent) 1.25px, transparent 1.25px);
+  background-size:
+    192px 192px,
+    192px 192px,
+    48px 48px,
+    48px 48px;
+  background-position: center top;
+}
+
+/* Pixel-exact content-column halo: 0% bold across the 1280px reading zone + safety buffer, 100% bold in outer empty gutters */
+.hero-outer-bold-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) calc(50% - 700px),
+    rgba(0, 0, 0, 0) calc(50% - 622px),
+    rgba(0, 0, 0, 0) calc(50% + 622px),
+    rgba(0, 0, 0, 1) calc(50% + 700px),
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) calc(50% - 700px),
+    rgba(0, 0, 0, 0) calc(50% - 622px),
+    rgba(0, 0, 0, 0) calc(50% + 622px),
+    rgba(0, 0, 0, 1) calc(50% + 700px),
+    rgba(0, 0, 0, 1) 100%
   );
 }
 
