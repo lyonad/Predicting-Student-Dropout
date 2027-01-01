@@ -6,6 +6,7 @@ import { MissingFolioMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { FigurePlate } from "@/components/ui/card";
 import { CommandPalette } from "@/components/ui/command-palette";
+import { MarginPattern } from "@/components/ui/margin-pattern";
 import { PUBLICATION } from "@/lib/beacon";
 
 const QUICK_ROUTES = [
@@ -36,8 +37,10 @@ export default function NotFound() {
       <CommandPalette />
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+        className="relative flex flex-1 flex-col justify-center overflow-x-clip"
       >
+        <MarginPattern variant="erratum" />
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/85 border-b border-line py-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
           <div className="flex items-baseline gap-2.5">
             <span className="font-semibold text-dropout">Erratum · HTTP 404</span>
@@ -121,6 +124,7 @@ export default function NotFound() {
               </ul>
             </FigurePlate>
           </div>
+        </div>
         </div>
       </main>
       <Footer />

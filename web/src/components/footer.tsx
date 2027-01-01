@@ -2,13 +2,15 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { BeaconMark } from "@/components/ui/beacon-mark";
 import { buttonClasses } from "@/components/ui/button";
+import { MarginPattern } from "@/components/ui/margin-pattern";
 import { PUBLICATION } from "@/lib/beacon";
 
 export function Footer() {
   return (
     /* exception: EX-07 | Inverted dark archival colophon closing bookending the light monograph */
-    <footer className="ink-climax border-t border-ink-border bg-ink-bg text-ink-fg">
-      <div className="mx-auto max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
+    <footer className="ink-climax relative overflow-x-clip border-t border-ink-border bg-ink-bg text-ink-fg">
+      <MarginPattern variant="dark" />
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
         <div className="grid gap-8 border-b border-ink-border pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <div className="mb-3 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.09em] text-ink-fg-muted uppercase">

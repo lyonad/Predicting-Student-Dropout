@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { MarginPattern, type MarginPatternVariant } from "@/components/ui/margin-pattern";
 import { cn } from "@/lib/utils";
 
 export type CardPadding = "none" | "sm" | "md" | "lg";
@@ -83,6 +84,8 @@ const RHYTHM_STYLE: Record<SectionBandRhythm, string> = {
  * desktop and 2560px ultrawide screens while scaling macro vertical rhythm
  * (`airy` / `balanced` / `tight`) to each chapter's boundary and pacing job.
  */
+const PAPER_B_IDS = new Set(["arena", "lab"]);
+
 export function SectionBand({
   id,
   tone = "paper",
@@ -99,6 +102,9 @@ export function SectionBand({
     ...style,
   } as CSSProperties;
 
+  const patternVariant: MarginPatternVariant =
+    tone === "vellum" ? "vellum" : id && PAPER_B_IDS.has(id) ? "paper-b" : "paper-a";
+
   return (
     <section
       id={id}
@@ -106,14 +112,15 @@ export function SectionBand({
       data-tone={tone}
       style={bandStyle}
       className={cn(
-        "section-frame focus:outline-none",
+        "section-frame relative overflow-x-clip focus:outline-none",
         tone === "vellum" ? "border-y border-line/85 bg-bg-band" : "bg-bg",
         compact ? "py-10 sm:py-14" : RHYTHM_STYLE[rhythm],
         className,
       )}
       {...rest}
     >
-      <div className={cn("mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8", innerClassName)}>
+      <MarginPattern variant={patternVariant} />
+      <div className={cn("relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8", innerClassName)}>
         {children}
       </div>
     </section>

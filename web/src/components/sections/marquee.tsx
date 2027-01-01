@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { MarginPattern } from "@/components/ui/margin-pattern";
 import {
   DOMAIN_COLORS,
   dispatchBeaconAction,
@@ -33,9 +34,10 @@ export function Marquee() {
   return (
     <section
       aria-label="Top consensus predictive signals"
-      className="border-y border-line bg-bg-band py-12 sm:py-14 xl:py-16"
+      className="relative overflow-x-clip border-y border-line bg-bg-band py-12 sm:py-14 xl:py-16"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <MarginPattern variant="marquee" />
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3.5 sm:mb-7">
           <div className="space-y-1">
             <div className="font-mono text-[11px] font-semibold tracking-[0.085em] text-ink uppercase">
