@@ -25,18 +25,31 @@ export function MarginPattern({ variant }: { variant: MarginPatternVariant }) {
       {/* Continuous 1280px reading-sheet vertical margin hairlines */}
       <div className="absolute inset-y-0 left-1/2 hidden w-[1280px] -translate-x-1/2 min-[1400px]:block">
         <span
-          className="absolute inset-y-0 left-0 w-px opacity-60"
+          className="absolute inset-y-0 left-0 w-px opacity-45"
           style={{ backgroundColor: railStroke }}
         />
         <span
-          className="absolute inset-y-0 right-0 w-px opacity-60"
+          className="absolute inset-y-0 right-0 w-px opacity-45"
           style={{ backgroundColor: railStroke }}
         />
       </div>
 
       {variant === "erratum" && <div className="hero-blueprint-grid absolute inset-0" />}
 
-      {/* Clean outer-gutter grid/dots strictly masked outside the 1280px reading column */}
+      {/* Wider soft-pattern collar around the 1280px reading column */}
+      <div className="monograph-soft-mask absolute inset-0 hidden min-[1400px]:block">
+        <div
+          className={
+            isDark
+              ? "monograph-gutter-dark absolute inset-0"
+              : isVellum
+                ? "monograph-gutter-dots absolute inset-0"
+                : "monograph-gutter-grid absolute inset-0"
+          }
+        />
+      </div>
+
+      {/* Crisper outer-edge band positioned further out than the soft zone */}
       <div className="hero-outer-bold-mask absolute inset-0 hidden min-[1400px]:block">
         <div
           className={

@@ -712,50 +712,76 @@ input[type="range"].beacon-range:focus-visible {
 /* Restrained Swiss editorial graph-paper & dot-matrix gutter system */
 .hero-blueprint-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 20%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
   -webkit-mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 48%,
-    rgba(0, 0, 0, 0.16) 0%,
-    rgba(0, 0, 0, 0.35) 56%,
-    rgba(0, 0, 0, 0.78) 100%
+    ellipse 78% 70% at 50% 48%,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.24) 64%,
+    rgba(0, 0, 0, 0.46) 100%
   );
   mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 48%,
-    rgba(0, 0, 0, 0.16) 0%,
-    rgba(0, 0, 0, 0.35) 56%,
-    rgba(0, 0, 0, 0.78) 100%
+    ellipse 78% 70% at 50% 48%,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.24) 64%,
+    rgba(0, 0, 0, 0.46) 100%
   );
 }
 
-/* Pixel-exact content-column halo: 0% outer texture across the 1280px reading zone, crisp in outer gutters */
-.hero-outer-bold-mask {
+/* Wider soft-pattern collar extending smoothly past the outer edge band */
+.monograph-soft-mask {
   -webkit-mask-image: linear-gradient(
     to right,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) calc(50% - 696px),
-    rgba(0, 0, 0, 0) calc(50% - 624px),
-    rgba(0, 0, 0, 0) calc(50% + 624px),
-    rgba(0, 0, 0, 1) calc(50% + 696px),
-    rgba(0, 0, 0, 1) 100%
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.42) calc(50% - 688px),
+    rgba(0, 0, 0, 0.24) calc(50% - 624px),
+    rgba(0, 0, 0, 0) calc(50% - 576px),
+    rgba(0, 0, 0, 0) calc(50% + 576px),
+    rgba(0, 0, 0, 0.24) calc(50% + 624px),
+    rgba(0, 0, 0, 0.42) calc(50% + 688px),
+    rgba(0, 0, 0, 0.42) 100%
   );
   mask-image: linear-gradient(
     to right,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) calc(50% - 696px),
-    rgba(0, 0, 0, 0) calc(50% - 624px),
-    rgba(0, 0, 0, 0) calc(50% + 624px),
-    rgba(0, 0, 0, 1) calc(50% + 696px),
-    rgba(0, 0, 0, 1) 100%
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.42) calc(50% - 688px),
+    rgba(0, 0, 0, 0.24) calc(50% - 624px),
+    rgba(0, 0, 0, 0) calc(50% - 576px),
+    rgba(0, 0, 0, 0) calc(50% + 576px),
+    rgba(0, 0, 0, 0.24) calc(50% + 624px),
+    rgba(0, 0, 0, 0.42) calc(50% + 688px),
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+
+/* Restrained outer-edge band positioned further out than the soft zone */
+.hero-outer-bold-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.52) calc(50% - 784px),
+    rgba(0, 0, 0, 0) calc(50% - 688px),
+    rgba(0, 0, 0, 0) calc(50% + 688px),
+    rgba(0, 0, 0, 0.52) calc(50% + 784px),
+    rgba(0, 0, 0, 0.52) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.52) calc(50% - 784px),
+    rgba(0, 0, 0, 0) calc(50% - 688px),
+    rgba(0, 0, 0, 0) calc(50% + 688px),
+    rgba(0, 0, 0, 0.52) calc(50% + 784px),
+    rgba(0, 0, 0, 0.52) 100%
   );
 }
 
 .monograph-gutter-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 52%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 52%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
 }
@@ -763,7 +789,7 @@ input[type="range"].beacon-range:focus-visible {
 .monograph-gutter-dots {
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--ink-3) 34%, transparent) 1px,
+    color-mix(in srgb, var(--ink-3) 20%, transparent) 1px,
     transparent 1px
   );
   background-size: 24px 24px;
@@ -772,8 +798,8 @@ input[type="range"].beacon-range:focus-visible {
 
 .monograph-gutter-dark {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink-border) 85%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink-border) 85%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--ink-border) 48%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink-border) 48%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
 }
